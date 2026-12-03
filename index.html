@@ -87,6 +87,16 @@
   .limit { display:flex; flex:none; gap:2px; }
   .limit button { min-height:44px; min-width:44px; padding:5px; border:0; border-radius:9px; background:none; color:var(--accent); font-size:13px; font-weight:750; }
   .limit button.on { background:var(--accent); color:white; }
+  .watch-plan { padding:12px 0; color:var(--sub); font-size:14px; }
+  .watch-plan p { margin:0; }
+  .watch-plan ol { margin:8px 0 0; padding-inline-start:24px; }
+  .watch-plan li { padding:4px 0; overflow-wrap:anywhere; }
+  .watch-plan li::marker { color:var(--accent); font-weight:750; }
+  body.selecting #app { padding-bottom:calc(135px + env(safe-area-inset-bottom)); }
+  .queue-status { max-width:504px; margin:0 auto 8px; color:var(--ink); font-size:14px; font-weight:700; }
+  .queue-bar .btn:disabled { background:var(--accent-soft); color:var(--sub); cursor:default; }
+  .card[aria-pressed="true"] { background:var(--accent-soft); box-shadow:inset 3px 0 var(--accent); }
+  .card .pick { display:block; margin-top:5px; color:var(--accent); font-size:13px; font-weight:750; }
   .section-title { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:22px 0 14px; }
   .section-title h2 { margin:0; font-size:16px; letter-spacing:-.04em; }
   .section-title small { color:var(--sub); font-size:12px; font-weight:650; }
@@ -345,18 +355,42 @@ function recommend(answers) {
   return { direct, related: related.slice(0, extra), categories };
 }
 
+function durationLabel(seconds) {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor(seconds / 60) % 60;
+  const s = seconds % 60;
+  return [h ? h + "시간" : "", m ? m + "분" : "", s || !seconds ? s + "초" : ""].filter(Boolean).join(" ");
+}
+
+function selectionSummary(selected, limit) {
+  let seconds = 0, missing = 0;
+  for (const video of selected) {
+    if (Number.isInteger(video.durationSeconds) && video.durationSeconds > 0) seconds += video.durationSeconds;
+    else missing++;
+  }
+  const count = `${selected.length}/${limit}편 선택`;
+  if (!selected.length) return count;
+  if (missing) return `${count} · ${seconds ? `확인된 길이 ${durationLabel(seconds)} + ` : ""}${missing}편 길이 미확인`;
+  return `${count} · ${selected.length === limit ? "총" : "현재"} ${durationLabel(seconds)}`;
+}
+
 function showList() {
-  document.body.className = "";
+  document.body.className = "selecting";
   session = null;
   const result = recommend(profile);
   const all = [...result.direct, ...result.related];
   const count = all.length;
+  const selected = [];
   let html = `${mast('<button class="redo" id="redo">다시 고르기</button>')}
     <div class="head shelf-head"><span class="shelf-meta">${esc(profile.age || "우리 아이")} · 추천 ${count}편</span>
       <h1>오늘 같이 볼 영상</h1>
       <p class="desc">고른 주제에 맞는 영상부터 보여드려요.</p></div>
     <div class="watch-settings"><strong id="watch-title">한 번에 볼 편수</strong>
-      <div class="limit" role="group" aria-labelledby="watch-title">${[1, 2, 3].map(n => `<button aria-pressed="${n === limit}" class="${n === limit ? "on" : ""}" data-n="${n}">${n}편</button>`).join("")}</div></div>`;
+      <div class="limit" role="group" aria-labelledby="watch-title">${[1, 2, 3].map(n => `<button aria-pressed="${n === limit}" class="${n === limit ? "on" : ""}" data-n="${n}">${n}편</button>`).join("")}</div></div>
+    <section class="watch-plan" aria-label="내가 고른 영상">
+      <p id="selection-help">볼 영상을 순서대로 눌러 담아주세요. 한 번 더 누르면 빠져요.</p>
+      <ol id="selected-videos" aria-label="재생 순서" hidden></ol>
+    </section>`;
   if (!result.categories.size) html += '<p class="empty">어려운 점이나 바라는 점을 골라주세요. 직접 입력은 분류 이름과 일치하는 부분으로 찾아요.</p>';
   else if (count < 10) html += '<p class="empty">이 선택에 맞는 영상이 아직 부족해요. 등록된 영상부터 보여드려요.</p>';
   for (const [label, list] of [["선택한 주제", result.direct], ["함께 볼 연관 영상", result.related]]) {
@@ -366,14 +400,18 @@ function showList() {
       const idx = all.indexOf(v);
       v.reason = (v.matches.length ? v.matches : v.categories).join(" · ");
       const thumb = `<span class="thumb"><span class="thumb-fallback" aria-hidden="true">▷</span><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async"></span>`;
-      const info = `<span class="card-title"><strong>${esc(v.title)}</strong><small>${esc(v.reason)}</small></span>`;
+      const length = v.durationSeconds ? durationLabel(v.durationSeconds) : "길이 미확인";
+      const info = `<span class="card-title"><strong>${esc(v.title)}</strong><small>${length} · ${esc(v.reason)}</small><span class="pick" aria-hidden="true">고르기</span></span>`;
       html += idx === 0
-        ? `<button class="card featured" data-i="${idx}"><span class="feature-kicker">먼저 볼 한 편</span>${info}${thumb}</button>`
-        : `<button class="card" data-i="${idx}">${thumb}${info}</button>`;
+        ? `<button class="card featured" data-i="${idx}" aria-pressed="false"><span class="feature-kicker">추천 한 편</span>${info}${thumb}</button>`
+        : `<button class="card" data-i="${idx}" aria-pressed="false">${thumb}${info}</button>`;
 
     }
     html += "</div>";
   }
+  if (count) html += `<div class="bar queue-bar">
+    <p class="queue-status" id="queue-status" role="status" aria-atomic="true"></p>
+    <button id="start-selected" class="btn" disabled>영상 고르기</button></div>`;
   app.innerHTML = html;
   for (const img of app.querySelectorAll(".thumb img")) {
     const fallback = () => {
@@ -383,17 +421,54 @@ function showList() {
     img.addEventListener("error", fallback);
     if (img.complete && !img.naturalWidth) fallback();
   }
-  app.querySelectorAll(".limit button").forEach(b => b.onclick = () => {
+  const countButtons = app.querySelectorAll(".limit button");
+  const cards = app.querySelectorAll(".card");
+  const list = document.getElementById("selected-videos");
+  const status = document.getElementById("queue-status");
+  const startButton = document.getElementById("start-selected");
+
+  const updateSelection = (hint = "") => {
+    countButtons.forEach(b => {
+      const n = Number(b.dataset.n);
+      b.classList.toggle("on", n === limit);
+      b.setAttribute("aria-pressed", n === limit);
+    });
+    cards.forEach((card, i) => {
+      const order = selected.indexOf(all[i]) + 1;
+      card.setAttribute("aria-pressed", order > 0);
+      card.querySelector(".pick").textContent = order ? `${order}번째 · 선택됨` : "고르기";
+    });
+    list.innerHTML = selected.map(video => `<li>${esc(video.title)}</li>`).join("");
+    list.hidden = selected.length === 0;
+    if (!status) return;
+    status.textContent = hint || selectionSummary(selected, limit);
+    startButton.disabled = selected.length !== limit;
+    startButton.textContent = selected.length === limit ? `선택한 ${limit}편 재생` : `${limit - selected.length}편 더 고르기`;
+  };
+
+  countButtons.forEach(b => b.onclick = () => {
     limit = Number(b.dataset.n);
+    selected.splice(limit);
     try { localStorage.setItem("limit", limit); } catch (e) {}
-    app.querySelectorAll(".limit button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+    updateSelection();
   });
-  // 고른 영상부터 시작하고, 실패했을 때는 부모가 다시 시도하거나 다음 영상을 선택합니다.
-  app.querySelectorAll(".card").forEach(b => b.onclick = () => {
-    const i = Number(b.dataset.i);
-    session = { queue: [...all.slice(i), ...all.slice(0, i)], watched: 0 };
+  cards.forEach((card, i) => card.onclick = () => {
+    const video = all[i];
+    const at = selected.indexOf(video);
+    if (at >= 0) selected.splice(at, 1);
+    else if (selected.length < limit) selected.push(video);
+    else {
+      updateSelection(`${selectionSummary(selected, limit)}. 바꾸려면 고른 영상을 먼저 빼주세요.`);
+      return;
+    }
+    updateSelection();
+  });
+  if (startButton) startButton.onclick = () => {
+    if (selected.length !== limit) return;
+    session = { queue: [...selected], watched: 0, total: selected.length };
     playNext();
-  });
+  };
+  updateSelection();
   document.getElementById("redo").onclick = () => parentCheck(start);
   window.scrollTo(0, 0);
 }
@@ -416,7 +491,7 @@ let session = null;
 function playNext() {
   if (!session) return;
   const v = session.queue.shift();
-  if (v && session.watched < limit) showPlayer(v);
+  if (v) showPlayer(v);
   else showEnd();
 }
 
@@ -460,10 +535,10 @@ function showPlayer(v) {
   app.innerHTML = `<div class="top"><button class="back" id="back" aria-label="목록으로">←</button><span class="mast-tag">영상 고르기로</span></div>
     <div class="player"><iframe id="yt" title="${esc(title)}" referrerpolicy="strict-origin-when-cross-origin" src="${esc(playerUrl.href)}"
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-    <div class="now"><div class="eyebrow">${esc(cat)}</div><h1>${esc(title)}</h1>
+    <div class="now"><div class="eyebrow">${session.total - session.queue.length}/${session.total}편 · ${esc(cat)}</div><h1>${esc(title)}</h1>
       <p class="notice" id="notice" role="status">플레이어를 여는 중이에요. 자동으로 시작되지 않으면 영상의 ▶ 버튼을 눌러주세요.</p>
       <div class="player-actions" id="player-actions" hidden>
-        <button id="retry-video">다시 시도</button><button id="next-video">다른 영상 보기</button>
+        <button id="retry-video">다시 시도</button><button id="next-video">${session.queue.length ? "다음 선택 영상 보기" : "시청 마치기"}</button>
       </div></div>`;
   document.getElementById("back").onclick = showList;
   window.scrollTo(0, 0);
@@ -483,7 +558,7 @@ function showPlayer(v) {
     actions.hidden = false;
     retry.hidden = !retryable;
   };
-  const networkError = () => showError("유튜브 재생 화면을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도하거나 다른 영상을 골라주세요.");
+  const networkError = () => showError("유튜브 재생 화면을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
   const readyTimeout = setTimeout(networkError, 12000);
   retry.onclick = () => { if (isCurrent()) showPlayer(v); };
   document.getElementById("next-video").onclick = () => { if (isCurrent()) playNext(); };
@@ -510,7 +585,7 @@ function showPlayer(v) {
         if (!isCurrent() || failed) return;
         if ([100, 101, 150].includes(e.data)) {
           markSkipped(id);
-          showError("이 영상은 삭제됐거나 유튜브에서 앱 안 재생을 허용하지 않아요. 다른 영상을 골라주세요.", false);
+          showError("이 영상은 삭제됐거나 유튜브에서 앱 안 재생을 허용하지 않아요.", false);
         } else if (e.data === 153) {
           showError("유튜브가 이 페이지의 주소를 확인하지 못했어요(153). 휴대폰 브라우저에서 앱의 HTTPS 주소를 열고 다시 시도해 주세요.");
         } else {
@@ -527,7 +602,7 @@ function showEnd() {
   const n = session ? session.watched : 0;
   app.innerHTML = `<div class="end">
       <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="34" fill="#f4b3d0"/><circle cx="62" cy="38" r="30" fill="#101e3d"/></svg>
-      <div class="eyebrow">${n ? `${n}편을 다 봤어요` : "볼 수 있는 영상을 다 봤어요"}</div>
+      <div class="eyebrow">${n ? `${n}편을 다 봤어요` : "재생을 마쳤어요"}</div>
       <h1>오늘은 여기까지</h1>
       <p class="desc">화면은 잠시 쉬고,<br>방금 본 이야기를 함께 나눠 보세요.</p></div>
     <div class="bar" style="background:none"><button class="btn" id="more">부모님 · 목록으로 돌아가기</button></div>`;
