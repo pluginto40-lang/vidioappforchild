@@ -314,6 +314,10 @@ function showStep(i) {
 }
 
 // ---------- 2. 추천 화면 ----------
+function hasVerifiedDuration(video) {
+  return Number.isSafeInteger(video?.durationSeconds) && video.durationSeconds > 0;
+}
+
 function recommend(answers) {
   const categories = new Set(answers.helps || []);
   for (const problem of answers.problems || [])
@@ -332,7 +336,7 @@ function recommend(answers) {
     for (const video of list) {
       const id = videoId(video.url);
       const language = video.language || (category === english ? "en" : "ko");
-      if (!id || skipped.includes(id) || (video.ages && answers.age && !video.ages.includes(answers.age))) continue;
+      if (!id || !hasVerifiedDuration(video) || skipped.includes(id) || (video.ages && answers.age && !video.ages.includes(answers.age))) continue;
       if (language === "en" && !allowEnglish) continue;
       if (language === "ko" && categories.size === 1 && categories.has(english)) continue;
       if (!byId.has(id)) byId.set(id, { ...video, id, categories: [] });
@@ -363,14 +367,9 @@ function durationLabel(seconds) {
 }
 
 function selectionSummary(selected, limit) {
-  let seconds = 0, missing = 0;
-  for (const video of selected) {
-    if (Number.isInteger(video.durationSeconds) && video.durationSeconds > 0) seconds += video.durationSeconds;
-    else missing++;
-  }
   const count = `${selected.length}/${limit}편 선택`;
   if (!selected.length) return count;
-  if (missing) return `${count} · ${seconds ? `확인된 길이 ${durationLabel(seconds)} + ` : ""}${missing}편 길이 미확인`;
+  const seconds = selected.reduce((sum, video) => sum + video.durationSeconds, 0);
   return `${count} · ${selected.length === limit ? "총" : "현재"} ${durationLabel(seconds)}`;
 }
 
@@ -400,7 +399,7 @@ function showList() {
       const idx = all.indexOf(v);
       v.reason = (v.matches.length ? v.matches : v.categories).join(" · ");
       const thumb = `<span class="thumb"><span class="thumb-fallback" aria-hidden="true">▷</span><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async"></span>`;
-      const length = v.durationSeconds ? durationLabel(v.durationSeconds) : "길이 미확인";
+      const length = durationLabel(v.durationSeconds);
       const info = `<span class="card-title"><strong>${esc(v.title)}</strong><small>${length} · ${esc(v.reason)}</small><span class="pick" aria-hidden="true">고르기</span></span>`;
       html += idx === 0
         ? `<button class="card featured" data-i="${idx}" aria-pressed="false"><span class="feature-kicker">추천 한 편</span>${info}${thumb}</button>`
@@ -464,7 +463,7 @@ function showList() {
     updateSelection();
   });
   if (startButton) startButton.onclick = () => {
-    if (selected.length !== limit) return;
+    if (selected.length !== limit || !selected.every(hasVerifiedDuration)) return;
     session = { queue: [...selected], watched: 0, total: selected.length };
     playNext();
   };

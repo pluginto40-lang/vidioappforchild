@@ -2,7 +2,7 @@
 // 해당 분류의 [ ] 안에 한 줄씩 추가하세요.
 // { title: "영상 제목", url: "유튜브 주소", language: "ko", source: "제목과 주소를 확인한 출처" },
 // 영어는 language: "en" 으로 쓰고 '영어 노출, 영어 동요' 분류에만 넣습니다.
-// durationSeconds: 86 처럼 확인한 영상 길이를 초 단위로 적습니다. 미확인 길이는 생략합니다.
+// durationSeconds: 86 처럼 확인한 영상 길이를 초 단위로 적습니다. 길이를 확인할 수 없다면 등록하지 않습니다.
 // ages: ["12~24개월"] 을 추가하면 나이를 제한합니다. 생략하면 모든 나이에 표시됩니다.
 // 분류별 서로 다른 직접 영상 6편 이상 + 연관 영상 최대 4편으로 최소 10편을 구성합니다.
 // source는 제목·주소의 확인 출처입니다. 실제 재생 가능 여부는 유튜브 설정에 따라 바뀔 수 있습니다.
@@ -98,7 +98,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 95,
+      "durationSource": "https://www.youtube.com/watch?v=c3XMVcoNX2U"
     },
     {
       "title": "차",
@@ -186,7 +188,8 @@ const VIDEOS = {
     {"title":"행복한 왕자","url":"https://www.youtube.com/watch?v=LzM9tmEo1Og","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=756","publisher":"핑크퐁","durationSeconds":370,"ages":["3~5세"]},
     {"title":"한글공부 별자리","url":"https://www.youtube.com/watch?v=kwn6Z4TzOf0","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=832","publisher":"HOTSON KIDS TV핫슨키즈티비","durationSeconds":217,"ages":["3~5세"]},
     {"title":"백조 왕자","url":"https://www.youtube.com/watch?v=YKLBqXUxmTQ","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=756","publisher":"핑크퐁","durationSeconds":307,"ages":["3~5세"]},
-    {"title":"한글 낱말 · 여러 직업","url":"https://www.youtube.com/watch?v=OkE7xhMybEI","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=832","publisher":"HOTSON KIDS TV핫슨키즈티비","durationSeconds":191,"ages":["3~5세"]}
+    {"title":"한글 낱말 · 여러 직업","url":"https://www.youtube.com/watch?v=OkE7xhMybEI","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=832","publisher":"HOTSON KIDS TV핫슨키즈티비","durationSeconds":191,"ages":["3~5세"]},
+    {"title":"톰토미 한글송","url":"https://www.youtube.com/watch?v=Hn-d2hrVPiY","language":"ko","durationSeconds":87,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"}
   ],
   "영어 노출, 영어 동요": [
     {
@@ -392,170 +395,285 @@ const VIDEOS = {
     {"title":"Phonics Song · Xx","url":"https://www.youtube.com/watch?v=JGB_sOv28lE","language":"en","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=815","publisher":"리틀팍스 - 재밌는 영어","durationSeconds":107,"ages":["3~5세"]},
     {"title":"Phonics Song · Yy","url":"https://www.youtube.com/watch?v=m-AV_Qc8_j8","language":"en","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=815","publisher":"리틀팍스 - 재밌는 영어","durationSeconds":129,"ages":["3~5세"]},
     {"title":"Phonics Song · Zz","url":"https://www.youtube.com/watch?v=DasK-vLpmvQ","language":"en","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=815","publisher":"리틀팍스 - 재밌는 영어","durationSeconds":103,"ages":["3~5세"]},
-    {"title":"Let's Count 1 to 10","url":"https://www.youtube.com/watch?v=85M1yxIcHpw","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Teeth Brushing with Elmo","url":"https://www.youtube.com/watch?v=XFCzM0wXTp8","language":"en","source":"https://sesameworkshop.org/resources/teeth-brushing-elmo/","publisher":"Sesame Street"},
-    {"title":"Alphabet Sounds","url":"https://www.youtube.com/watch?v=H1JdFLkVWNg","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/alphabet-sounds","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"]},
-    {"title":"The Wheels On The Bus","url":"https://www.youtube.com/watch?v=9UasekNr8KI","language":"en","source":"https://supersimple.com/song/wheels-on-the-bus/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Head, Shoulders, Knees, and Toes","url":"https://www.youtube.com/watch?v=UMxFuZ2uKWE","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Elmo Isn't Sleepy","url":"https://www.youtube.com/watch?v=SWBQ1CFX__k","language":"en","source":"https://sesameworkshop.org/resources/elmo-isnt-sleepy/","publisher":"Sesame Street","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Aquarium","url":"https://www.youtube.com/watch?v=6fG6vcjkznA","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/aquarium","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Forward And Back","url":"https://www.youtube.com/watch?v=WOIvLzsFqtk","language":"en","source":"https://supersimple.com/song/forward-and-back-noodle-and-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Weather Song - Sun Comes Up","url":"https://www.youtube.com/watch?v=XcW9Ct000yY","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Elmo’s Toothy Dance","url":"https://www.youtube.com/watch?v=_vM5dcHXE_U","language":"en","source":"https://sesameworkshop.org/resources/elmos-toothy-dance/","publisher":"Sesame Street","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"B.B.Q.","url":"https://www.youtube.com/watch?v=WFFin4WDJUI","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/b-b-q","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Hey-O We Want To Play-O","url":"https://www.youtube.com/watch?v=qiSHiU_b7Ac","language":"en","source":"https://supersimple.com/song/hey-o-we-want-to-play-o-caitie/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Baby Shark Song","url":"https://www.youtube.com/watch?v=Bl2iVXFGipY","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Let’s Move Together","url":"https://www.youtube.com/watch?v=SqDlBshJKSY","language":"en","source":"https://sesameworkshop.org/resources/lets-move-together/","publisher":"Sesame Street","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Banana Tree","url":"https://www.youtube.com/watch?v=_zA_kHL8_t0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/banana-tree","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Counting Up To 20","url":"https://www.youtube.com/watch?v=-HOQGg7uuQQ","language":"en","source":"https://supersimple.com/song/counting-up-to-20-noodle-and-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Colors Action Song","url":"https://www.youtube.com/watch?v=2EWNNpHYcss","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Big Big Big","url":"https://www.youtube.com/watch?v=3JZi2oDvPs4","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/big-big-big","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"10 Little Dinosaurs","url":"https://www.youtube.com/watch?v=F9c8E5KfE8k","language":"en","source":"https://supersimple.com/song/10-little-dinosaurs-noodle-and-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Days of the Week Song","url":"https://www.youtube.com/watch?v=36n93jvjkDs","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Bugs","url":"https://www.youtube.com/watch?v=O4WRCImb1e8","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/bugs","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Driving In My Tractor","url":"https://www.youtube.com/watch?v=15qy5X16tdc","language":"en","source":"https://supersimple.com/song/driving-in-my-tractor/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Do You Have A Pet Song","url":"https://www.youtube.com/watch?v=RAObh4cLDAI","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Can You Jump?","url":"https://www.youtube.com/watch?v=Q3x4ns95WiE","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/can-you-jump","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"I'm A Little Train","url":"https://www.youtube.com/watch?v=qh0u5-Q53pY","language":"en","source":"https://supersimple.com/song/im-a-little-train/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Shake It Out Body Parts Song","url":"https://www.youtube.com/watch?v=1cqLp1RqHl8","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Cheeks and Chin","url":"https://www.youtube.com/watch?v=sTghLjkJF9A","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/cheeks-and-chin","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"At The Construction Site","url":"https://www.youtube.com/watch?v=bGeWTQPKGZ4","language":"en","source":"https://supersimple.com/song/at-the-construction-site/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Goodbye Song","url":"https://www.youtube.com/watch?v=Xcws7UWWDEs","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Cut the Carrot","url":"https://www.youtube.com/watch?v=94Hb6POrUEk","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/cut-the-carrot","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Yo Ho!","url":"https://www.youtube.com/watch?v=cztqroztDB4","language":"en","source":"https://supersimple.com/song/yo-ho/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Hello Song","url":"https://www.youtube.com/watch?v=aeQlnlMpizI","language":"en","source":"https://dreamenglish.com/hellosong.html","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Every Day","url":"https://www.youtube.com/watch?v=BYZ0PCVd6wk","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/every-day","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Clam In The Sand","url":"https://www.youtube.com/watch?v=Yq0fOD5M5fA","language":"en","source":"https://supersimple.com/song/clam-in-the-sand/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Jumping ABCs","url":"https://www.youtube.com/watch?v=Ge-RZY3hzXo","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Eyebrows Up!","url":"https://www.youtube.com/watch?v=uXGM8or8orM","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/eyebrows-up","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"This Is The Way We Go To Bed","url":"https://www.youtube.com/watch?v=0LVUpH-p5Gg","language":"en","source":"https://supersimple.com/song/this-is-the-way-we-go-to-bed-noodle-and-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Soft Lullaby ABC","url":"https://www.youtube.com/watch?v=EOPCkVmNaBU","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Eyes Nose Mouth and Ears","url":"https://www.youtube.com/watch?v=B2pmcJPQW3Q","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/eyes-nose-mouth-and-ears","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Our Shopping List","url":"https://www.youtube.com/watch?v=D7TX3-N2oV4","language":"en","source":"https://supersimple.com/song/our-shopping-list/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"ABC Song in Space","url":"https://www.youtube.com/watch?v=mpTOriqvgV4","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Finger Family","url":"https://www.youtube.com/watch?v=VwN7EUP-B18","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/finger-family","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Scrubbity Rubbity Doo","url":"https://www.youtube.com/watch?v=PIWYVP6hBEM","language":"en","source":"https://supersimple.com/song/scrubbity-rubbity-doo/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Let’s Count to 20","url":"https://www.youtube.com/watch?v=0VLxWIHRD4E","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Forest Dance","url":"https://www.youtube.com/watch?v=rwxi2y-E2Ds","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/forest-dance","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"12 Days of Christmas","url":"https://www.youtube.com/watch?v=dsbalSkvOVk","language":"en","source":"https://supersimple.com/song/12-days-of-christmas-noodle-and-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Balloon Color Song","url":"https://www.youtube.com/watch?v=z0HZNaM7gTg","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Good Bye Friends","url":"https://www.youtube.com/watch?v=EkcWe12ENH0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/good-bye-friends","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Little Dino Dinosaur","url":"https://www.youtube.com/watch?v=9mF3VAs1SO0","language":"en","source":"https://supersimple.com/song/little-dino-dinosaur/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Wake Up Song","url":"https://www.youtube.com/watch?v=eUXkj6j6Ezw","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"H.E.L.L.O.","url":"https://www.youtube.com/watch?v=24TiN8Rr2Yg","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/h-e-l-l-o","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"10 Apples On My Head","url":"https://www.youtube.com/watch?v=BTlmy8LZO_8","language":"en","source":"https://supersimple.com/song/ten-apples-on-my-head-noodle/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"How’s The Weather Song (Cartoon)","url":"https://www.youtube.com/watch?v=b18TDfk5Ppw","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Head and Shoulders","url":"https://www.youtube.com/watch?v=UEOg4RqkHh8","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/head-and-shoulders","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Our Listening Ears","url":"https://www.youtube.com/watch?v=uBweptmCYZg","language":"en","source":"https://supersimple.com/song/our-listening-ears/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"It’s a Dog","url":"https://www.youtube.com/watch?v=tNK0ToOgntw","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Hop Little Rabbit","url":"https://www.youtube.com/watch?v=qrNTBtkOk8k","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/hop-little-rabbit","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"This Is My Face","url":"https://www.youtube.com/watch?v=TNwUe8RghO8","language":"en","source":"https://supersimple.com/song/this-is-my-face-caitie/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"I’m a Big Kid","url":"https://www.youtube.com/watch?v=_Semo3zTJMY","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"How Many Fingers?","url":"https://www.youtube.com/watch?v=5jbuDe0s72k","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/how-many-fingers","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Happy Birthday To You","url":"https://www.youtube.com/watch?v=avAR7wcnhyg","language":"en","source":"https://supersimple.com/song/happy-birthday-to-you-noodle/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Apples Are Good For You","url":"https://www.youtube.com/watch?v=9nyW8ZIACKs","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"How’s The Weather?","url":"https://www.youtube.com/watch?v=I8GeA3anPdo","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/hows-the-weather","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Everybody Celebrate","url":"https://www.youtube.com/watch?v=iHP8FGwzjJg","language":"en","source":"https://supersimple.com/song/everybody-celebrate/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"I Can Hop","url":"https://www.youtube.com/watch?v=QFCkONe4J_8","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/i-can-hop","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"I'm Going On A Trip","url":"https://www.youtube.com/watch?v=wtX9hMdLuew","language":"en","source":"https://supersimple.com/song/im-going-on-a-trip/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"I Can See a Rainbow","url":"https://www.youtube.com/watch?v=fmr9JBacbD0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/i-can-see-a-rainbow","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Christmas Party","url":"https://www.youtube.com/watch?v=mLeNARr9PDA","language":"en","source":"https://supersimple.com/song/christmas-party/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"I Want Stew","url":"https://www.youtube.com/watch?v=p_oOrD1JsGA","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/i-want-stew","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"I Spy","url":"https://www.youtube.com/watch?v=9IaCGypvb7Y","language":"en","source":"https://supersimple.com/song/i-spy-caitie/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"If You’re Happy","url":"https://www.youtube.com/watch?v=Rz1Xn1vzOM4","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/if-youre-happy","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Fruit Is Yummy","url":"https://www.youtube.com/watch?v=DDjOLRNby20","language":"en","source":"https://supersimple.com/song/fruit-is-yummy/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"In Front of Behind Between","url":"https://www.youtube.com/watch?v=xERTESWbqhU","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/in-front-of-behind-between","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"I Love Eating Vegetables","url":"https://www.youtube.com/watch?v=tjT_nFtKTas","language":"en","source":"https://supersimple.com/song/i-love-eating-vegetables/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"I’m H.A.P.P.Y.","url":"https://www.youtube.com/watch?v=zZMXgDFZwv0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/im-h-a-p-p-y","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"If You Like Pasta","url":"https://www.youtube.com/watch?v=UXt2bNp77u0","language":"en","source":"https://supersimple.com/song/if-you-like-pasta/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"I’m Hungry","url":"https://www.youtube.com/watch?v=CCke0NvGy70","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/im-hungry","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Are You Hungry? #2","url":"https://www.youtube.com/watch?v=34P24YLCRhM","language":"en","source":"https://supersimple.com/song/are-you-hungry-2/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"I’m Thirsty","url":"https://www.youtube.com/watch?v=fFjM28h5TuQ","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/im-thirsty","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"One For You, One For Me","url":"https://www.youtube.com/watch?v=u9K7gO3Onro","language":"en","source":"https://supersimple.com/song/one-for-you-one-for-me-featuring-noodle-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Jack in the Box","url":"https://www.youtube.com/watch?v=kntNwKck4ME","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/jack-in-the-box","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Pizza Party (Caitie)","url":"https://www.youtube.com/watch?v=KT8EXcf6Ixs","language":"en","source":"https://supersimple.com/song/pizza-party-featuring-caitie/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Jelly Beans","url":"https://www.youtube.com/watch?v=6k2ZWoLZDuo","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/jelly-beans","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Peanut Butter & Jelly","url":"https://www.youtube.com/watch?v=oZa415bNvSA","language":"en","source":"https://supersimple.com/song/peanut-butter-and-jelly-featuring-the-super-simple-puppets/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Jump Around!","url":"https://www.youtube.com/watch?v=rnV4EEKXw-g","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/jump-around","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Picked A Strawberry","url":"https://www.youtube.com/watch?v=DW92lXc10cQ","language":"en","source":"https://supersimple.com/song/picked-a-strawberry/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Jump Up High!","url":"https://www.youtube.com/watch?v=E7GiYRJY7Cw","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/jump-up-high","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Muffin Man","url":"https://www.youtube.com/watch?v=fXFg5QsTcLQ","language":"en","source":"https://supersimple.com/song/muffin-man/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Let’s Be Planes","url":"https://www.youtube.com/watch?v=YU8VOhXpLi0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/lets-be-planes","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Apples & Bananas","url":"https://www.youtube.com/watch?v=Ir_aVUKUCQs","language":"en","source":"https://supersimple.com/song/apples-and-bananas/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Let’s Go Shopping","url":"https://www.youtube.com/watch?v=hugeGgKsYCA","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/lets-go-shopping","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Ice Cream Song","url":"https://www.youtube.com/watch?v=KbrSWbuWtmc","language":"en","source":"https://supersimple.com/song/the-ice-cream-song/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Let’s Go To The Farm","url":"https://www.youtube.com/watch?v=7HXKhuw6ekU","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/lets-go-to-the-farm","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Who Took The Cookie?","url":"https://www.youtube.com/watch?v=OzKY5YHnOTg","language":"en","source":"https://supersimple.com/song/who-took-the-cookie/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Let’s Make a Pizza","url":"https://www.youtube.com/watch?v=wkvfztlC2ho","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/lets-make-a-pizza","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"One Potato, Two Potatoes","url":"https://www.youtube.com/watch?v=efMHLkyb7ho","language":"en","source":"https://supersimple.com/song/one-potato-two-potatoes/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Let’s Make a Sandwich","url":"https://www.youtube.com/watch?v=mK4O8hi30UA","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/lets-make-a-sandwich","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"In The Kitchen","url":"https://www.youtube.com/watch?v=2sClBxucyf8","language":"en","source":"https://supersimple.com/song/in-the-kitchen/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Let’s Shake Hands","url":"https://www.youtube.com/watch?v=IsN80FCFLYQ","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/lets-shake-hands","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Clean Up!","url":"https://www.youtube.com/watch?v=IMd3oj7W4FU","language":"en","source":"https://supersimple.com/song/clean-up-featuring-noodle-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Octopus","url":"https://www.youtube.com/watch?v=DqFKIc8lHHw","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/octopus","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"This Is The Way","url":"https://www.youtube.com/watch?v=pEx5entLOFQ","language":"en","source":"https://supersimple.com/song/this-is-the-way-featuring-noodle-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"On In Under By","url":"https://www.youtube.com/watch?v=DHb4-CCif7U","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/on-in-under-by","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"First We Wash Our Hands","url":"https://www.youtube.com/watch?v=KgCjQBIZ-BM","language":"en","source":"https://supersimple.com/song/first-we-wash-our-hands/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"On, In, Under","url":"https://www.youtube.com/watch?v=jSvjtePq_TE","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/on-in-under","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Bath Song","url":"https://www.youtube.com/watch?v=aUgy3u5Mvzk","language":"en","source":"https://supersimple.com/song/bath-song/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Rudolph’s Nose (Classroom Version)","url":"https://www.youtube.com/watch?v=Kb3Z6kpxWuI","language":"en","source":"https://www.mapleleaflearning.com/song/rudolphs-nose-classroom-version","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Mr. Golden Sun","url":"https://www.youtube.com/watch?v=reH1TLG-FUY","language":"en","source":"https://supersimple.com/song/mr-golden-sun-noodle-and-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Seasons","url":"https://www.youtube.com/watch?v=VS9qBeInJ0U","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/seasons","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"When We Go Camping","url":"https://www.youtube.com/watch?v=9PAQzsYmCKU","language":"en","source":"https://supersimple.com/song/when-we-go-camping/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Seven Steps","url":"https://www.youtube.com/watch?v=Vk09KBeV_1o","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/seven-steps","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Walking In The Forest","url":"https://www.youtube.com/watch?v=6K9efp_taTM","language":"en","source":"https://supersimple.com/song/walking-in-the-forest-featuring-noodle-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Shake Shake","url":"https://www.youtube.com/watch?v=rZHNtZFzgzo","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/shake-shake","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Little Birdie","url":"https://www.youtube.com/watch?v=7SxqpsDI2ho","language":"en","source":"https://supersimple.com/song/little-birdie/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Skidamarinkidink","url":"https://www.youtube.com/watch?v=0ImegkSM9To","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/skidamarinkidink","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"I Love The Ocean","url":"https://www.youtube.com/watch?v=i0IkKIQoblI","language":"en","source":"https://supersimple.com/song/i-love-the-ocean/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Teddy Bear","url":"https://www.youtube.com/watch?v=inAtbB8sgtQ","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/teddy-bear","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Good Morning, It’s Such A Beautiful Day","url":"https://www.youtube.com/watch?v=K53J44ioDxI","language":"en","source":"https://supersimple.com/song/good-morning-its-such-a-beautiful-day/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Telescope","url":"https://www.youtube.com/watch?v=75iPEHlu2Us","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/telescope","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Raindrops Falling","url":"https://www.youtube.com/watch?v=Lxd64ix4sG4","language":"en","source":"https://supersimple.com/song/raindrops-falling/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Tell Me Tell Me","url":"https://www.youtube.com/watch?v=Zdil0wA3K1g","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/tell-me-tell-me","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Walking In The Jungle","url":"https://www.youtube.com/watch?v=ADf8x8Z50y0","language":"en","source":"https://supersimple.com/song/walking-in-the-jungle-featuring-noodle-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Ten Fat Sausages","url":"https://www.youtube.com/watch?v=0iL2DdVbg0o","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/ten-fat-sausages","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Seasons Song","url":"https://www.youtube.com/watch?v=C_Sc5ZjdfFI","language":"en","source":"https://supersimple.com/song/seasons-song/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The ABC Party","url":"https://www.youtube.com/watch?v=9yE1bK6_ICw","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/the-abc-party","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Let’s Go For A Walk Outside","url":"https://www.youtube.com/watch?v=7sdocMe5DV4","language":"en","source":"https://supersimple.com/song/lets-go-for-a-walk-outside/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Animal Song","url":"https://www.youtube.com/watch?v=wCfWmlnJl-A","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/the-animal-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Rainbow Song","url":"https://www.youtube.com/watch?v=wceMsYSyNUQ","language":"en","source":"https://supersimple.com/song/rainbow-song/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Balloon Song","url":"https://www.youtube.com/watch?v=rgJFII2ZU9w","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/the-balloon-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"I Love The Mountains","url":"https://www.youtube.com/watch?v=mmjbF3A30eQ","language":"en","source":"https://supersimple.com/song/i-love-the-mountains/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Beach","url":"https://www.youtube.com/watch?v=PgvvLNsO5Q8","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/the-beach","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"And The Green Grass Grew","url":"https://www.youtube.com/watch?v=Nktg1Wjs4l4","language":"en","source":"https://supersimple.com/song/and-the-green-grass-grew/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Circle Song","url":"https://www.youtube.com/watch?v=UiPLLTf9Ebk","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/the-circle-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Bear Went Over The Mountain","url":"https://www.youtube.com/watch?v=KCLjdL8g-8s","language":"en","source":"https://supersimple.com/song/bear-went-over-the-mountain/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Elephant Dance","url":"https://www.youtube.com/watch?v=u_MaD54TAqk","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/the-elephant-dance","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Feelings Song","url":"https://www.youtube.com/watch?v=znj1C8pBxUo","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/the-feelings-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Greetings Song","url":"https://www.youtube.com/watch?v=gVIFEVLzP4o","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/the-greetings-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Hammer Song","url":"https://www.youtube.com/watch?v=KbbRNYBOlcs","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/the-hammer-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Hokey Pokey","url":"https://www.youtube.com/watch?v=BiUrCc-MFe0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/the-hokey-pokey","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Ice Cream Song","url":"https://www.youtube.com/watch?v=BqVkRSO2h_M","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/the-ice-cream-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Parachute Dance","url":"https://www.youtube.com/watch?v=ysWLALtSlHc","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/the-parachute-dance","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Snail Song","url":"https://www.youtube.com/watch?v=uuuv0Lc3cXk","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/the-snail-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Vowel Song","url":"https://www.youtube.com/watch?v=fR-BLFZyAWs","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/the-vowel-song","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"]},
-    {"title":"The Walking Song","url":"https://www.youtube.com/watch?v=_pZD1eLHADI","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/the-walking-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Wheels on the Bus","url":"https://www.youtube.com/watch?v=rAod_SiQ5rw","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/the-wheels-on-the-bus","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"The Zoo","url":"https://www.youtube.com/watch?v=Wuq911PyuXA","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/the-zoo","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Three Ladybugs","url":"https://www.youtube.com/watch?v=5PT8cltGUTU","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/three-ladybugs","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Touch Your Head","url":"https://www.youtube.com/watch?v=LoSu4FwFMwU","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/touch-your-head","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"Vehicles","url":"https://www.youtube.com/watch?v=YjswctbXc_c","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/vehicles","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"We’re Going on a Picnic","url":"https://www.youtube.com/watch?v=1WNxXjSTQWo","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/were-going-on-a-picnic","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"What Can You Do?","url":"https://www.youtube.com/watch?v=qI7nYvVXudo","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/what-can-you-do","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"What Color Is It?","url":"https://www.youtube.com/watch?v=l8_P6lzxsW8","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/what-color-is-it","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"What Do You Like to Do?","url":"https://www.youtube.com/watch?v=tYNap8gVNK4","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/what-do-you-like-to-do","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"What Do You Want to Do?","url":"https://www.youtube.com/watch?v=M6n96yjmKLY","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/what-do-you-want-to-do","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"What Time Is It?","url":"https://www.youtube.com/watch?v=hqnc_PcvoB0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/what-time-is-it","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"]},
-    {"title":"Where Are You From?","url":"https://www.youtube.com/watch?v=l6A2EFkjXq4","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/where-are-you-from","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"]},
-    {"title":"Yummy Vegetables","url":"https://www.youtube.com/watch?v=YCVindaVQPA","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/yummy-vegetables","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"]}
+    {"title":"Let's Count 1 to 10","url":"https://www.youtube.com/watch?v=85M1yxIcHpw","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":113,"durationSource":"https://www.youtube.com/watch?v=85M1yxIcHpw"},
+    {"title":"Teeth Brushing with Elmo","url":"https://www.youtube.com/watch?v=XFCzM0wXTp8","language":"en","source":"https://sesameworkshop.org/resources/teeth-brushing-elmo/","publisher":"Sesame Street","durationSeconds":90,"durationSource":"https://www.youtube.com/watch?v=XFCzM0wXTp8"},
+    {"title":"Alphabet Sounds","url":"https://www.youtube.com/watch?v=H1JdFLkVWNg","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/alphabet-sounds","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSeconds":84,"durationSource":"https://www.youtube.com/watch?v=H1JdFLkVWNg"},
+    {"title":"The Wheels On The Bus","url":"https://www.youtube.com/watch?v=9UasekNr8KI","language":"en","source":"https://supersimple.com/song/wheels-on-the-bus/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":156,"durationSource":"https://www.youtube.com/watch?v=9UasekNr8KI"},
+    {"title":"Head, Shoulders, Knees, and Toes","url":"https://www.youtube.com/watch?v=UMxFuZ2uKWE","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":148,"durationSource":"https://www.youtube.com/watch?v=UMxFuZ2uKWE"},
+    {"title":"Elmo Isn't Sleepy","url":"https://www.youtube.com/watch?v=SWBQ1CFX__k","language":"en","source":"https://sesameworkshop.org/resources/elmo-isnt-sleepy/","publisher":"Sesame Street","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":209,"durationSource":"https://www.youtube.com/watch?v=SWBQ1CFX__k"},
+    {"title":"Aquarium","url":"https://www.youtube.com/watch?v=6fG6vcjkznA","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/aquarium","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":73,"durationSource":"https://www.youtube.com/watch?v=6fG6vcjkznA"},
+    {"title":"Forward And Back","url":"https://www.youtube.com/watch?v=WOIvLzsFqtk","language":"en","source":"https://supersimple.com/song/forward-and-back-noodle-and-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":162,"durationSource":"https://www.youtube.com/watch?v=WOIvLzsFqtk"},
+    {"title":"Weather Song - Sun Comes Up","url":"https://www.youtube.com/watch?v=XcW9Ct000yY","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":156,"durationSource":"https://www.youtube.com/watch?v=XcW9Ct000yY"},
+    {"title":"Elmo’s Toothy Dance","url":"https://www.youtube.com/watch?v=_vM5dcHXE_U","language":"en","source":"https://sesameworkshop.org/resources/elmos-toothy-dance/","publisher":"Sesame Street","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":127,"durationSource":"https://www.youtube.com/watch?v=_vM5dcHXE_U"},
+    {"title":"B.B.Q.","url":"https://www.youtube.com/watch?v=WFFin4WDJUI","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/b-b-q","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":110,"durationSource":"https://www.youtube.com/watch?v=WFFin4WDJUI"},
+    {"title":"Hey-O We Want To Play-O","url":"https://www.youtube.com/watch?v=qiSHiU_b7Ac","language":"en","source":"https://supersimple.com/song/hey-o-we-want-to-play-o-caitie/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":143,"durationSource":"https://www.youtube.com/watch?v=qiSHiU_b7Ac"},
+    {"title":"Baby Shark Song","url":"https://www.youtube.com/watch?v=Bl2iVXFGipY","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":109,"durationSource":"https://www.youtube.com/watch?v=Bl2iVXFGipY"},
+    {"title":"Let’s Move Together","url":"https://www.youtube.com/watch?v=SqDlBshJKSY","language":"en","source":"https://sesameworkshop.org/resources/lets-move-together/","publisher":"Sesame Street","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":29,"durationSource":"https://www.youtube.com/watch?v=SqDlBshJKSY"},
+    {"title":"Banana Tree","url":"https://www.youtube.com/watch?v=_zA_kHL8_t0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/banana-tree","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":89,"durationSource":"https://www.youtube.com/watch?v=_zA_kHL8_t0"},
+    {"title":"Counting Up To 20","url":"https://www.youtube.com/watch?v=-HOQGg7uuQQ","language":"en","source":"https://supersimple.com/song/counting-up-to-20-noodle-and-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":154,"durationSource":"https://www.youtube.com/watch?v=-HOQGg7uuQQ"},
+    {"title":"Big Big Big","url":"https://www.youtube.com/watch?v=3JZi2oDvPs4","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/big-big-big","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":88,"durationSource":"https://www.youtube.com/watch?v=3JZi2oDvPs4"},
+    {"title":"10 Little Dinosaurs","url":"https://www.youtube.com/watch?v=F9c8E5KfE8k","language":"en","source":"https://supersimple.com/song/10-little-dinosaurs-noodle-and-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":132,"durationSource":"https://www.youtube.com/watch?v=F9c8E5KfE8k"},
+    {"title":"Days of the Week Song","url":"https://www.youtube.com/watch?v=36n93jvjkDs","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":129,"durationSource":"https://www.youtube.com/watch?v=36n93jvjkDs"},
+    {"title":"Bugs","url":"https://www.youtube.com/watch?v=O4WRCImb1e8","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/bugs","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":94,"durationSource":"https://www.youtube.com/watch?v=O4WRCImb1e8"},
+    {"title":"Driving In My Tractor","url":"https://www.youtube.com/watch?v=15qy5X16tdc","language":"en","source":"https://supersimple.com/song/driving-in-my-tractor/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":136,"durationSource":"https://www.youtube.com/watch?v=15qy5X16tdc"},
+    {"title":"Do You Have A Pet Song","url":"https://www.youtube.com/watch?v=RAObh4cLDAI","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":128,"durationSource":"https://www.youtube.com/watch?v=RAObh4cLDAI"},
+    {"title":"Can You Jump?","url":"https://www.youtube.com/watch?v=Q3x4ns95WiE","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/can-you-jump","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":95,"durationSource":"https://www.youtube.com/watch?v=Q3x4ns95WiE"},
+    {"title":"I'm A Little Train","url":"https://www.youtube.com/watch?v=qh0u5-Q53pY","language":"en","source":"https://supersimple.com/song/im-a-little-train/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":149,"durationSource":"https://www.youtube.com/watch?v=qh0u5-Q53pY"},
+    {"title":"Shake It Out Body Parts Song","url":"https://www.youtube.com/watch?v=1cqLp1RqHl8","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":193,"durationSource":"https://www.youtube.com/watch?v=1cqLp1RqHl8"},
+    {"title":"Cheeks and Chin","url":"https://www.youtube.com/watch?v=sTghLjkJF9A","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/cheeks-and-chin","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":100,"durationSource":"https://www.youtube.com/watch?v=sTghLjkJF9A"},
+    {"title":"At The Construction Site","url":"https://www.youtube.com/watch?v=bGeWTQPKGZ4","language":"en","source":"https://supersimple.com/song/at-the-construction-site/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":171,"durationSource":"https://www.youtube.com/watch?v=bGeWTQPKGZ4"},
+    {"title":"Goodbye Song","url":"https://www.youtube.com/watch?v=Xcws7UWWDEs","language":"en","source":"https://dreamenglish.com/showsongs","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":122,"durationSource":"https://www.youtube.com/watch?v=Xcws7UWWDEs"},
+    {"title":"Cut the Carrot","url":"https://www.youtube.com/watch?v=94Hb6POrUEk","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/cut-the-carrot","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":97,"durationSource":"https://www.youtube.com/watch?v=94Hb6POrUEk"},
+    {"title":"Yo Ho!","url":"https://www.youtube.com/watch?v=cztqroztDB4","language":"en","source":"https://supersimple.com/song/yo-ho/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":133,"durationSource":"https://www.youtube.com/watch?v=cztqroztDB4"},
+    {"title":"Hello Song","url":"https://www.youtube.com/watch?v=aeQlnlMpizI","language":"en","source":"https://dreamenglish.com/hellosong.html","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":165,"durationSource":"https://www.youtube.com/watch?v=aeQlnlMpizI"},
+    {"title":"Every Day","url":"https://www.youtube.com/watch?v=BYZ0PCVd6wk","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/every-day","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":62,"durationSource":"https://www.youtube.com/watch?v=BYZ0PCVd6wk"},
+    {"title":"Clam In The Sand","url":"https://www.youtube.com/watch?v=Yq0fOD5M5fA","language":"en","source":"https://supersimple.com/song/clam-in-the-sand/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":122,"durationSource":"https://www.youtube.com/watch?v=Yq0fOD5M5fA"},
+    {"title":"Eyebrows Up!","url":"https://www.youtube.com/watch?v=uXGM8or8orM","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/eyebrows-up","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":97,"durationSource":"https://www.youtube.com/watch?v=uXGM8or8orM"},
+    {"title":"This Is The Way We Go To Bed","url":"https://www.youtube.com/watch?v=0LVUpH-p5Gg","language":"en","source":"https://supersimple.com/song/this-is-the-way-we-go-to-bed-noodle-and-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":122,"durationSource":"https://www.youtube.com/watch?v=0LVUpH-p5Gg"},
+    {"title":"Soft Lullaby ABC","url":"https://www.youtube.com/watch?v=EOPCkVmNaBU","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":80,"durationSource":"https://www.youtube.com/watch?v=EOPCkVmNaBU"},
+    {"title":"Eyes Nose Mouth and Ears","url":"https://www.youtube.com/watch?v=B2pmcJPQW3Q","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/eyes-nose-mouth-and-ears","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":98,"durationSource":"https://www.youtube.com/watch?v=B2pmcJPQW3Q"},
+    {"title":"Our Shopping List","url":"https://www.youtube.com/watch?v=D7TX3-N2oV4","language":"en","source":"https://supersimple.com/song/our-shopping-list/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":174,"durationSource":"https://www.youtube.com/watch?v=D7TX3-N2oV4"},
+    {"title":"ABC Song in Space","url":"https://www.youtube.com/watch?v=mpTOriqvgV4","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":122,"durationSource":"https://www.youtube.com/watch?v=mpTOriqvgV4"},
+    {"title":"Finger Family","url":"https://www.youtube.com/watch?v=VwN7EUP-B18","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/finger-family","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":99,"durationSource":"https://www.youtube.com/watch?v=VwN7EUP-B18"},
+    {"title":"Scrubbity Rubbity Doo","url":"https://www.youtube.com/watch?v=PIWYVP6hBEM","language":"en","source":"https://supersimple.com/song/scrubbity-rubbity-doo/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":127,"durationSource":"https://www.youtube.com/watch?v=PIWYVP6hBEM"},
+    {"title":"Let’s Count to 20","url":"https://www.youtube.com/watch?v=0VLxWIHRD4E","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":80,"durationSource":"https://www.youtube.com/watch?v=0VLxWIHRD4E"},
+    {"title":"Forest Dance","url":"https://www.youtube.com/watch?v=rwxi2y-E2Ds","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/forest-dance","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":93,"durationSource":"https://www.youtube.com/watch?v=rwxi2y-E2Ds"},
+    {"title":"12 Days of Christmas","url":"https://www.youtube.com/watch?v=dsbalSkvOVk","language":"en","source":"https://supersimple.com/song/12-days-of-christmas-noodle-and-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":258,"durationSource":"https://www.youtube.com/watch?v=dsbalSkvOVk"},
+    {"title":"Balloon Color Song","url":"https://www.youtube.com/watch?v=z0HZNaM7gTg","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":125,"durationSource":"https://www.youtube.com/watch?v=z0HZNaM7gTg"},
+    {"title":"Good Bye Friends","url":"https://www.youtube.com/watch?v=EkcWe12ENH0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/good-bye-friends","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":88,"durationSource":"https://www.youtube.com/watch?v=EkcWe12ENH0"},
+    {"title":"Little Dino Dinosaur","url":"https://www.youtube.com/watch?v=9mF3VAs1SO0","language":"en","source":"https://supersimple.com/song/little-dino-dinosaur/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":186,"durationSource":"https://www.youtube.com/watch?v=9mF3VAs1SO0"},
+    {"title":"Wake Up Song","url":"https://www.youtube.com/watch?v=eUXkj6j6Ezw","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":172,"durationSource":"https://www.youtube.com/watch?v=eUXkj6j6Ezw"},
+    {"title":"H.E.L.L.O.","url":"https://www.youtube.com/watch?v=24TiN8Rr2Yg","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/h-e-l-l-o","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":131,"durationSource":"https://www.youtube.com/watch?v=24TiN8Rr2Yg"},
+    {"title":"10 Apples On My Head","url":"https://www.youtube.com/watch?v=BTlmy8LZO_8","language":"en","source":"https://supersimple.com/song/ten-apples-on-my-head-noodle/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":326,"durationSource":"https://www.youtube.com/watch?v=BTlmy8LZO_8"},
+    {"title":"How’s The Weather Song (Cartoon)","url":"https://www.youtube.com/watch?v=b18TDfk5Ppw","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":143,"durationSource":"https://www.youtube.com/watch?v=b18TDfk5Ppw"},
+    {"title":"Head and Shoulders","url":"https://www.youtube.com/watch?v=UEOg4RqkHh8","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/head-and-shoulders","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":110,"durationSource":"https://www.youtube.com/watch?v=UEOg4RqkHh8"},
+    {"title":"Our Listening Ears","url":"https://www.youtube.com/watch?v=uBweptmCYZg","language":"en","source":"https://supersimple.com/song/our-listening-ears/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":139,"durationSource":"https://www.youtube.com/watch?v=uBweptmCYZg"},
+    {"title":"It’s a Dog","url":"https://www.youtube.com/watch?v=tNK0ToOgntw","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":118,"durationSource":"https://www.youtube.com/watch?v=tNK0ToOgntw"},
+    {"title":"Hop Little Rabbit","url":"https://www.youtube.com/watch?v=qrNTBtkOk8k","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/hop-little-rabbit","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":94,"durationSource":"https://www.youtube.com/watch?v=qrNTBtkOk8k"},
+    {"title":"This Is My Face","url":"https://www.youtube.com/watch?v=TNwUe8RghO8","language":"en","source":"https://supersimple.com/song/this-is-my-face-caitie/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":128,"durationSource":"https://www.youtube.com/watch?v=TNwUe8RghO8"},
+    {"title":"I’m a Big Kid","url":"https://www.youtube.com/watch?v=_Semo3zTJMY","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":113,"durationSource":"https://www.youtube.com/watch?v=_Semo3zTJMY"},
+    {"title":"How Many Fingers?","url":"https://www.youtube.com/watch?v=5jbuDe0s72k","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/how-many-fingers","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":86,"durationSource":"https://www.youtube.com/watch?v=5jbuDe0s72k"},
+    {"title":"Happy Birthday To You","url":"https://www.youtube.com/watch?v=avAR7wcnhyg","language":"en","source":"https://supersimple.com/song/happy-birthday-to-you-noodle/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":128,"durationSource":"https://www.youtube.com/watch?v=avAR7wcnhyg"},
+    {"title":"Apples Are Good For You","url":"https://www.youtube.com/watch?v=9nyW8ZIACKs","language":"en","source":"https://dreamenglish.com/englishkidsvideo","publisher":"Dream English Kids","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":64,"durationSource":"https://www.youtube.com/watch?v=9nyW8ZIACKs"},
+    {"title":"How’s The Weather?","url":"https://www.youtube.com/watch?v=I8GeA3anPdo","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/hows-the-weather","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":104,"durationSource":"https://www.youtube.com/watch?v=I8GeA3anPdo"},
+    {"title":"Everybody Celebrate","url":"https://www.youtube.com/watch?v=iHP8FGwzjJg","language":"en","source":"https://supersimple.com/song/everybody-celebrate/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":153,"durationSource":"https://www.youtube.com/watch?v=iHP8FGwzjJg"},
+    {"title":"I Can Hop","url":"https://www.youtube.com/watch?v=QFCkONe4J_8","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/i-can-hop","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":131,"durationSource":"https://www.youtube.com/watch?v=QFCkONe4J_8"},
+    {"title":"I'm Going On A Trip","url":"https://www.youtube.com/watch?v=wtX9hMdLuew","language":"en","source":"https://supersimple.com/song/im-going-on-a-trip/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":196,"durationSource":"https://www.youtube.com/watch?v=wtX9hMdLuew"},
+    {"title":"I Can See a Rainbow","url":"https://www.youtube.com/watch?v=fmr9JBacbD0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/i-can-see-a-rainbow","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":109,"durationSource":"https://www.youtube.com/watch?v=fmr9JBacbD0"},
+    {"title":"I Want Stew","url":"https://www.youtube.com/watch?v=p_oOrD1JsGA","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/i-want-stew","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":148,"durationSource":"https://www.youtube.com/watch?v=p_oOrD1JsGA"},
+    {"title":"I Spy","url":"https://www.youtube.com/watch?v=9IaCGypvb7Y","language":"en","source":"https://supersimple.com/song/i-spy-caitie/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":195,"durationSource":"https://www.youtube.com/watch?v=9IaCGypvb7Y"},
+    {"title":"If You’re Happy","url":"https://www.youtube.com/watch?v=Rz1Xn1vzOM4","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/if-youre-happy","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":273,"durationSource":"https://www.youtube.com/watch?v=Rz1Xn1vzOM4"},
+    {"title":"Fruit Is Yummy","url":"https://www.youtube.com/watch?v=DDjOLRNby20","language":"en","source":"https://supersimple.com/song/fruit-is-yummy/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":164,"durationSource":"https://www.youtube.com/watch?v=DDjOLRNby20"},
+    {"title":"I Love Eating Vegetables","url":"https://www.youtube.com/watch?v=tjT_nFtKTas","language":"en","source":"https://supersimple.com/song/i-love-eating-vegetables/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":129,"durationSource":"https://www.youtube.com/watch?v=tjT_nFtKTas"},
+    {"title":"I’m H.A.P.P.Y.","url":"https://www.youtube.com/watch?v=zZMXgDFZwv0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/im-h-a-p-p-y","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":101,"durationSource":"https://www.youtube.com/watch?v=zZMXgDFZwv0"},
+    {"title":"If You Like Pasta","url":"https://www.youtube.com/watch?v=UXt2bNp77u0","language":"en","source":"https://supersimple.com/song/if-you-like-pasta/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":138,"durationSource":"https://www.youtube.com/watch?v=UXt2bNp77u0"},
+    {"title":"I’m Hungry","url":"https://www.youtube.com/watch?v=CCke0NvGy70","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/im-hungry","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":80,"durationSource":"https://www.youtube.com/watch?v=CCke0NvGy70"},
+    {"title":"Are You Hungry? #2","url":"https://www.youtube.com/watch?v=34P24YLCRhM","language":"en","source":"https://supersimple.com/song/are-you-hungry-2/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":120,"durationSource":"https://www.youtube.com/watch?v=34P24YLCRhM"},
+    {"title":"I’m Thirsty","url":"https://www.youtube.com/watch?v=fFjM28h5TuQ","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/im-thirsty","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":81,"durationSource":"https://www.youtube.com/watch?v=fFjM28h5TuQ"},
+    {"title":"One For You, One For Me","url":"https://www.youtube.com/watch?v=u9K7gO3Onro","language":"en","source":"https://supersimple.com/song/one-for-you-one-for-me-featuring-noodle-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":161,"durationSource":"https://www.youtube.com/watch?v=u9K7gO3Onro"},
+    {"title":"Jack in the Box","url":"https://www.youtube.com/watch?v=kntNwKck4ME","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/jack-in-the-box","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":110,"durationSource":"https://www.youtube.com/watch?v=kntNwKck4ME"},
+    {"title":"Pizza Party (Caitie)","url":"https://www.youtube.com/watch?v=KT8EXcf6Ixs","language":"en","source":"https://supersimple.com/song/pizza-party-featuring-caitie/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":125,"durationSource":"https://www.youtube.com/watch?v=KT8EXcf6Ixs"},
+    {"title":"Jelly Beans","url":"https://www.youtube.com/watch?v=6k2ZWoLZDuo","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/jelly-beans","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":86,"durationSource":"https://www.youtube.com/watch?v=6k2ZWoLZDuo"},
+    {"title":"Peanut Butter & Jelly","url":"https://www.youtube.com/watch?v=oZa415bNvSA","language":"en","source":"https://supersimple.com/song/peanut-butter-and-jelly-featuring-the-super-simple-puppets/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":119,"durationSource":"https://www.youtube.com/watch?v=oZa415bNvSA"},
+    {"title":"Jump Around!","url":"https://www.youtube.com/watch?v=rnV4EEKXw-g","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/jump-around","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":64,"durationSource":"https://www.youtube.com/watch?v=rnV4EEKXw-g"},
+    {"title":"Picked A Strawberry","url":"https://www.youtube.com/watch?v=DW92lXc10cQ","language":"en","source":"https://supersimple.com/song/picked-a-strawberry/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":188,"durationSource":"https://www.youtube.com/watch?v=DW92lXc10cQ"},
+    {"title":"Jump Up High!","url":"https://www.youtube.com/watch?v=E7GiYRJY7Cw","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/jump-up-high","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":97,"durationSource":"https://www.youtube.com/watch?v=E7GiYRJY7Cw"},
+    {"title":"The Muffin Man","url":"https://www.youtube.com/watch?v=fXFg5QsTcLQ","language":"en","source":"https://supersimple.com/song/muffin-man/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":127,"durationSource":"https://www.youtube.com/watch?v=fXFg5QsTcLQ"},
+    {"title":"Let’s Be Planes","url":"https://www.youtube.com/watch?v=YU8VOhXpLi0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/lets-be-planes","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":121,"durationSource":"https://www.youtube.com/watch?v=YU8VOhXpLi0"},
+    {"title":"Apples & Bananas","url":"https://www.youtube.com/watch?v=Ir_aVUKUCQs","language":"en","source":"https://supersimple.com/song/apples-and-bananas/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":187,"durationSource":"https://www.youtube.com/watch?v=Ir_aVUKUCQs"},
+    {"title":"Let’s Go Shopping","url":"https://www.youtube.com/watch?v=hugeGgKsYCA","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/lets-go-shopping","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":107,"durationSource":"https://www.youtube.com/watch?v=hugeGgKsYCA"},
+    {"title":"The Ice Cream Song","url":"https://www.youtube.com/watch?v=KbrSWbuWtmc","language":"en","source":"https://supersimple.com/song/the-ice-cream-song/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":200,"durationSource":"https://www.youtube.com/watch?v=KbrSWbuWtmc"},
+    {"title":"Let’s Go To The Farm","url":"https://www.youtube.com/watch?v=7HXKhuw6ekU","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/lets-go-to-the-farm","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":82,"durationSource":"https://www.youtube.com/watch?v=7HXKhuw6ekU"},
+    {"title":"Who Took The Cookie?","url":"https://www.youtube.com/watch?v=OzKY5YHnOTg","language":"en","source":"https://supersimple.com/song/who-took-the-cookie/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":122,"durationSource":"https://www.youtube.com/watch?v=OzKY5YHnOTg"},
+    {"title":"Let’s Make a Pizza","url":"https://www.youtube.com/watch?v=wkvfztlC2ho","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/lets-make-a-pizza","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":108,"durationSource":"https://www.youtube.com/watch?v=wkvfztlC2ho"},
+    {"title":"One Potato, Two Potatoes","url":"https://www.youtube.com/watch?v=efMHLkyb7ho","language":"en","source":"https://supersimple.com/song/one-potato-two-potatoes/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":97,"durationSource":"https://www.youtube.com/watch?v=efMHLkyb7ho"},
+    {"title":"Let’s Make a Sandwich","url":"https://www.youtube.com/watch?v=mK4O8hi30UA","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/lets-make-a-sandwich","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":110,"durationSource":"https://www.youtube.com/watch?v=mK4O8hi30UA"},
+    {"title":"In The Kitchen","url":"https://www.youtube.com/watch?v=2sClBxucyf8","language":"en","source":"https://supersimple.com/song/in-the-kitchen/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":135,"durationSource":"https://www.youtube.com/watch?v=2sClBxucyf8"},
+    {"title":"Let’s Shake Hands","url":"https://www.youtube.com/watch?v=IsN80FCFLYQ","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/lets-shake-hands","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":122,"durationSource":"https://www.youtube.com/watch?v=IsN80FCFLYQ"},
+    {"title":"Clean Up!","url":"https://www.youtube.com/watch?v=IMd3oj7W4FU","language":"en","source":"https://supersimple.com/song/clean-up-featuring-noodle-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":111,"durationSource":"https://www.youtube.com/watch?v=IMd3oj7W4FU"},
+    {"title":"Octopus","url":"https://www.youtube.com/watch?v=DqFKIc8lHHw","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/octopus","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":77,"durationSource":"https://www.youtube.com/watch?v=DqFKIc8lHHw"},
+    {"title":"This Is The Way","url":"https://www.youtube.com/watch?v=pEx5entLOFQ","language":"en","source":"https://supersimple.com/song/this-is-the-way-featuring-noodle-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":130,"durationSource":"https://www.youtube.com/watch?v=pEx5entLOFQ"},
+    {"title":"On In Under By","url":"https://www.youtube.com/watch?v=DHb4-CCif7U","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/on-in-under-by","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":83,"durationSource":"https://www.youtube.com/watch?v=DHb4-CCif7U"},
+    {"title":"First We Wash Our Hands","url":"https://www.youtube.com/watch?v=KgCjQBIZ-BM","language":"en","source":"https://supersimple.com/song/first-we-wash-our-hands/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":154,"durationSource":"https://www.youtube.com/watch?v=KgCjQBIZ-BM"},
+    {"title":"On, In, Under","url":"https://www.youtube.com/watch?v=jSvjtePq_TE","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/on-in-under","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":75,"durationSource":"https://www.youtube.com/watch?v=jSvjtePq_TE"},
+    {"title":"The Bath Song","url":"https://www.youtube.com/watch?v=aUgy3u5Mvzk","language":"en","source":"https://supersimple.com/song/bath-song/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":138,"durationSource":"https://www.youtube.com/watch?v=aUgy3u5Mvzk"},
+    {"title":"Rudolph’s Nose (Classroom Version)","url":"https://www.youtube.com/watch?v=Kb3Z6kpxWuI","language":"en","source":"https://www.mapleleaflearning.com/song/rudolphs-nose-classroom-version","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":104,"durationSource":"https://www.youtube.com/watch?v=Kb3Z6kpxWuI"},
+    {"title":"Seasons","url":"https://www.youtube.com/watch?v=VS9qBeInJ0U","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/seasons","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":83,"durationSource":"https://www.youtube.com/watch?v=VS9qBeInJ0U"},
+    {"title":"Seven Steps","url":"https://www.youtube.com/watch?v=Vk09KBeV_1o","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/seven-steps","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":124,"durationSource":"https://www.youtube.com/watch?v=Vk09KBeV_1o"},
+    {"title":"Walking In The Forest","url":"https://www.youtube.com/watch?v=6K9efp_taTM","language":"en","source":"https://supersimple.com/song/walking-in-the-forest-featuring-noodle-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":253,"durationSource":"https://www.youtube.com/watch?v=6K9efp_taTM"},
+    {"title":"Shake Shake","url":"https://www.youtube.com/watch?v=rZHNtZFzgzo","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/shake-shake","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":150,"durationSource":"https://www.youtube.com/watch?v=rZHNtZFzgzo"},
+    {"title":"Little Birdie","url":"https://www.youtube.com/watch?v=7SxqpsDI2ho","language":"en","source":"https://supersimple.com/song/little-birdie/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":171,"durationSource":"https://www.youtube.com/watch?v=7SxqpsDI2ho"},
+    {"title":"Skidamarinkidink","url":"https://www.youtube.com/watch?v=0ImegkSM9To","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/skidamarinkidink","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":106,"durationSource":"https://www.youtube.com/watch?v=0ImegkSM9To"},
+    {"title":"I Love The Ocean","url":"https://www.youtube.com/watch?v=i0IkKIQoblI","language":"en","source":"https://supersimple.com/song/i-love-the-ocean/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":124,"durationSource":"https://www.youtube.com/watch?v=i0IkKIQoblI"},
+    {"title":"Teddy Bear","url":"https://www.youtube.com/watch?v=inAtbB8sgtQ","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/teddy-bear","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":107,"durationSource":"https://www.youtube.com/watch?v=inAtbB8sgtQ"},
+    {"title":"Good Morning, It’s Such A Beautiful Day","url":"https://www.youtube.com/watch?v=K53J44ioDxI","language":"en","source":"https://supersimple.com/song/good-morning-its-such-a-beautiful-day/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":110,"durationSource":"https://www.youtube.com/watch?v=K53J44ioDxI"},
+    {"title":"Telescope","url":"https://www.youtube.com/watch?v=75iPEHlu2Us","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/telescope","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":292,"durationSource":"https://www.youtube.com/watch?v=75iPEHlu2Us"},
+    {"title":"Raindrops Falling","url":"https://www.youtube.com/watch?v=Lxd64ix4sG4","language":"en","source":"https://supersimple.com/song/raindrops-falling/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":165,"durationSource":"https://www.youtube.com/watch?v=Lxd64ix4sG4"},
+    {"title":"Tell Me Tell Me","url":"https://www.youtube.com/watch?v=Zdil0wA3K1g","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/tell-me-tell-me","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":91,"durationSource":"https://www.youtube.com/watch?v=Zdil0wA3K1g"},
+    {"title":"Walking In The Jungle","url":"https://www.youtube.com/watch?v=ADf8x8Z50y0","language":"en","source":"https://supersimple.com/song/walking-in-the-jungle-featuring-noodle-pals/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":213,"durationSource":"https://www.youtube.com/watch?v=ADf8x8Z50y0"},
+    {"title":"The Seasons Song","url":"https://www.youtube.com/watch?v=C_Sc5ZjdfFI","language":"en","source":"https://supersimple.com/song/seasons-song/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":179,"durationSource":"https://www.youtube.com/watch?v=C_Sc5ZjdfFI"},
+    {"title":"The ABC Party","url":"https://www.youtube.com/watch?v=9yE1bK6_ICw","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/the-abc-party","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":122,"durationSource":"https://www.youtube.com/watch?v=9yE1bK6_ICw"},
+    {"title":"The Animal Song","url":"https://www.youtube.com/watch?v=wCfWmlnJl-A","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/the-animal-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":121,"durationSource":"https://www.youtube.com/watch?v=wCfWmlnJl-A"},
+    {"title":"The Rainbow Song","url":"https://www.youtube.com/watch?v=wceMsYSyNUQ","language":"en","source":"https://supersimple.com/song/rainbow-song/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":160,"durationSource":"https://www.youtube.com/watch?v=wceMsYSyNUQ"},
+    {"title":"The Balloon Song","url":"https://www.youtube.com/watch?v=rgJFII2ZU9w","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/the-balloon-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":115,"durationSource":"https://www.youtube.com/watch?v=rgJFII2ZU9w"},
+    {"title":"I Love The Mountains","url":"https://www.youtube.com/watch?v=mmjbF3A30eQ","language":"en","source":"https://supersimple.com/song/i-love-the-mountains/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":133,"durationSource":"https://www.youtube.com/watch?v=mmjbF3A30eQ"},
+    {"title":"The Beach","url":"https://www.youtube.com/watch?v=PgvvLNsO5Q8","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/the-beach","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":76,"durationSource":"https://www.youtube.com/watch?v=PgvvLNsO5Q8"},
+    {"title":"And The Green Grass Grew","url":"https://www.youtube.com/watch?v=Nktg1Wjs4l4","language":"en","source":"https://supersimple.com/song/and-the-green-grass-grew/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":155,"durationSource":"https://www.youtube.com/watch?v=Nktg1Wjs4l4"},
+    {"title":"The Circle Song","url":"https://www.youtube.com/watch?v=UiPLLTf9Ebk","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/the-circle-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":132,"durationSource":"https://www.youtube.com/watch?v=UiPLLTf9Ebk"},
+    {"title":"The Bear Went Over The Mountain","url":"https://www.youtube.com/watch?v=KCLjdL8g-8s","language":"en","source":"https://supersimple.com/song/bear-went-over-the-mountain/","publisher":"Super Simple Songs","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":143,"durationSource":"https://www.youtube.com/watch?v=KCLjdL8g-8s"},
+    {"title":"The Elephant Dance","url":"https://www.youtube.com/watch?v=u_MaD54TAqk","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/the-elephant-dance","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":233,"durationSource":"https://www.youtube.com/watch?v=u_MaD54TAqk"},
+    {"title":"The Feelings Song","url":"https://www.youtube.com/watch?v=znj1C8pBxUo","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/the-feelings-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":117,"durationSource":"https://www.youtube.com/watch?v=znj1C8pBxUo"},
+    {"title":"The Greetings Song","url":"https://www.youtube.com/watch?v=gVIFEVLzP4o","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/the-greetings-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":67,"durationSource":"https://www.youtube.com/watch?v=gVIFEVLzP4o"},
+    {"title":"The Hammer Song","url":"https://www.youtube.com/watch?v=KbbRNYBOlcs","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/the-hammer-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":97,"durationSource":"https://www.youtube.com/watch?v=KbbRNYBOlcs"},
+    {"title":"The Hokey Pokey","url":"https://www.youtube.com/watch?v=BiUrCc-MFe0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/the-hokey-pokey","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":111,"durationSource":"https://www.youtube.com/watch?v=BiUrCc-MFe0"},
+    {"title":"The Ice Cream Song","url":"https://www.youtube.com/watch?v=BqVkRSO2h_M","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/the-ice-cream-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":59,"durationSource":"https://www.youtube.com/watch?v=BqVkRSO2h_M"},
+    {"title":"The Parachute Dance","url":"https://www.youtube.com/watch?v=ysWLALtSlHc","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/the-parachute-dance","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":112,"durationSource":"https://www.youtube.com/watch?v=ysWLALtSlHc"},
+    {"title":"The Snail Song","url":"https://www.youtube.com/watch?v=uuuv0Lc3cXk","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/the-snail-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":134,"durationSource":"https://www.youtube.com/watch?v=uuuv0Lc3cXk"},
+    {"title":"The Vowel Song","url":"https://www.youtube.com/watch?v=fR-BLFZyAWs","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/the-vowel-song","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSeconds":94,"durationSource":"https://www.youtube.com/watch?v=fR-BLFZyAWs"},
+    {"title":"The Walking Song","url":"https://www.youtube.com/watch?v=_pZD1eLHADI","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/the-walking-song","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":96,"durationSource":"https://www.youtube.com/watch?v=_pZD1eLHADI"},
+    {"title":"The Wheels on the Bus","url":"https://www.youtube.com/watch?v=rAod_SiQ5rw","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/the-wheels-on-the-bus","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":176,"durationSource":"https://www.youtube.com/watch?v=rAod_SiQ5rw"},
+    {"title":"The Zoo","url":"https://www.youtube.com/watch?v=Wuq911PyuXA","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/the-zoo","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":104,"durationSource":"https://www.youtube.com/watch?v=Wuq911PyuXA"},
+    {"title":"Three Ladybugs","url":"https://www.youtube.com/watch?v=5PT8cltGUTU","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-green/song/three-ladybugs","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":67,"durationSource":"https://www.youtube.com/watch?v=5PT8cltGUTU"},
+    {"title":"Vehicles","url":"https://www.youtube.com/watch?v=YjswctbXc_c","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/vehicles","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":139,"durationSource":"https://www.youtube.com/watch?v=YjswctbXc_c"},
+    {"title":"We’re Going on a Picnic","url":"https://www.youtube.com/watch?v=1WNxXjSTQWo","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-purple/song/were-going-on-a-picnic","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":113,"durationSource":"https://www.youtube.com/watch?v=1WNxXjSTQWo"},
+    {"title":"What Can You Do?","url":"https://www.youtube.com/watch?v=qI7nYvVXudo","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/what-can-you-do","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":88,"durationSource":"https://www.youtube.com/watch?v=qI7nYvVXudo"},
+    {"title":"What Color Is It?","url":"https://www.youtube.com/watch?v=l8_P6lzxsW8","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-yellow/song/what-color-is-it","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":76,"durationSource":"https://www.youtube.com/watch?v=l8_P6lzxsW8"},
+    {"title":"What Do You Like to Do?","url":"https://www.youtube.com/watch?v=tYNap8gVNK4","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/what-do-you-like-to-do","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":84,"durationSource":"https://www.youtube.com/watch?v=tYNap8gVNK4"},
+    {"title":"What Do You Want to Do?","url":"https://www.youtube.com/watch?v=M6n96yjmKLY","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/what-do-you-want-to-do","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":87,"durationSource":"https://www.youtube.com/watch?v=M6n96yjmKLY"},
+    {"title":"What Time Is It?","url":"https://www.youtube.com/watch?v=hqnc_PcvoB0","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/what-time-is-it","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSeconds":112,"durationSource":"https://www.youtube.com/watch?v=hqnc_PcvoB0"},
+    {"title":"Where Are You From?","url":"https://www.youtube.com/watch?v=l6A2EFkjXq4","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-learn-orange/song/where-are-you-from","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSeconds":111,"durationSource":"https://www.youtube.com/watch?v=l6A2EFkjXq4"},
+    {"title":"Yummy Vegetables","url":"https://www.youtube.com/watch?v=YCVindaVQPA","language":"en","source":"https://www.mapleleaflearning.com/album/sing-and-play-blue/song/yummy-vegetables","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":76,"durationSource":"https://www.youtube.com/watch?v=YCVindaVQPA"},
+    {"title":"If You’re Sleepy And You Know It","url":"https://www.youtube.com/watch?v=wDLJaMnBJ-s","language":"en","durationSeconds":154,"source":"https://supersimple.com/song/if-youre-sleepy-and-you-know-it/","publisher":"Super Simple Songs","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=wDLJaMnBJ-s"},
+    {"title":"Sweet Dreams","url":"https://www.youtube.com/watch?v=OKbpLQp509Y","language":"en","durationSeconds":188,"source":"https://supersimple.com/song/sweet-dreams/","publisher":"Super Simple Songs","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=OKbpLQp509Y"},
+    {"title":"Nap Time","url":"https://www.youtube.com/watch?v=Yq6qYbwqAk8","language":"en","durationSeconds":165,"source":"https://supersimple.com/song/nap-time/","publisher":"Super Simple Songs","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=Yq6qYbwqAk8"},
+    {"title":"Rock-A-Bye Little One","url":"https://www.youtube.com/watch?v=1jX8XyYvtWs","language":"en","durationSeconds":158,"source":"https://supersimple.com/song/rock-a-bye-little-one/","publisher":"Super Simple Songs","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=1jX8XyYvtWs"},
+    {"title":"With My Heart","url":"https://www.youtube.com/watch?v=G-yr0j5pLQ0","language":"en","durationSeconds":120,"source":"https://supersimple.com/song/with-my-heart-noodle-and-pals/","publisher":"Noodle & Pals","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=G-yr0j5pLQ0"},
+    {"title":"Tucked In My Bed","url":"https://www.youtube.com/watch?v=MXPTSgeb5X4","language":"en","durationSeconds":244,"source":"https://supersimple.com/song/tucked-in-my-bed/","publisher":"Rhymington Square (Super Simple)","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=MXPTSgeb5X4"},
+    {"title":"Row Row Row Your Boat","url":"https://www.youtube.com/watch?v=8RPGN_w5zno","language":"en","durationSeconds":131,"source":"https://supersimple.com/song/row-row-row-your-boat-featuring-noodle-pals/","publisher":"Noodle & Pals","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=8RPGN_w5zno"},
+    {"title":"Peekaboo","url":"https://www.youtube.com/watch?v=lVFj91Z1AfM","language":"en","durationSeconds":92,"source":"https://supersimple.com/song/peekaboo/","publisher":"Super Simple Songs","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=lVFj91Z1AfM"},
+    {"title":"The King of Kindergarten","url":"https://www.youtube.com/watch?v=mz6o8b2bFd0","language":"en","durationSeconds":378,"source":"https://storylineonline.net/books/the-king-of-kindergarten/","publisher":"StorylineOnline","ages":["3~5세"],"durationSource":"https://www.youtube.com/watch?v=mz6o8b2bFd0"},
+    {"title":"Star Light, Star Bright (Finny the Shark)","url":"https://www.youtube.com/watch?v=Rpl2CTBilGE","language":"en","durationSeconds":109,"source":"https://supersimple.com/song/star-light-star-bright-finny-the-shark/","publisher":"Super Simple Songs","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=Rpl2CTBilGE"},
+    {"title":"Beddy-Bye Butterfly","url":"https://www.youtube.com/watch?v=ij_eHTvhIlE","language":"en","durationSeconds":206,"source":"https://supersimple.com/song/beddy-bye-butterfly/","publisher":"Super Simple Songs","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=ij_eHTvhIlE"},
+    {"title":"Hush Little Baby","url":"https://www.youtube.com/watch?v=f_raDpgx_3M","language":"en","durationSeconds":143,"source":"https://supersimple.com/song/hush-little-baby/","publisher":"Super Simple Songs","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=f_raDpgx_3M"},
+    {"title":"Five Little Chicks","url":"https://www.youtube.com/watch?v=FSZ9Wy0o4ww","language":"en","durationSeconds":216,"source":"https://supersimple.com/song/five-little-chicks/","publisher":"Super Simple Songs","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=FSZ9Wy0o4ww"},
+    {"title":"My Teddy Bear","url":"https://www.youtube.com/watch?v=666UZRBO5q8","language":"en","durationSeconds":139,"source":"https://supersimple.com/song/my-teddy-bear/","publisher":"Super Simple Songs","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=666UZRBO5q8"},
+    {"title":"Little Snowflake","url":"https://www.youtube.com/watch?v=tbbKjDjMDok","language":"en","durationSeconds":169,"source":"https://supersimple.com/song/little-snowflake/","publisher":"Super Simple Songs","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=tbbKjDjMDok"},
+    {"title":"Hush Little Baby (Storybook)","url":"https://www.youtube.com/watch?v=vEq9Z1dCRFo","language":"en","durationSeconds":159,"source":"https://supersimple.com/super-simple-storytime/hush-little-baby-storybook/","publisher":"Super Simple Play","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/watch?v=vEq9Z1dCRFo"},
+    {"title":"Hello Song with Elmo, Abby, and Cookie Monster","url":"https://www.youtube.com/watch?v=h83AEMWKuhM","language":"en","durationSeconds":127,"source":"https://sesameworkshop.org/resources/hello-song/","publisher":"Sesame Street","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/watch?v=h83AEMWKuhM"},
+    {"title":"The Sleep Song","url":"https://www.youtube.com/watch?v=gJd1H53yra8","language":"en","durationSeconds":156,"source":"https://sesameworkshop.org/resources/the-sleep-song/","publisher":"Sesame Street","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/watch?v=gJd1H53yra8"},
+    {"title":"Sharing Cookies","url":"https://www.youtube.com/watch?v=gMsL8JQtC84","language":"en","durationSeconds":214,"source":"https://sesameworkshop.org/resources/sharing-cookies/","publisher":"Sesame Street","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/watch?v=gMsL8JQtC84"},
+    {"title":"Hum Along to Sunny Days With Elmo and Friends","url":"https://www.youtube.com/watch?v=sdACgV2Tx7s","language":"en","durationSeconds":30,"source":"https://sesameworkshop.org/resources/hum-along-to-sunny-days-with-elmo-and-friends/","publisher":"Sesame Street","ages":["0~12개월","12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/watch?v=sdACgV2Tx7s"},
+    {"title":"Open Shut Them","url":"https://www.youtube.com/watch?v=RNUZBHlRH4Y","language":"en","durationSeconds":147,"source":"https://supersimple.com/song/open-shut-them/","publisher":"Super Simple Songs","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=RNUZBHlRH4Y"},
+    {"title":"Where Is Baby?","url":"https://www.youtube.com/watch?v=UxyN-HgosQ8","language":"en","durationSeconds":193,"source":"https://supersimple.com/song/where-is-baby/","publisher":"Super Simple Songs","ages":["0~12개월","12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=UxyN-HgosQ8"},
+    {"title":"Peekaboo with Tobee","url":"https://www.youtube.com/watch?v=r0jXMuhx6xI","language":"en","durationSeconds":230,"source":"https://supersimple.com/sing-along-with-tobee/peekaboo/","publisher":"Tobee & Friends","ages":["12~24개월","24~36개월"],"durationSource":"https://www.youtube.com/watch?v=r0jXMuhx6xI"},
+    {"title":"Fishing in the Ball Pit 🔴🟣🟡🔵🟠 Colours Song for Kids","url":"https://www.youtube.com/watch?v=8UuT2iQ7bmI","language":"en","durationSeconds":193,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Fishy Fishy Turtle 🐟🐢 Circle Time Songs - Learn to Wash Your Hands","url":"https://www.youtube.com/watch?v=YSlX8W9vW5w","language":"en","durationSeconds":146,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Can You Find the Yummy Fruit? 🍉","url":"https://www.youtube.com/watch?v=96IRzYOGtps","language":"en","durationSeconds":219,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Alphabet Lunchbox 🍎 ABC Songs for Kids - Learn the alphabet","url":"https://www.youtube.com/watch?v=AbOqY45sxRY","language":"en","durationSeconds":224,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Head, Shoulders, Knees and Toes - with The Mik Maks! Nursery Rhyme","url":"https://www.youtube.com/watch?v=1XnvLRiJq-s","language":"en","durationSeconds":163,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Pop the Bubbles - Learn Colours 🟡🟣🟢🔴 Kids Color Song","url":"https://www.youtube.com/watch?v=7fxR_IsDt5g","language":"en","durationSeconds":147,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Let's Drive - Driving In My Car Song","url":"https://www.youtube.com/watch?v=MWV9PgbR5Ug","language":"en","durationSeconds":183,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"What Color Am I Wearing?","url":"https://www.youtube.com/watch?v=TCYVm0aS-Ks","language":"en","durationSeconds":190,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Bounce Like a Bunny! 🐰 Kids Songs & Nursery Rhymes","url":"https://www.youtube.com/watch?v=XtHuyUFtY-Y","language":"en","durationSeconds":126,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"See You at the Market - Kids Song about fruits & vegetables","url":"https://www.youtube.com/watch?v=RpSX7xgUS1E","language":"en","durationSeconds":181,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"The Animal Sounds Song - Bounce Patrol","url":"https://www.youtube.com/watch?v=LPNetMgYeJU","language":"en","durationSeconds":176,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"\"Alphabet Occupations\" - ABC Jobs Song for Kids","url":"https://www.youtube.com/watch?v=r6Oxqyd5qUw","language":"en","durationSeconds":218,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Counting Song","url":"https://www.youtube.com/watch?v=hXjC7jYsR6Y","language":"en","durationSeconds":119,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Colors of the Rainbow - Kids Song","url":"https://www.youtube.com/watch?v=nkN6MPJSzAs","language":"en","durationSeconds":155,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Can You Find the Animals? 🐘","url":"https://www.youtube.com/watch?v=ZK6NsTHa_Ec","language":"en","durationSeconds":220,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"\"Alphabet Transport\" - ABC Transportation Song for Kids","url":"https://www.youtube.com/watch?v=zWss7p8DjVU","language":"en","durationSeconds":237,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Alice the Camel - Kids Songs 🐫","url":"https://www.youtube.com/watch?v=1QLNvN4_swY","language":"en","durationSeconds":139,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Ten Little Animals (Counting Animals at the Zoo) 🐘🐒🐊🦋🐧 Kids Counting Song","url":"https://www.youtube.com/watch?v=QNtDnC3KuiM","language":"en","durationSeconds":128,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Five Little Speckled Frogs 🐸 Kids Nursery Rhymes","url":"https://www.youtube.com/watch?v=yefSNXi91kQ","language":"en","durationSeconds":134,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"The Ants Go Marching - Kids Songs and Nursery Rhymes","url":"https://www.youtube.com/watch?v=X9LEPmdCQCA","language":"en","durationSeconds":147,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Old MacDonald Had a Farm (Acoustic Version)","url":"https://www.youtube.com/watch?v=V_eNuAqBNwI","language":"en","durationSeconds":220,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Wheels on the Bus - Nursery Rhymes and Kids Songs","url":"https://www.youtube.com/watch?v=hvzMmwRNIfQ","language":"en","durationSeconds":232,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"BINGO - Kids Nursery Rhyme","url":"https://www.youtube.com/watch?v=JlermOFGK1M","language":"en","durationSeconds":148,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"If You're Happy and You Know It - with The Wiggles @thewiggles","url":"https://www.youtube.com/watch?v=sCbOGCY-3Uk","language":"en","durationSeconds":127,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Rain Rain Go Away - Nursery Rhyme with Rainy Day Activities! Nursery Rhymes & Songs for Children","url":"https://www.youtube.com/watch?v=fyLDlFkxxAo","language":"en","durationSeconds":150,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Five Little Ducks","url":"https://www.youtube.com/watch?v=x-KQvzuxtMc","language":"en","durationSeconds":170,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Ten in the Bed - Nursery Rhymes & Kids Songs","url":"https://www.youtube.com/watch?v=v2eSlYSUvFY","language":"en","durationSeconds":210,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Friends Song","url":"https://www.youtube.com/watch?v=GO8pPyQ3ZpA","language":"en","durationSeconds":177,"source":"https://www.youtube.com/@BouncePatrol","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol"},
+    {"title":"Teeny Tiny Ballerina 🩰 – Kids Song","url":"https://www.youtube.com/watch?v=bBv-lP_8bVE","language":"en","durationSeconds":151,"source":"https://www.youtube.com/@BouncePatrol/videos","publisher":"Bounce Patrol","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol/videos"},
+    {"title":"Can You Find the Vehicles? 🚒","url":"https://www.youtube.com/watch?v=O3PoiNME29Q","language":"en","durationSeconds":239,"source":"https://www.youtube.com/@BouncePatrol/videos","publisher":"Bounce Patrol","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol/videos"},
+    {"title":"Finger Family - Jobs and Occupations 👩‍⚕️👩‍🚒👨‍🏫 Kids Nursery Rhymes","url":"https://www.youtube.com/watch?v=kIrUHPvIaVQ","language":"en","durationSeconds":111,"source":"https://www.youtube.com/@BouncePatrol/videos","publisher":"Bounce Patrol","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@BouncePatrol/videos"},
+    {"title":"The Clothing Song","url":"https://www.youtube.com/watch?v=_cBmnRsh8Hw","language":"en","durationSeconds":65,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Vehicles Song with The Kids' Picture Show","url":"https://www.youtube.com/watch?v=a06OryxLE_Q","language":"en","durationSeconds":90,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Good Morning Song for Kids","url":"https://www.youtube.com/watch?v=-0o79IMmAYE","language":"en","durationSeconds":135,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"What's your name?","url":"https://www.youtube.com/watch?v=Uv1JkBL5728","language":"en","durationSeconds":57,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Where is it?","url":"https://www.youtube.com/watch?v=8F0NYBBKczM","language":"en","durationSeconds":94,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Learn Vehicles for Kids","url":"https://www.youtube.com/watch?v=ACDZebcb2R0","language":"en","durationSeconds":308,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Open, Close!","url":"https://www.youtube.com/watch?v=E_VcSQn73do","language":"en","durationSeconds":111,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Walking in the Garden","url":"https://www.youtube.com/watch?v=ZdLRBCefQVo","language":"en","durationSeconds":158,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"What Do You Do Every Day?","url":"https://www.youtube.com/watch?v=n8udKiSaN1A","language":"en","durationSeconds":88,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Let's Go to the Playground","url":"https://www.youtube.com/watch?v=DjYzRZidCFE","language":"en","durationSeconds":146,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Can You Find Something Purple?","url":"https://www.youtube.com/watch?v=mhnjryKCoL8","language":"en","durationSeconds":122,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"If All the Raindrops","url":"https://www.youtube.com/watch?v=cwA3DXxiFoI","language":"en","durationSeconds":149,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Can You Find Something Yellow?","url":"https://www.youtube.com/watch?v=H5NCQqT6rhE","language":"en","durationSeconds":122,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Can / Can't - Simple Skits","url":"https://www.youtube.com/watch?v=oCAZMW4jMX8","language":"en","durationSeconds":66,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Like Don't Like - Simple Skits","url":"https://www.youtube.com/watch?v=W_siaVSv3Qs","language":"en","durationSeconds":65,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Self Introduction","url":"https://www.youtube.com/watch?v=KCZAtgacc7I","language":"en","durationSeconds":91,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"What Is It? - Simple Skits","url":"https://www.youtube.com/watch?v=QaVtMIpObH8","language":"en","durationSeconds":110,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Like To - Simple Skits","url":"https://www.youtube.com/watch?v=onzg3RF4-xk","language":"en","durationSeconds":77,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"What Do You Want? - Simple Skits","url":"https://www.youtube.com/watch?v=_ISGxmJYliU","language":"en","durationSeconds":78,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"What Can You Make With Your Hands - Simple Skits","url":"https://www.youtube.com/watch?v=jtvoFbXML6g","language":"en","durationSeconds":106,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Counting with Bugs - Simple Skits","url":"https://www.youtube.com/watch?v=F10LRMyMw5E","language":"en","durationSeconds":67,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"What do you do every day? - Simple Skits","url":"https://www.youtube.com/watch?v=caZwVE4Ij5I","language":"en","durationSeconds":103,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"What do you see? - Simple Skits","url":"https://www.youtube.com/watch?v=p1C_bG1wwvA","language":"en","durationSeconds":67,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"What Are You Wearing? - Simple Skits","url":"https://www.youtube.com/watch?v=h6CvRv-AH2Y","language":"en","durationSeconds":86,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Learn Musical Instrument Vocabulary","url":"https://www.youtube.com/watch?v=x_KNuMbELgI","language":"en","durationSeconds":118,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Learn Pet Vocabulary","url":"https://www.youtube.com/watch?v=rOCDzMZ-uq4","language":"en","durationSeconds":118,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Learn Singular Fruit Vocabulary","url":"https://www.youtube.com/watch?v=urzLO3aAyPE","language":"en","durationSeconds":190,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"Farm Animals","url":"https://www.youtube.com/watch?v=V_F75acghoA","language":"en","durationSeconds":190,"source":"https://www.youtube.com/@Mapleleaflearning","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning"},
+    {"title":"What Is It Doing?","url":"https://www.youtube.com/watch?v=E7EYl5QfKkU","language":"en","durationSeconds":140,"source":"https://www.youtube.com/@Mapleleaflearning/videos","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning/videos"},
+    {"title":"I Love Horses!","url":"https://www.youtube.com/watch?v=-LxZpH_Myqk","language":"en","durationSeconds":106,"source":"https://www.youtube.com/@Mapleleaflearning/videos","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning/videos"},
+    {"title":"What's That Sound?","url":"https://www.youtube.com/watch?v=oMbskHJxWmI","language":"en","durationSeconds":129,"source":"https://www.youtube.com/@Mapleleaflearning/videos","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning/videos"},
+    {"title":"What's That?","url":"https://www.youtube.com/watch?v=sUwNdoOmcJM","language":"en","durationSeconds":170,"source":"https://www.youtube.com/@Mapleleaflearning/videos","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning/videos"},
+    {"title":"Where Do You Want to Go?","url":"https://www.youtube.com/watch?v=eigYHk2vmpA","language":"en","durationSeconds":111,"source":"https://www.youtube.com/@Mapleleaflearning/videos","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning/videos"},
+    {"title":"It's so Big!","url":"https://www.youtube.com/watch?v=JVZbGrlr1-Y","language":"en","durationSeconds":102,"source":"https://www.youtube.com/@Mapleleaflearning/videos","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning/videos"},
+    {"title":"Hey! What's That Sound?","url":"https://www.youtube.com/watch?v=StJqG9qq-Vc","language":"en","durationSeconds":198,"source":"https://www.youtube.com/@Mapleleaflearning/videos","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning/videos"},
+    {"title":"Look at All the Sea Animals!","url":"https://www.youtube.com/watch?v=rI8Zzzan2c4","language":"en","durationSeconds":113,"source":"https://www.youtube.com/@Mapleleaflearning/videos","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning/videos"},
+    {"title":"A Monkey Playing the Drums!","url":"https://www.youtube.com/watch?v=8utpmlS1ITQ","language":"en","durationSeconds":101,"source":"https://www.youtube.com/@Mapleleaflearning/videos","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning/videos"},
+    {"title":"Where Do Bears Live?","url":"https://www.youtube.com/watch?v=upTv8T2FVqg","language":"en","durationSeconds":135,"source":"https://www.youtube.com/@Mapleleaflearning/videos","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning/videos"},
+    {"title":"To the Zoo!","url":"https://www.youtube.com/watch?v=5MXJS_9cZW4","language":"en","durationSeconds":250,"source":"https://www.youtube.com/@Mapleleaflearning/videos","publisher":"Maple Leaf Learning","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@Mapleleaflearning/videos"},
+    {"title":"Days of the Week Song","url":"https://www.youtube.com/watch?v=mXMofxtDPUQ","language":"en","durationSeconds":149,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Months of the Year Song","url":"https://www.youtube.com/watch?v=Fe9bnYRzFvk","language":"en","durationSeconds":212,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Hello Song for Kids","url":"https://www.youtube.com/watch?v=gghDRJVxFxU","language":"en","durationSeconds":131,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Good Morning Song for Kids (with lyrics)","url":"https://www.youtube.com/watch?v=CuI_p7a9VGs","language":"en","durationSeconds":157,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Numbers 1-20 Song","url":"https://www.youtube.com/watch?v=qi8_BWg8WDU","language":"en","durationSeconds":113,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"ABC Phonics Song","url":"https://www.youtube.com/watch?v=bNg-ZQligKQ","language":"en","durationSeconds":325,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Goodbye Song for kids","url":"https://www.youtube.com/watch?v=0LDArAJf7-c","language":"en","durationSeconds":194,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Counting 1-10 Song","url":"https://www.youtube.com/watch?v=DR-cfDsHCGA","language":"en","durationSeconds":162,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Rainbow Colors Song","url":"https://www.youtube.com/watch?v=SLZcWGQQsmg","language":"en","durationSeconds":187,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Clean Up Song","url":"https://www.youtube.com/watch?v=gPq7wzGEjqE","language":"en","durationSeconds":172,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Feelings Song","url":"https://www.youtube.com/watch?v=KivttwaXQZ4","language":"en","durationSeconds":262,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Tooth Bugs Go Away","url":"https://www.youtube.com/watch?v=oQrcmcP6bhs","language":"en","durationSeconds":193,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"So Many Colors, So Many Shapes","url":"https://www.youtube.com/watch?v=ZiOSzuXjDD0","language":"en","durationSeconds":294,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Sun, Moon, and Stars","url":"https://www.youtube.com/watch?v=vcUyDAO1Fk0","language":"en","durationSeconds":221,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"ABC Lullaby","url":"https://www.youtube.com/watch?v=g7BpB98MnpI","language":"en","durationSeconds":173,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["0~12개월","12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Weather Song for kids","url":"https://www.youtube.com/watch?v=tfAB4BXSHOA","language":"en","durationSeconds":146,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Transportation Song","url":"https://www.youtube.com/watch?v=Ut-HbauKzDw","language":"en","durationSeconds":177,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Row row row your boat video","url":"https://www.youtube.com/watch?v=UV8mI5RIs3A","language":"en","durationSeconds":111,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Shapes song for kids","url":"https://www.youtube.com/watch?v=OEbRDtCAFdU","language":"en","durationSeconds":228,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Fruit Song for Kids","url":"https://www.youtube.com/watch?v=mfReSbQ7jzE","language":"en","durationSeconds":203,"source":"https://www.youtube.com/@TheSingingWalrus","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus"},
+    {"title":"Get Dressed for the Day Song","url":"https://www.youtube.com/watch?v=KDE6i_ZZkFU","language":"en","durationSeconds":116,"source":"https://www.youtube.com/@TheSingingWalrus/videos","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus/videos"},
+    {"title":"Please and Thank You Song","url":"https://www.youtube.com/watch?v=zXIxDoCRc84","language":"en","durationSeconds":153,"source":"https://www.youtube.com/@TheSingingWalrus/videos","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus/videos"},
+    {"title":"It's a Beautiful Day","url":"https://www.youtube.com/watch?v=Iw8FddccIkQ","language":"en","durationSeconds":220,"source":"https://www.youtube.com/@TheSingingWalrus/videos","publisher":"The Singing Walrus","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus/videos"},
+    {"title":"Wash Your Hands Song","url":"https://www.youtube.com/watch?v=dDHJW4r3elE","language":"en","durationSeconds":201,"source":"https://www.youtube.com/@TheSingingWalrus/videos","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus/videos"},
+    {"title":"Vegetable Song","url":"https://www.youtube.com/watch?v=RE5tvaveVak","language":"en","durationSeconds":258,"source":"https://www.youtube.com/@TheSingingWalrus/videos","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus/videos"},
+    {"title":"Animal Sounds Song","url":"https://www.youtube.com/watch?v=zgJle_VO7Gk","language":"en","durationSeconds":345,"source":"https://www.youtube.com/@TheSingingWalrus/videos","publisher":"The Singing Walrus","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus/videos"},
+    {"title":"Funky Counting Song","url":"https://www.youtube.com/watch?v=HkkYaj0m6cg","language":"en","durationSeconds":252,"source":"https://www.youtube.com/@TheSingingWalrus/videos","publisher":"The Singing Walrus","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus/videos"},
+    {"title":"Colors Song for Kids","url":"https://www.youtube.com/watch?v=MVRxGb33-oQ","language":"en","durationSeconds":192,"source":"https://www.youtube.com/@TheSingingWalrus/videos","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus/videos"},
+    {"title":"Friends Song","url":"https://www.youtube.com/watch?v=bVCKj0T9-gc","language":"en","durationSeconds":188,"source":"https://www.youtube.com/@TheSingingWalrus/videos","publisher":"The Singing Walrus","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@TheSingingWalrus/videos"}
   ],
   "숫자·색깔·모양 같은 기초 개념": [
     {
       "title": "아기상어와 숫자송 모음",
       "url": "https://www.youtube.com/watch?v=pT6fKuzTrXY",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=pT6fKuzTrXY"
+      "source": "https://www.youtube.com/watch?v=pT6fKuzTrXY",
+      "durationSeconds": 1572,
+      "durationSource": "https://www.youtube.com/watch?v=pT6fKuzTrXY"
     },
     {
       "title": "공룡과 숫자 놀이 해요",
@@ -575,7 +693,9 @@ const VIDEOS = {
       "title": "핑크퐁 꼬리가 어디갔지? 동물 꼬리 찾기",
       "url": "https://www.youtube.com/watch?v=WEzFNy-MD3Q",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=WEzFNy-MD3Q"
+      "source": "https://www.youtube.com/watch?v=WEzFNy-MD3Q",
+      "durationSeconds": 205,
+      "durationSource": "https://www.youtube.com/watch?v=WEzFNy-MD3Q"
     },
     {
       "title": "상어가족 색깔이 어디갔지? | 아기상어 토이송 모음집",
@@ -806,7 +926,12 @@ const VIDEOS = {
     {"title":"숫자 10 배우기 · 열 마리 참새","url":"https://www.youtube.com/watch?v=GPsWw4iicvk","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=761","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":192,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"손가락 숫자 세기","url":"https://www.youtube.com/watch?v=5jfg9TZ7Rv8","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=761","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":136,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"1부터 20까지 수세기","url":"https://www.youtube.com/watch?v=_T5hgwnR48c","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=761","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":90,"ages":["24~36개월","3~5세"]},
-    {"title":"1부터 100까지 숫자세기","url":"https://www.youtube.com/watch?v=lXzBADzxoHc","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=761","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":105,"ages":["24~36개월","3~5세"]}
+    {"title":"1부터 100까지 숫자세기","url":"https://www.youtube.com/watch?v=lXzBADzxoHc","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=761","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":105,"ages":["24~36개월","3~5세"]},
+    {"title":"톰토미 숫자송","url":"https://www.youtube.com/watch?v=utl7zy3bLcY","language":"ko","durationSeconds":81,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"모양 따라 춤춰요","url":"https://www.youtube.com/watch?v=9AxZ1T4iXsA","language":"ko","durationSeconds":174,"source":"https://www.youtube.com/@hogi_korean","publisher":"호기·핑크퐁","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@hogi_korean"},
+    {"title":"알록달록 미끄럼틀","url":"https://www.youtube.com/watch?v=_oSrOF9eSEA","language":"ko","durationSeconds":107,"source":"https://www.youtube.com/@hogi_korean","publisher":"호기·핑크퐁","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@hogi_korean"},
+    {"title":"칙칙폭폭 색깔 기차","url":"https://www.youtube.com/watch?v=fu1bwFGiqyI","language":"ko","durationSeconds":152,"source":"https://www.youtube.com/@hogi_korean","publisher":"호기·핑크퐁","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@hogi_korean"},
+    {"title":"하나 둘 셋, 오리와 숫자 세기","url":"https://www.youtube.com/watch?v=uP7sxkdH20k","language":"ko","durationSeconds":141,"source":"https://www.youtube.com/@hogi_korean","publisher":"호기·핑크퐁","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@hogi_korean"}
   ],
   "식사 습관 (앉아서 먹기, 골고루 먹기)": [
     {
@@ -834,7 +959,9 @@ const VIDEOS = {
       "title": "식습관 동요 ♬ 알록달록냠냠냠",
       "url": "https://www.youtube.com/watch?v=J5ZMY3ejZsk",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=J5ZMY3ejZsk&pp=ygUU7Iud7IKsIOyKteq0gCDrj5nsmpTSBwkJRwwBhyohjO8%3D"
+      "source": "https://www.youtube.com/watch?v=J5ZMY3ejZsk&pp=ygUU7Iud7IKsIOyKteq0gCDrj5nsmpTSBwkJRwwBhyohjO8%3D",
+      "durationSeconds": 230,
+      "durationSource": "https://www.youtube.com/watch?v=J5ZMY3ejZsk"
     },
     {
       "title": "#냠냠친구 | 핑크퐁 아기상어 먹방 동요 특집 | 핑크퐁 맛있는 식사송! | 엄마 아빠 밥 먹을 때 보기 좋은 동요 | 골고루송, 공룡 요리사 외 | +모음집 | 핑크퐁! 인기동요",
@@ -920,7 +1047,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 185,
+      "durationSource": "https://www.youtube.com/watch?v=eRrOt77g6mo"
     },
     {
       "title": "혼자 밥을 잘먹어요|베이비버스 인기 생활습관동화|어린이 생활동화",
@@ -943,7 +1072,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 194,
+      "durationSource": "https://www.youtube.com/watch?v=bExAyxg3s8Y"
     },
     {
       "title": "고야이와 함께 하는 식사예절",
@@ -969,24 +1100,18 @@ const VIDEOS = {
         "3~5세"
       ]
     },
-    {
-      "title": "꼭꼭! 먹을 땐 말하지 않아요 🍚 #핑크퐁 #식사예절",
-      "url": "https://www.youtube.com/watch?v=FwXq-mmd0gs",
-      "language": "ko",
-      "source": "https://www.youtube.com/watch?v=FwXq-mmd0gs",
-      "ages": [
-        "12~24개월",
-        "24~36개월",
-        "3~5세"
-      ]
-    },
     {"title":"밥 먹는 좋은 습관","url":"https://www.youtube.com/watch?v=Ij3eGD9sLWc","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=719","publisher":"Super JoJo-인기동요","durationSeconds":148,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"먹을 만큼만 담아요","url":"https://www.youtube.com/watch?v=4P2Y_OJtDRg","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":159,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"유치원 간식식사 송","url":"https://www.youtube.com/watch?v=Mjpvl08sOPE","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=833","publisher":"누리놀이","durationSeconds":68,"ages":["3~5세"]},
     {"title":"야채는 맛있어!","url":"https://www.youtube.com/watch?v=3dze3cUkGUA","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=748","publisher":"베이비버스","durationSeconds":254,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"배꼽 인사와 골고루송 체조 모음","url":"https://www.youtube.com/watch?v=PUeYd-tyuqM","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=751","publisher":"핑크퐁","durationSeconds":500,"ages":["3~5세"]},
     {"title":"맛있는 아침식사송","url":"https://www.youtube.com/watch?v=lrI68kpIZS4","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=721","publisher":"Super JoJo-인기동요","durationSeconds":150,"ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"골고루 냠냠","url":"https://www.youtube.com/watch?v=Seig60CUTOQ","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":90,"ages":["12~24개월","24~36개월","3~5세"]}
+    {"title":"골고루 냠냠","url":"https://www.youtube.com/watch?v=Seig60CUTOQ","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":90,"ages":["12~24개월","24~36개월","3~5세"]},
+    {"title":"코코몽: 채소를 골고루 먹어요","url":"https://www.youtube.com/watch?v=fMh7Gf8IKsw","language":"ko","durationSeconds":197,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=770","publisher":"코코몽","ages":["24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=770"},
+    {"title":"베이비버스: 야채도 잘 먹어요","url":"https://www.youtube.com/watch?v=sX7ytt5o1s4","language":"ko","durationSeconds":156,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835","publisher":"베이비버스","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"},
+    {"title":"폴리: 골고루 잘 먹어요","url":"https://www.youtube.com/watch?v=AV6OxISE6_Y","language":"ko","durationSeconds":74,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836","publisher":"로보카폴리","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836"},
+    {"title":"알랑이는 괴로워: 채소도 맛있어요 (상)","url":"https://www.youtube.com/watch?v=yVnhQcSp0ak","language":"ko","durationSeconds":280,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738","publisher":"깨비키즈","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738"},
+    {"title":"알랑이는 괴로워: 골고루 먹어요 (하)","url":"https://www.youtube.com/watch?v=pZTtHgSUpWw","language":"ko","durationSeconds":303,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738","publisher":"깨비키즈","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738"}
   ],
   "양치·손 씻기·목욕": [
     {
@@ -1354,7 +1479,10 @@ const VIDEOS = {
     {"title":"치카치카 이닦기 송","url":"https://www.youtube.com/watch?v=9z-CI-jMxkg","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=833","publisher":"누리놀이","durationSeconds":67,"ages":["3~5세"]},
     {"title":"치카치카와 샴푸 체조 모음","url":"https://www.youtube.com/watch?v=q_Ztpa5U6wE","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=751","publisher":"핑크퐁","durationSeconds":534,"ages":["3~5세"]},
     {"title":"둠치둠둠치 양치송","url":"https://www.youtube.com/watch?v=HV4S0TODIVg","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":97,"ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"치과의사 · 직업동요","url":"https://www.youtube.com/watch?v=CGffD2D1ppE","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=781","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":231,"ages":["24~36개월","3~5세"]}
+    {"title":"치과의사 · 직업동요","url":"https://www.youtube.com/watch?v=CGffD2D1ppE","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=781","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":231,"ages":["24~36개월","3~5세"]},
+    {"title":"톰토미 치카송","url":"https://www.youtube.com/watch?v=7KWXwMfOYYs","language":"ko","durationSeconds":81,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"키키 묘묘와 치카치카해요","url":"https://www.youtube.com/watch?v=hWoEK6ttIaw","language":"ko","durationSeconds":156,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835","publisher":"베이비버스","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"},
+    {"title":"베이비버스 치카치카 양치 노래","url":"https://www.youtube.com/watch?v=OWLPpvGfzXw","language":"ko","durationSeconds":67,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835","publisher":"베이비버스","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"}
   ],
   "손 씻기 습관": [
     {
@@ -1429,7 +1557,10 @@ const VIDEOS = {
     {"title":"세균 고백송","url":"https://www.youtube.com/watch?v=ByglZMGk1CU","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":86,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"세균 몬스터를 잡아라! (하)","url":"https://www.youtube.com/watch?v=AHoeu51vFrw","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":206,"ages":["3~5세"]},
     {"title":"세균 왕국","url":"https://www.youtube.com/watch?v=du8DJxAgHt0","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":98,"ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"놀이터 세균","url":"https://www.youtube.com/watch?v=kRg8Deanuoc","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":110,"ages":["12~24개월","24~36개월","3~5세"]}
+    {"title":"놀이터 세균","url":"https://www.youtube.com/watch?v=kRg8Deanuoc","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":110,"ages":["12~24개월","24~36개월","3~5세"]},
+    {"title":"톰토미 손씻기송","url":"https://www.youtube.com/watch?v=aZQ4omgtFd4","language":"ko","durationSeconds":119,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"베이비버스: 밥 먹기 전 손 씻어요","url":"https://www.youtube.com/watch?v=4pjCMDUHHLk","language":"ko","durationSeconds":173,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835","publisher":"베이비버스","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"},
+    {"title":"로보카폴리 손씻기송","url":"https://www.youtube.com/watch?v=zNi8LWVF60I","language":"ko","durationSeconds":115,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836","publisher":"로보카폴리","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836"}
   ],
   "목욕 습관": [
     {
@@ -1550,7 +1681,10 @@ const VIDEOS = {
     {"title":"목욕이 좋아","url":"https://www.youtube.com/watch?v=ehH-2qmRoHQ","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":95,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"알랑이는 깔끔쟁이 (상)","url":"https://www.youtube.com/watch?v=s-tKXUTvqSw","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":300,"ages":["3~5세"]},
     {"title":"목욕할 시간","url":"https://www.youtube.com/watch?v=1DvYJoMlxGs","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=754","publisher":"핑크퐁","durationSeconds":690,"ages":["3~5세"]},
-    {"title":"알랑이는 깔끔쟁이 (하)","url":"https://www.youtube.com/watch?v=q8pzWPcJiH0","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":246,"ages":["3~5세"]}
+    {"title":"알랑이는 깔끔쟁이 (하)","url":"https://www.youtube.com/watch?v=q8pzWPcJiH0","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":246,"ages":["3~5세"]},
+    {"title":"코코몽: 씻기 싫어!","url":"https://www.youtube.com/watch?v=i6pKXmWWdqM","language":"ko","durationSeconds":244,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=770","publisher":"코코몽","ages":["24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=770"},
+    {"title":"톰토미 즐거운 목욕놀이","url":"https://www.youtube.com/watch?v=c4SYjbTabJA","language":"ko","durationSeconds":93,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"베이비버스: 목욕이 난 좋아","url":"https://www.youtube.com/watch?v=C_ToBD56mWA","language":"ko","durationSeconds":185,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835","publisher":"베이비버스","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"}
   ],
   "잠자리 습관": [
     {
@@ -1585,7 +1719,9 @@ const VIDEOS = {
       "title": "뽀로로 자장가 | 1시간 이어듣기",
       "url": "https://www.youtube.com/watch?v=875Gl5vFEek",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=875Gl5vFEek"
+      "source": "https://www.youtube.com/watch?v=875Gl5vFEek",
+      "durationSeconds": 4110,
+      "durationSource": "https://www.youtube.com/watch?v=875Gl5vFEek"
     },
     {
       "title": "아빠의 자장가 | 핑크퐁",
@@ -1655,7 +1791,11 @@ const VIDEOS = {
       ]
     },
     {"title":"일찍 자요","url":"https://www.youtube.com/watch?v=VS3QGeM63VE","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=748","publisher":"베이비버스","durationSeconds":160,"ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"조조야, 잘자","url":"https://www.youtube.com/watch?v=dPqpcqCYmvg","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=754","publisher":"핑크퐁","durationSeconds":708,"ages":["3~5세"]}
+    {"title":"조조야, 잘자","url":"https://www.youtube.com/watch?v=dPqpcqCYmvg","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=754","publisher":"핑크퐁","durationSeconds":708,"ages":["3~5세"]},
+    {"title":"폴리: 일찍 자야 해","url":"https://www.youtube.com/watch?v=srWOMnbfSNs","language":"ko","durationSeconds":75,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838"},
+    {"title":"고양이 잘 자요","url":"https://www.youtube.com/watch?v=x1O0eFeGNGE","language":"ko","durationSeconds":202,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835","publisher":"베이비버스","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"},
+    {"title":"알랑이: 일찍 자고 일찍 일어나요 (상)","url":"https://www.youtube.com/watch?v=HB5p8GfRSQQ","language":"ko","durationSeconds":311,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738","publisher":"깨비키즈","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738"},
+    {"title":"알랑이: 일찍 자고 일찍 일어나요 (하)","url":"https://www.youtube.com/watch?v=yzG97NG9m1o","language":"ko","durationSeconds":368,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738","publisher":"깨비키즈","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738"}
   ],
   "배변 훈련": [
     {
@@ -1850,7 +1990,11 @@ const VIDEOS = {
     },
     {"title":"뿡뿡 빵빵 스스로 응가해요","url":"https://www.youtube.com/watch?v=h4DPJDbWbJA","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=719","publisher":"Super JoJo-인기동요","durationSeconds":115,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"주니토니 응가송","url":"https://www.youtube.com/watch?v=OXPwRqCk-yg","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":106,"ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"응가 체조와 씻기 체조 모음","url":"https://www.youtube.com/watch?v=nDjhDqbD89E","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=751","publisher":"핑크퐁","durationSeconds":570,"ages":["3~5세"]}
+    {"title":"응가 체조와 씻기 체조 모음","url":"https://www.youtube.com/watch?v=nDjhDqbD89E","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=751","publisher":"핑크퐁","durationSeconds":570,"ages":["3~5세"]},
+    {"title":"코코몽: 아로미는 배가 아파","url":"https://www.youtube.com/watch?v=yqgfYSknwsw","language":"ko","durationSeconds":213,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=770","publisher":"코코몽","ages":["24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=770"},
+    {"title":"톰토미 응가송","url":"https://www.youtube.com/watch?v=UJoL6_16Vsk","language":"ko","durationSeconds":105,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"폴리: 변기가 기다려","url":"https://www.youtube.com/watch?v=ueZfvvNE4jM","language":"ko","durationSeconds":41,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836","publisher":"로보카폴리","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836"},
+    {"title":"로보카폴리 배변 체조","url":"https://www.youtube.com/watch?v=DBIBehWJsz0","language":"ko","durationSeconds":205,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836","publisher":"로보카폴리","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836"}
   ],
   "장난감 정리하기": [
     {
@@ -1949,7 +2093,10 @@ const VIDEOS = {
     {"title":"함께 집을 청소해요","url":"https://www.youtube.com/watch?v=7DxYvxG9TNQ","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=721","publisher":"Super JoJo-인기동요","durationSeconds":188,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"집안일을 도와요","url":"https://www.youtube.com/watch?v=D4PgVpCX-qk","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=748","publisher":"베이비버스","durationSeconds":262,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"모두 모두 제자리","url":"https://www.youtube.com/watch?v=qreV-7ZHPhg","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":122,"ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"정리정돈은 중요해","url":"https://www.youtube.com/watch?v=xKlGjXltM2o","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/90?act=read&page=1&write_id=9848","publisher":"World Children Taekwondo Union TV","ages":["3~5세"]}
+    {"title":"코코몽: 장난감을 정리해요","url":"https://www.youtube.com/watch?v=b3VDyGsk1e0","language":"ko","durationSeconds":199,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=770","publisher":"코코몽","ages":["24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=770"},
+    {"title":"폴리: 내 물건은 스스로 정리해요","url":"https://www.youtube.com/watch?v=lY0nF0cQB8Y","language":"ko","durationSeconds":258,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838"},
+    {"title":"폴리: 청소는 다 함께!","url":"https://www.youtube.com/watch?v=M4awJfJucHc","language":"ko","durationSeconds":320,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838"},
+    {"title":"키키 묘묘와 정리정돈해요","url":"https://www.youtube.com/watch?v=50QJE3KF_6A","language":"ko","durationSeconds":198,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835","publisher":"베이비버스","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"}
   ],
   "옷 입기·벗기": [
     {
@@ -2097,7 +2244,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 688,
+      "durationSource": "https://www.youtube.com/watch?v=lAA5T56ThGs"
     },
     {
       "title": "셋까지 세어 봐",
@@ -2108,7 +2257,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 222,
+      "durationSource": "https://www.youtube.com/watch?v=BXFAthA-c-w"
     },
     {
       "title": "화가 날 땐 셋까지 세어봐🔥| 괜찮아, 이젠 괜찮아!",
@@ -2225,7 +2376,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 396,
+      "durationSource": "https://www.youtube.com/watch?v=0f3FaMmKhF0"
     },
     {
       "title": "동생은 너무 귀찮아",
@@ -2235,7 +2388,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 384,
+      "durationSource": "https://www.youtube.com/watch?v=pkQ4rZRtB38"
     },
     {
       "title": "클리니의 기분이 어때?",
@@ -2322,7 +2477,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 688,
+      "durationSource": "https://www.youtube.com/watch?v=lAA5T56ThGs"
     },
     {
       "title": "셋까지 세어 봐",
@@ -2332,7 +2489,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 222,
+      "durationSource": "https://www.youtube.com/watch?v=BXFAthA-c-w"
     },
     {
       "title": "꿍따리 꿍꿍 감정 체조",
@@ -2364,7 +2523,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 380,
+      "durationSource": "https://www.youtube.com/watch?v=xgtuAFjYqRc"
     },
     {
       "title": "화가 날 땐 셋까지 세어봐🔥| 괜찮아, 이젠 괜찮아!",
@@ -2396,7 +2557,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 223,
+      "durationSource": "https://www.youtube.com/watch?v=0ms21-kzs9c"
     },
     {"title":"얼굴찌푸리지 말아요","url":"https://www.youtube.com/watch?v=PkPQNm5r6tM","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=736","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":391,"ages":["24~36개월","3~5세"]},
     {"title":"나 먼저 해요 !","url":"https://www.youtube.com/watch?v=pEebK8GZzYI","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=719","publisher":"Super JoJo-인기동요","durationSeconds":125,"ages":["12~24개월","24~36개월","3~5세"]},
@@ -2405,14 +2568,14 @@ const VIDEOS = {
     {"title":"아빠 사랑해요","url":"https://www.youtube.com/watch?v=1sDFma0d_Y4","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=721","publisher":"Super JoJo-인기동요","durationSeconds":142,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"의사표현송","url":"https://www.youtube.com/watch?v=p9utpPgk4KQ","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":87,"ages":["24~36개월","3~5세"]},
     {"title":"우울한 레이첼","url":"https://www.youtube.com/watch?v=0mygwI2bTVA","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=754","publisher":"핑크퐁","durationSeconds":709,"ages":["3~5세"]},
-    {"title":"언제나 소중하게","url":"https://www.youtube.com/watch?v=8WMJQBguZ8s","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=31","publisher":"마음빛깔","ages":["3~5세"]},
-    {"title":"화를 푸는 요가놀이","url":"https://www.youtube.com/watch?v=FhjBpV678Ps","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736","publisher":"EBS키즈","ages":["3~5세"]},
-    {"title":"포근한 사랑이 가득","url":"https://www.youtube.com/watch?v=1ofjL6ANXio","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=31","publisher":"마음빛깔","ages":["3~5세"]},
-    {"title":"사랑을 쪽쪽쪽","url":"https://www.youtube.com/watch?v=V4mAgTaEPlA","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=31","publisher":"마음빛깔","ages":["3~5세"]},
-    {"title":"훌쩍 훌쩍 슬픔이 찾아왔어요","url":"https://www.youtube.com/watch?v=re6m1DiD1M8","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=25","publisher":"마음빛깔","ages":["3~5세"]},
-    {"title":"슬픔을 이겨내는 마음숨!","url":"https://www.youtube.com/watch?v=fZp2_dj5kq4","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=25","publisher":"마음빛깔","ages":["3~5세"]},
-    {"title":"내 슬픔을 받아주오","url":"https://www.youtube.com/watch?v=JVK89yJnnuU","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=25","publisher":"마음빛깔","ages":["3~5세"]},
-    {"title":"눈물아 사라져라!","url":"https://www.youtube.com/watch?v=qgdj0bPehFA","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=25","publisher":"마음빛깔","ages":["3~5세"]}
+    {"title":"언제나 소중하게","url":"https://www.youtube.com/watch?v=8WMJQBguZ8s","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=31","publisher":"마음빛깔","ages":["3~5세"],"durationSeconds":1001,"durationSource":"https://www.youtube.com/watch?v=8WMJQBguZ8s"},
+    {"title":"화를 푸는 요가놀이","url":"https://www.youtube.com/watch?v=FhjBpV678Ps","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736","publisher":"EBS키즈","ages":["3~5세"],"durationSeconds":1061,"durationSource":"https://www.youtube.com/watch?v=FhjBpV678Ps"},
+    {"title":"포근한 사랑이 가득","url":"https://www.youtube.com/watch?v=1ofjL6ANXio","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=31","publisher":"마음빛깔","ages":["3~5세"],"durationSeconds":683,"durationSource":"https://www.youtube.com/watch?v=1ofjL6ANXio"},
+    {"title":"사랑을 쪽쪽쪽","url":"https://www.youtube.com/watch?v=V4mAgTaEPlA","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=31","publisher":"마음빛깔","ages":["3~5세"],"durationSeconds":684,"durationSource":"https://www.youtube.com/watch?v=V4mAgTaEPlA"},
+    {"title":"훌쩍 훌쩍 슬픔이 찾아왔어요","url":"https://www.youtube.com/watch?v=re6m1DiD1M8","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=25","publisher":"마음빛깔","ages":["3~5세"],"durationSeconds":1135,"durationSource":"https://www.youtube.com/watch?v=re6m1DiD1M8"},
+    {"title":"슬픔을 이겨내는 마음숨!","url":"https://www.youtube.com/watch?v=fZp2_dj5kq4","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=25","publisher":"마음빛깔","ages":["3~5세"],"durationSeconds":789,"durationSource":"https://www.youtube.com/watch?v=fZp2_dj5kq4"},
+    {"title":"내 슬픔을 받아주오","url":"https://www.youtube.com/watch?v=JVK89yJnnuU","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=25","publisher":"마음빛깔","ages":["3~5세"],"durationSeconds":607,"durationSource":"https://www.youtube.com/watch?v=JVK89yJnnuU"},
+    {"title":"눈물아 사라져라!","url":"https://www.youtube.com/watch?v=qgdj0bPehFA","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=25","publisher":"마음빛깔","ages":["3~5세"],"durationSeconds":683,"durationSource":"https://www.youtube.com/watch?v=qgdj0bPehFA"}
   ],
   "기다리기, 차례 지키기": [
     {
@@ -2426,19 +2589,25 @@ const VIDEOS = {
       "title": "키키묘묘와 같이 버스예절을 지켜요 | 차례 차례 줄서요",
       "url": "https://www.youtube.com/watch?v=mRQlysrPpGk",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835",
+      "durationSeconds": 206,
+      "durationSource": "https://www.youtube.com/watch?v=mRQlysrPpGk"
     },
     {
       "title": "재미있는 놀이터 | 사이좋게 놀아요",
       "url": "https://www.youtube.com/watch?v=_q1_44FlkIA",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835",
+      "durationSeconds": 163,
+      "durationSource": "https://www.youtube.com/watch?v=_q1_44FlkIA"
     },
     {
       "title": "장난감 빌리고 싶을 때는 예의바르게 물어봐요",
       "url": "https://www.youtube.com/watch?v=w9_wg9PrcRQ",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835",
+      "durationSeconds": 179,
+      "durationSource": "https://www.youtube.com/watch?v=w9_wg9PrcRQ"
     },
     {
       "title": "키키묘묘와 줄을 서서 사이좋게 놀아요",
@@ -2451,7 +2620,9 @@ const VIDEOS = {
       "title": "사이좋게 차례차례 | 핑크퐁",
       "url": "https://www.youtube.com/watch?v=wjVAuVVsZ8o",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=wjVAuVVsZ8o"
+      "source": "https://www.youtube.com/watch?v=wjVAuVVsZ8o",
+      "durationSeconds": 99,
+      "durationSource": "https://www.youtube.com/watch?v=wjVAuVVsZ8o"
     },
     {
       "title": "친구들과 놀이터에서 재밌게 노는 방법! 알아볼까요?",
@@ -2462,7 +2633,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 198,
+      "durationSource": "https://www.youtube.com/watch?v=M9qVfxD32ZE"
     },
     {
       "title": "핑크퐁과 질서 지켜요ㅣ생활습관송ㅣ공원, 도서관, 공공장소에서! 어떤 것을 지켜야 할까?ㅣ조용히 하기, 쓰레기 버리지 않기!ㅣ어린이 생활습관동요ㅣ누리과정ㅣ핑크퐁! 인기동요",
@@ -2473,7 +2646,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 152,
+      "durationSource": "https://www.youtube.com/watch?v=LUE4_CLeWp0"
     },
     {
       "title": "꼭꼭 약속해",
@@ -2496,7 +2671,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 205,
+      "durationSource": "https://www.youtube.com/watch?v=iLSLb15VWEA"
     },
     {
       "title": "사이좋게 차례차례",
@@ -2511,26 +2688,33 @@ const VIDEOS = {
       ]
     },
     {"title":"깍지끼고 약속해요","url":"https://www.youtube.com/watch?v=ho-bBIA4pAU","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=719","publisher":"Super JoJo-인기동요","durationSeconds":142,"ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"줄서기 송","url":"https://www.youtube.com/watch?v=p65YKNcJPpI","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=833","publisher":"누리놀이","durationSeconds":67,"ages":["3~5세"]}
+    {"title":"줄서기 송","url":"https://www.youtube.com/watch?v=p65YKNcJPpI","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=833","publisher":"누리놀이","durationSeconds":67,"ages":["3~5세"]},
+    {"title":"순서를 기다릴 땐 어떻게 해요","url":"https://www.youtube.com/watch?v=lpxopwlud24","language":"ko","durationSeconds":52,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839","publisher":"누리놀이","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839"}
   ],
   "나누기, 친구와 사이좋게 지내기": [
     {
       "title": "친구들의 마음도 생각해줘야 해!",
       "url": "https://www.youtube.com/watch?v=fEqh0ocXv54",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838",
+      "durationSeconds": 314,
+      "durationSource": "https://www.youtube.com/watch?v=fEqh0ocXv54"
     },
     {
       "title": "허락없이 남의 물건에 그림을 그리면 안돼!",
       "url": "https://www.youtube.com/watch?v=mYLjyKyKyBo",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838",
+      "durationSeconds": 320,
+      "durationSource": "https://www.youtube.com/watch?v=mYLjyKyKyBo"
     },
     {
       "title": "친구의 생일을 축하해줘요!",
       "url": "https://www.youtube.com/watch?v=C9IBUWz3YeE",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838",
+      "durationSeconds": 300,
+      "durationSource": "https://www.youtube.com/watch?v=C9IBUWz3YeE"
     },
     {
       "title": "약속은 꼭 지켜야 해!",
@@ -2564,31 +2748,41 @@ const VIDEOS = {
       "title": "재미있는 놀이터 | 사이좋게 놀아요",
       "url": "https://www.youtube.com/watch?v=_q1_44FlkIA",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835",
+      "durationSeconds": 163,
+      "durationSource": "https://www.youtube.com/watch?v=_q1_44FlkIA"
     },
     {
       "title": "웃으면서 안녕! | 유치원에서 친구들과 인사해요",
       "url": "https://www.youtube.com/watch?v=vRMVJ_JcIGU",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835",
+      "durationSeconds": 187,
+      "durationSource": "https://www.youtube.com/watch?v=vRMVJ_JcIGU"
     },
     {
       "title": "장난감 빌리고 싶을 때는 예의바르게 물어봐요",
       "url": "https://www.youtube.com/watch?v=w9_wg9PrcRQ",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835",
+      "durationSeconds": 179,
+      "durationSource": "https://www.youtube.com/watch?v=w9_wg9PrcRQ"
     },
     {
       "title": "친구와 나누면 즐거워요!",
       "url": "https://www.youtube.com/watch?v=rSC3wDyErUI",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835",
+      "durationSeconds": 161,
+      "durationSource": "https://www.youtube.com/watch?v=rSC3wDyErUI"
     },
     {
       "title": "키키묘묘 사이좋게 사탕을 나눠먹어요",
       "url": "https://www.youtube.com/watch?v=KKLkTft7D_8",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835",
+      "durationSeconds": 191,
+      "durationSource": "https://www.youtube.com/watch?v=KKLkTft7D_8"
     },
     {
       "title": "키키묘묘와 줄을 서서 사이좋게 놀아요",
@@ -2601,7 +2795,9 @@ const VIDEOS = {
       "title": "사이좋게 차례차례 | 핑크퐁",
       "url": "https://www.youtube.com/watch?v=wjVAuVVsZ8o",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=wjVAuVVsZ8o"
+      "source": "https://www.youtube.com/watch?v=wjVAuVVsZ8o",
+      "durationSeconds": 99,
+      "durationSource": "https://www.youtube.com/watch?v=wjVAuVVsZ8o"
     },
     {
       "title": "믹키의 감정은 무엇일까?",
@@ -2633,7 +2829,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 678,
+      "durationSource": "https://www.youtube.com/watch?v=gkF8PMwWAJY"
     },
     {
       "title": "🧸동생에게 장난감을 빌려줄 수 있어요!",
@@ -2643,7 +2841,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 192,
+      "durationSource": "https://www.youtube.com/watch?v=uAGLg1GHl7I"
     },
     {
       "title": "서로 양보해요",
@@ -2653,7 +2853,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 205,
+      "durationSource": "https://www.youtube.com/watch?v=iLSLb15VWEA"
     },
     {
       "title": "함께 나눠요!",
@@ -2663,7 +2865,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 218,
+      "durationSource": "https://www.youtube.com/watch?v=CSU9Mcyqj-s"
     },
     {
       "title": "서로 양보해요⚠️",
@@ -2673,7 +2877,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 204,
+      "durationSource": "https://www.youtube.com/watch?v=jFtqvd647ps"
     },
     {
       "title": "타요 우리 모두 양보해요! l 타요와 생활습관 배우기 l 사회성 기르기 l 꼬마버스 타요",
@@ -2683,7 +2889,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 678,
+      "durationSource": "https://www.youtube.com/watch?v=w2QmzMOV9GM"
     },
     {
       "title": "베베핀의 새 친구 민지가 이사 왔어요!👧🏻💕",
@@ -2693,7 +2901,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 214,
+      "durationSource": "https://www.youtube.com/watch?v=bAH5o_qYPcY"
     },
     {
       "title": "안녕 안녕 반가워!",
@@ -2703,7 +2913,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 217,
+      "durationSource": "https://www.youtube.com/watch?v=k0jAxpi7Bt0"
     },
     {"title":"매너매너맨","url":"https://www.youtube.com/watch?v=RjURqBGkags","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":128,"ages":["24~36개월","3~5세"]},
     {"title":"예의 바른 알랑이 (상)","url":"https://www.youtube.com/watch?v=xs5d3NMAt-E","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":221,"ages":["3~5세"]},
@@ -2714,43 +2926,52 @@ const VIDEOS = {
     {"title":"반대로 인사하는 알랑이 (상)","url":"https://www.youtube.com/watch?v=upboraFtwfg","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":240,"ages":["3~5세"]},
     {"title":"의좋은 형제","url":"https://www.youtube.com/watch?v=9x8WYwaB7ug","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=756","publisher":"핑크퐁","durationSeconds":200,"ages":["3~5세"]},
     {"title":"반대로 인사하는 알랑이 (하)","url":"https://www.youtube.com/watch?v=smZtBxTEq9w","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=738","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":261,"ages":["3~5세"]},
-    {"title":"퐁퐁 사랑을 나누어요","url":"https://www.youtube.com/watch?v=d2FB5K0MozA","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=31","publisher":"마음빛깔","ages":["3~5세"]},
-    {"title":"친구가 속상하고 힘들 땐?","url":"https://www.youtube.com/watch?v=JfkYf6fYTt8","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/90?act=read&page=10&write_id=8117","publisher":"바른가치미덕학교","ages":["3~5세"]},
-    {"title":"모두 다 꽃이야","url":"https://www.youtube.com/watch?v=P9u5wxrHUvk","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/90?act=read&page=1&write_id=5497","publisher":"교육진흥원 추천 동요","ages":["3~5세"]},
-    {"title":"나쁜 말 열매","url":"https://www.youtube.com/watch?v=VtPVpqTxSt0","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/90?act=read&page=1&write_id=9848","publisher":"깨비키즈","ages":["3~5세"]},
-    {"title":"서로의 장점 칭찬하기","url":"https://www.youtube.com/watch?v=Y2EEoFGd7f4","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/90?act=read&page=1&write_id=9848","publisher":"뽀로로","ages":["3~5세"]},
-    {"title":"친구에 대한 예의","url":"https://www.youtube.com/watch?v=ljuLztk8Bdk","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/90?act=read&page=1&write_id=9848","publisher":"World Children Taekwondo Union TV","ages":["3~5세"]}
+    {"title":"퐁퐁 사랑을 나누어요","url":"https://www.youtube.com/watch?v=d2FB5K0MozA","language":"ko","source":"https://www.mindcolor.co.kr/bbs/board.php?bo_table=mc_data&wr_id=31","publisher":"마음빛깔","ages":["3~5세"],"durationSeconds":583,"durationSource":"https://www.youtube.com/watch?v=d2FB5K0MozA"},
+    {"title":"모두 다 꽃이야","url":"https://www.youtube.com/watch?v=P9u5wxrHUvk","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/90?act=read&page=1&write_id=5497","publisher":"교육진흥원 추천 동요","ages":["3~5세"],"durationSeconds":135,"durationSource":"https://www.youtube.com/watch?v=P9u5wxrHUvk"},
+    {"title":"나쁜 말 열매","url":"https://www.youtube.com/watch?v=VtPVpqTxSt0","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/90?act=read&page=1&write_id=9848","publisher":"깨비키즈","ages":["3~5세"],"durationSeconds":386,"durationSource":"https://www.youtube.com/watch?v=VtPVpqTxSt0"},
+    {"title":"서로의 장점 칭찬하기","url":"https://www.youtube.com/watch?v=Y2EEoFGd7f4","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/90?act=read&page=1&write_id=9848","publisher":"뽀로로","ages":["3~5세"],"durationSeconds":624,"durationSource":"https://www.youtube.com/watch?v=Y2EEoFGd7f4"},
+    {"title":"친구에 대한 예의","url":"https://www.youtube.com/watch?v=ljuLztk8Bdk","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/90?act=read&page=1&write_id=9848","publisher":"World Children Taekwondo Union TV","ages":["3~5세"],"durationSeconds":539,"durationSource":"https://www.youtube.com/watch?v=ljuLztk8Bdk"}
   ],
   "부모와 잠시 떨어지기": [
     {
       "title": "엄마랑 떨어지기 싫어요 | 주니토니",
       "url": "https://www.youtube.com/watch?v=pSz4JzQeuFc",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=pSz4JzQeuFc"
+      "source": "https://www.youtube.com/watch?v=pSz4JzQeuFc",
+      "durationSeconds": 150,
+      "durationSource": "https://www.youtube.com/watch?v=pSz4JzQeuFc"
     },
     {
       "title": "엄마랑 떨어지기 싫어요! | 베베핀 (짧은 영상)",
       "url": "https://www.youtube.com/watch?v=UZELUzO4O6I",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=UZELUzO4O6I"
+      "source": "https://www.youtube.com/watch?v=UZELUzO4O6I",
+      "durationSeconds": 43,
+      "durationSource": "https://www.youtube.com/watch?v=UZELUzO4O6I"
     },
     {
       "title": "엄마와 떨어지고, 친구를 만나고 | 토리의 첫 유치원",
       "url": "https://www.youtube.com/watch?v=Bd7dzjTuKZE",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=Bd7dzjTuKZE"
+      "source": "https://www.youtube.com/watch?v=Bd7dzjTuKZE",
+      "durationSeconds": 415,
+      "durationSource": "https://www.youtube.com/watch?v=Bd7dzjTuKZE"
     },
     {
       "title": "엄마랑 계속 있고 싶어 | 파파쏭 키즈",
       "url": "https://www.youtube.com/watch?v=aVVoRDyHZBs",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=aVVoRDyHZBs"
+      "source": "https://www.youtube.com/watch?v=aVVoRDyHZBs",
+      "durationSeconds": 162,
+      "durationSource": "https://www.youtube.com/watch?v=aVVoRDyHZBs"
     },
     {
       "title": "안녕! 우리 악어 인사해 | 엄마 아빠 조금 있다가 만나요 | 핑크퐁",
       "url": "https://www.youtube.com/watch?v=jfh3kFUpVmY",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=jfh3kFUpVmY"
+      "source": "https://www.youtube.com/watch?v=jfh3kFUpVmY",
+      "durationSeconds": 174,
+      "durationSource": "https://www.youtube.com/watch?v=jfh3kFUpVmY"
     },
     {
       "title": "새 학기 특집 | 스스로 척척! 올바른 생활습관 동요 모음 | 주니토니",
@@ -2765,13 +2986,17 @@ const VIDEOS = {
       "title": "웃으면서 안녕! | 유치원에서 친구들과 인사해요",
       "url": "https://www.youtube.com/watch?v=vRMVJ_JcIGU",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835",
+      "durationSeconds": 187,
+      "durationSource": "https://www.youtube.com/watch?v=vRMVJ_JcIGU"
     },
     {
       "title": "엄마와 떨어지고, 친구를 만나고 | 토리의 첫 유치원",
       "url": "https://www.youtube.com/watch?v=Bd7dzjTuKZE",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=Bd7dzjTuKZE"
+      "source": "https://www.youtube.com/watch?v=Bd7dzjTuKZE",
+      "durationSeconds": 415,
+      "durationSource": "https://www.youtube.com/watch?v=Bd7dzjTuKZE"
     },
     {
       "title": "새 학기 특집 | 스스로 척척! 올바른 생활습관 동요 모음 | 주니토니",
@@ -2784,37 +3009,49 @@ const VIDEOS = {
       "title": "유치원에 갑니다 | 지니키즈",
       "url": "https://www.youtube.com/watch?v=FnAdvK51bB8",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=FnAdvK51bB8"
+      "source": "https://www.youtube.com/watch?v=FnAdvK51bB8",
+      "durationSeconds": 83,
+      "durationSource": "https://www.youtube.com/watch?v=FnAdvK51bB8"
     },
     {
       "title": "유치원 가는 길 | 김성균동요세상",
       "url": "https://www.youtube.com/watch?v=wXK_h-fuhOs",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=wXK_h-fuhOs"
+      "source": "https://www.youtube.com/watch?v=wXK_h-fuhOs",
+      "durationSeconds": 63,
+      "durationSource": "https://www.youtube.com/watch?v=wXK_h-fuhOs"
     },
     {
       "title": "유치원가자송 | 똘똘이 자신감 동요",
       "url": "https://www.youtube.com/watch?v=2Wpf-Ub7SXI",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=2Wpf-Ub7SXI"
+      "source": "https://www.youtube.com/watch?v=2Wpf-Ub7SXI",
+      "durationSeconds": 121,
+      "durationSource": "https://www.youtube.com/watch?v=2Wpf-Ub7SXI"
     },
     {
       "title": "몬스터 유치원 6 | 유치원 가기 싫어요 1 | 지니키즈",
       "url": "https://www.youtube.com/watch?v=DoJ9jOEOgqw",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=DoJ9jOEOgqw"
+      "source": "https://www.youtube.com/watch?v=DoJ9jOEOgqw",
+      "durationSeconds": 237,
+      "durationSource": "https://www.youtube.com/watch?v=DoJ9jOEOgqw"
     },
     {
       "title": "유치원에 갑니다 | 하늘이와 바다의 율동 동요",
       "url": "https://www.youtube.com/watch?v=1l42fcWlZP4",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=1l42fcWlZP4"
+      "source": "https://www.youtube.com/watch?v=1l42fcWlZP4",
+      "durationSeconds": 283,
+      "durationSource": "https://www.youtube.com/watch?v=1l42fcWlZP4"
     },
     {
       "title": "친구들 보러 유치원에 갈래요! | 핑크퐁",
       "url": "https://www.youtube.com/watch?v=GLXyFZTl5j8",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=GLXyFZTl5j8"
+      "source": "https://www.youtube.com/watch?v=GLXyFZTl5j8",
+      "durationSeconds": 6077,
+      "durationSource": "https://www.youtube.com/watch?v=GLXyFZTl5j8"
     },
     {
       "title": "아기상어, 동생과 함께 유치원 가기 💛",
@@ -2825,7 +3062,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 531,
+      "durationSource": "https://www.youtube.com/watch?v=b_Y1STu-Q8o"
     },
     {
       "title": "학교 갈 준비해요!",
@@ -2836,7 +3075,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 191,
+      "durationSource": "https://www.youtube.com/watch?v=6nhSpCVnQmM"
     },
     {
       "title": "새 친구를 사귀어보아요! l 타요와 생활습관 배우기 l 사회성 기르기 l 꼬마버스 타요",
@@ -2847,39 +3088,54 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 678,
+      "durationSource": "https://www.youtube.com/watch?v=gkF8PMwWAJY"
     },
     {"title":"형님반에 간다네","url":"https://www.youtube.com/watch?v=qITeIzQAWlU","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=736","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":169,"ages":["24~36개월","3~5세"]},
     {"title":"유치원 모래털기 송","url":"https://www.youtube.com/watch?v=VyQHma9LxEQ","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=833","publisher":"누리놀이","durationSeconds":78,"ages":["3~5세"]},
     {"title":"유치원 일과동요 모음집","url":"https://www.youtube.com/watch?v=sbhr7ejC654","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=833","publisher":"누리놀이","durationSeconds":341,"ages":["3~5세"]},
     {"title":"출석체크송","url":"https://www.youtube.com/watch?v=wjJS0PTtN8s","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=833","publisher":"누리놀이","durationSeconds":67,"ages":["3~5세"]},
     {"title":"유치원 발걸음 송","url":"https://www.youtube.com/watch?v=GzOdyFaE_u0","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=833","publisher":"누리놀이","durationSeconds":103,"ages":["3~5세"]},
-    {"title":"유치원 하원인사 송","url":"https://www.youtube.com/watch?v=sWWlQve-mwQ","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=833","publisher":"누리놀이","durationSeconds":46,"ages":["3~5세"]}
+    {"title":"유치원 하원인사 송","url":"https://www.youtube.com/watch?v=sWWlQve-mwQ","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=833","publisher":"누리놀이","durationSeconds":46,"ages":["3~5세"]},
+    {"title":"코코몽: 먼저 인사해요","url":"https://www.youtube.com/watch?v=Hwj0f_e1pwY","language":"ko","durationSeconds":249,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=770","publisher":"코코몽","ages":["24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=770"},
+    {"title":"톰토미 인사송","url":"https://www.youtube.com/watch?v=UguZRlcF_XA","language":"ko","durationSeconds":96,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"안전한 우리 원을 만들어요","url":"https://www.youtube.com/watch?v=ek19qxi81Uc","language":"ko","durationSeconds":71,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839","publisher":"누리놀이","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839"},
+    {"title":"안전한 유치원을 만들어요","url":"https://www.youtube.com/watch?v=VsyfL-aO1Mk","language":"ko","durationSeconds":122,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839","publisher":"누리놀이","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839"},
+    {"title":"폴리: 인사 잘해요","url":"https://www.youtube.com/watch?v=wfFw9bBkiao","language":"ko","durationSeconds":78,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838","publisher":"로보카폴리","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838"}
   ],
   "동물·자연·탈것 등 세상 알기": [
     {
       "title": "펭귄 댄스",
       "url": "https://www.youtube.com/watch?v=L1nHZNMN9gU",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=L1nHZNMN9gU"
+      "source": "https://www.youtube.com/watch?v=L1nHZNMN9gU",
+      "durationSeconds": 126,
+      "durationSource": "https://www.youtube.com/watch?v=L1nHZNMN9gU"
     },
     {
       "title": "랄랄라 동물요가",
       "url": "https://www.youtube.com/watch?v=Bb23vL6nOPE",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=Bb23vL6nOPE"
+      "source": "https://www.youtube.com/watch?v=Bb23vL6nOPE",
+      "durationSeconds": 226,
+      "durationSource": "https://www.youtube.com/watch?v=Bb23vL6nOPE"
     },
     {
       "title": "핑크퐁 율동 체조 교실 11곡 모음",
       "url": "https://www.youtube.com/watch?v=2SS2flwrLag",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=2SS2flwrLag"
+      "source": "https://www.youtube.com/watch?v=2SS2flwrLag",
+      "durationSeconds": 962,
+      "durationSource": "https://www.youtube.com/watch?v=2SS2flwrLag"
     },
     {
       "title": "티라노사우루스 율동 동요",
       "url": "https://www.youtube.com/watch?v=WGddHP9wTgs",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=WGddHP9wTgs"
+      "source": "https://www.youtube.com/watch?v=WGddHP9wTgs",
+      "durationSeconds": 123,
+      "durationSource": "https://www.youtube.com/watch?v=WGddHP9wTgs"
     },
     {
       "title": "공룡과 숫자 놀이 해요",
@@ -2892,19 +3148,25 @@ const VIDEOS = {
       "title": "요이요이 경찰차 체조",
       "url": "https://www.youtube.com/watch?v=VfCCDfQKYyg",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=VfCCDfQKYyg"
+      "source": "https://www.youtube.com/watch?v=VfCCDfQKYyg",
+      "durationSeconds": 95,
+      "durationSource": "https://www.youtube.com/watch?v=VfCCDfQKYyg"
     },
     {
       "title": "경찰차 · 요이요이 경찰차 출동",
       "url": "https://www.youtube.com/watch?v=pOiX3U0Vp-s",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=pOiX3U0Vp-s"
+      "source": "https://www.youtube.com/watch?v=pOiX3U0Vp-s",
+      "durationSeconds": 88,
+      "durationSource": "https://www.youtube.com/watch?v=pOiX3U0Vp-s"
     },
     {
       "title": "핑크퐁 꼬리가 어디갔지? 동물 꼬리 찾기",
       "url": "https://www.youtube.com/watch?v=WEzFNy-MD3Q",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=WEzFNy-MD3Q"
+      "source": "https://www.youtube.com/watch?v=WEzFNy-MD3Q",
+      "durationSeconds": 205,
+      "durationSource": "https://www.youtube.com/watch?v=WEzFNy-MD3Q"
     },
     {
       "title": "꿀꿀 돼지의 꼬리 찾기 · 종이접기",
@@ -2918,7 +3180,9 @@ const VIDEOS = {
       "title": "꼬리 찾기",
       "url": "https://www.youtube.com/watch?v=U_DXjawVb4U",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=U_DXjawVb4U"
+      "source": "https://www.youtube.com/watch?v=U_DXjawVb4U",
+      "durationSeconds": 99,
+      "durationSource": "https://www.youtube.com/watch?v=U_DXjawVb4U"
     },
     {
       "title": "곰 세 마리",
@@ -2931,55 +3195,73 @@ const VIDEOS = {
       "title": "동물의 왕 사자",
       "url": "https://www.youtube.com/watch?v=M2cgndHuG04",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=M2cgndHuG04"
+      "source": "https://www.youtube.com/watch?v=M2cgndHuG04",
+      "durationSeconds": 77,
+      "durationSource": "https://www.youtube.com/watch?v=M2cgndHuG04"
     },
     {
       "title": "동물의 왕 사자 · 핑크퐁 체조 교실",
       "url": "https://www.youtube.com/watch?v=4TSwX7J3zko",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=4TSwX7J3zko"
+      "source": "https://www.youtube.com/watch?v=4TSwX7J3zko",
+      "durationSeconds": 132,
+      "durationSource": "https://www.youtube.com/watch?v=4TSwX7J3zko"
     },
     {
       "title": "소방차 인기 동요·게임·동화 모음",
       "url": "https://www.youtube.com/watch?v=VtOTs3rBYxU",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=VtOTs3rBYxU"
+      "source": "https://www.youtube.com/watch?v=VtOTs3rBYxU",
+      "durationSeconds": 1108,
+      "durationSource": "https://www.youtube.com/watch?v=VtOTs3rBYxU"
     },
     {
       "title": "슈퍼 구조대 · 그림자 극장",
       "url": "https://www.youtube.com/watch?v=hIkrMfLR_ys",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=hIkrMfLR_ys"
+      "source": "https://www.youtube.com/watch?v=hIkrMfLR_ys",
+      "durationSeconds": 165,
+      "durationSource": "https://www.youtube.com/watch?v=hIkrMfLR_ys"
     },
     {
       "title": "트럭 | 핑크퐁 자동차 동요",
       "url": "https://www.youtube.com/watch?v=SaEYSBF5axM",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=SaEYSBF5axM"
+      "source": "https://www.youtube.com/watch?v=SaEYSBF5axM",
+      "durationSeconds": 101,
+      "durationSource": "https://www.youtube.com/watch?v=SaEYSBF5axM"
     },
     {
       "title": "운전송 | 핑크퐁 자동차 동요",
       "url": "https://www.youtube.com/watch?v=WZfyoqLdZXA",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=WZfyoqLdZXA"
+      "source": "https://www.youtube.com/watch?v=WZfyoqLdZXA",
+      "durationSeconds": 79,
+      "durationSource": "https://www.youtube.com/watch?v=WZfyoqLdZXA"
     },
     {
       "title": "불도저 | 핑크퐁 자동차 동요",
       "url": "https://www.youtube.com/watch?v=RxafXAKeJVg",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=RxafXAKeJVg"
+      "source": "https://www.youtube.com/watch?v=RxafXAKeJVg",
+      "durationSeconds": 96,
+      "durationSource": "https://www.youtube.com/watch?v=RxafXAKeJVg"
     },
     {
       "title": "소방차 | 핑크퐁 자동차 동요",
       "url": "https://www.youtube.com/watch?v=JnxwbY07jmY",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=JnxwbY07jmY"
+      "source": "https://www.youtube.com/watch?v=JnxwbY07jmY",
+      "durationSeconds": 91,
+      "durationSource": "https://www.youtube.com/watch?v=JnxwbY07jmY"
     },
     {
       "title": "기차 | 핑크퐁 자동차 동요",
       "url": "https://www.youtube.com/watch?v=ya_B_G4QKAY",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=ya_B_G4QKAY"
+      "source": "https://www.youtube.com/watch?v=ya_B_G4QKAY",
+      "durationSeconds": 83,
+      "durationSource": "https://www.youtube.com/watch?v=ya_B_G4QKAY"
     },
     {
       "title": "알쏭달쏭 궁금해! 동물 몸의 비밀🔍",
@@ -2990,7 +3272,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 365,
+      "durationSource": "https://www.youtube.com/watch?v=GdrphqG9rHk"
     },
     {
       "title": "냠냠! 판다🐼는 하루에 대나무를 얼마나 먹을까❓| 동물 먹이의 비밀",
@@ -3001,7 +3285,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 375,
+      "durationSource": "https://www.youtube.com/watch?v=vfS357X0WF4"
     },
     {
       "title": "[지구의 날🌎] 여러 동물들이 살고 있는 자연을 탐구해봐요🔎ㅣ유아 인지 학습 게임ㅣ핑크퐁 동물친구들",
@@ -3012,7 +3298,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 60,
+      "durationSource": "https://www.youtube.com/watch?v=X2vgc1DzAVg"
     },
     {
       "title": "우린 중장비 삼총사!",
@@ -3023,7 +3311,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 193,
+      "durationSource": "https://www.youtube.com/watch?v=YGmqMN7Ab4o"
     },
     {
       "title": "열 마리 상어 🦈",
@@ -3098,25 +3388,33 @@ const VIDEOS = {
       "title": "펭귄 댄스",
       "url": "https://www.youtube.com/watch?v=L1nHZNMN9gU",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=L1nHZNMN9gU"
+      "source": "https://www.youtube.com/watch?v=L1nHZNMN9gU",
+      "durationSeconds": 126,
+      "durationSource": "https://www.youtube.com/watch?v=L1nHZNMN9gU"
     },
     {
       "title": "랄랄라 동물요가",
       "url": "https://www.youtube.com/watch?v=Bb23vL6nOPE",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=Bb23vL6nOPE"
+      "source": "https://www.youtube.com/watch?v=Bb23vL6nOPE",
+      "durationSeconds": 226,
+      "durationSource": "https://www.youtube.com/watch?v=Bb23vL6nOPE"
     },
     {
       "title": "핑크퐁 율동 체조 교실 11곡 모음",
       "url": "https://www.youtube.com/watch?v=2SS2flwrLag",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=2SS2flwrLag"
+      "source": "https://www.youtube.com/watch?v=2SS2flwrLag",
+      "durationSeconds": 962,
+      "durationSource": "https://www.youtube.com/watch?v=2SS2flwrLag"
     },
     {
       "title": "티라노사우루스 율동 동요",
       "url": "https://www.youtube.com/watch?v=WGddHP9wTgs",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=WGddHP9wTgs"
+      "source": "https://www.youtube.com/watch?v=WGddHP9wTgs",
+      "durationSeconds": 123,
+      "durationSource": "https://www.youtube.com/watch?v=WGddHP9wTgs"
     },
     {
       "title": "공룡과 숫자 놀이 해요",
@@ -3129,7 +3427,9 @@ const VIDEOS = {
       "title": "핑크퐁 꼬리가 어디갔지? 동물 꼬리 찾기",
       "url": "https://www.youtube.com/watch?v=WEzFNy-MD3Q",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=WEzFNy-MD3Q"
+      "source": "https://www.youtube.com/watch?v=WEzFNy-MD3Q",
+      "durationSeconds": 205,
+      "durationSource": "https://www.youtube.com/watch?v=WEzFNy-MD3Q"
     },
     {
       "title": "꿀꿀 돼지의 꼬리 찾기 · 종이접기",
@@ -3143,7 +3443,9 @@ const VIDEOS = {
       "title": "꼬리 찾기",
       "url": "https://www.youtube.com/watch?v=U_DXjawVb4U",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=U_DXjawVb4U"
+      "source": "https://www.youtube.com/watch?v=U_DXjawVb4U",
+      "durationSeconds": 99,
+      "durationSource": "https://www.youtube.com/watch?v=U_DXjawVb4U"
     },
     {
       "title": "곰 세 마리",
@@ -3156,13 +3458,17 @@ const VIDEOS = {
       "title": "동물의 왕 사자",
       "url": "https://www.youtube.com/watch?v=M2cgndHuG04",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=M2cgndHuG04"
+      "source": "https://www.youtube.com/watch?v=M2cgndHuG04",
+      "durationSeconds": 77,
+      "durationSource": "https://www.youtube.com/watch?v=M2cgndHuG04"
     },
     {
       "title": "동물의 왕 사자 · 핑크퐁 체조 교실",
       "url": "https://www.youtube.com/watch?v=4TSwX7J3zko",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=4TSwX7J3zko"
+      "source": "https://www.youtube.com/watch?v=4TSwX7J3zko",
+      "durationSeconds": 132,
+      "durationSource": "https://www.youtube.com/watch?v=4TSwX7J3zko"
     },
     {
       "title": "알쏭달쏭 궁금해! 동물 몸의 비밀🔍",
@@ -3173,7 +3479,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 365,
+      "durationSource": "https://www.youtube.com/watch?v=GdrphqG9rHk"
     },
     {
       "title": "코알라는 하루에 몇 시간 잘까❓",
@@ -3184,7 +3492,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 372,
+      "durationSource": "https://www.youtube.com/watch?v=VmafpuKcW2o"
     },
     {
       "title": "북극곰 털은 원래 OO색이다⁉️",
@@ -3195,7 +3505,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 385,
+      "durationSource": "https://www.youtube.com/watch?v=XRh3N6LclTA"
     },
     {
       "title": "냠냠! 판다🐼는 하루에 대나무를 얼마나 먹을까❓| 동물 먹이의 비밀",
@@ -3206,7 +3518,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 375,
+      "durationSource": "https://www.youtube.com/watch?v=vfS357X0WF4"
     },
     {
       "title": "빙글빙글 행성",
@@ -3217,7 +3531,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 83,
+      "durationSource": "https://www.youtube.com/watch?v=bTf6JXKWj38"
     },
     {
       "title": "뱅글뱅글 태양계",
@@ -3228,7 +3544,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 108,
+      "durationSource": "https://www.youtube.com/watch?v=chOkY9ieuFk"
     },
     {
       "title": "날아라 혜성",
@@ -3239,7 +3557,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 83,
+      "durationSource": "https://www.youtube.com/watch?v=-FJkXYiCy6g"
     },
     {
       "title": "알록달록 별",
@@ -3250,7 +3570,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 118,
+      "durationSource": "https://www.youtube.com/watch?v=6qVNo9rdCcE"
     },
     {
       "title": "이글이글 태양",
@@ -3261,7 +3583,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 108,
+      "durationSource": "https://www.youtube.com/watch?v=z-yQdfzmNC4"
     },
     {
       "title": "훌라 훌라 토성",
@@ -3272,7 +3596,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 80,
+      "durationSource": "https://www.youtube.com/watch?v=IxP1mL5C5Cc"
     },
     {
       "title": "천하무적 목성",
@@ -3283,7 +3609,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 93,
+      "durationSource": "https://www.youtube.com/watch?v=Jpl5uZ9cxEE"
     },
     {
       "title": "알쏭달쏭 화성",
@@ -3294,7 +3622,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 96,
+      "durationSource": "https://www.youtube.com/watch?v=0mVpFA8qROQ"
     },
     {
       "title": "초록 지구🌎| 핑크퐁과 노래로 우주를 배워요",
@@ -3305,7 +3635,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 79,
+      "durationSource": "https://www.youtube.com/watch?v=OIfI3_3Nk08"
     },
     {
       "title": "반짝반짝 금성",
@@ -3316,7 +3648,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 93,
+      "durationSource": "https://www.youtube.com/watch?v=2cvvEo_E8Sg"
     },
     {
       "title": "꼬꼬마 수성",
@@ -3327,18 +3661,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
-    },
-    {
-      "title": "추석 맞이 달 송",
-      "url": "https://www.youtube.com/watch?v=v8SegKRCvk0",
-      "language": "ko",
-      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
-      "ages": [
-        "12~24개월",
-        "24~36개월",
-        "3~5세"
-      ]
+      ],
+      "durationSeconds": 86,
+      "durationSource": "https://www.youtube.com/watch?v=qQZo2ZjNMdI"
     },
     {
       "title": "놀러오세요 지구 마을",
@@ -3349,7 +3674,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 107,
+      "durationSource": "https://www.youtube.com/watch?v=6BPC4TQoO6Y"
     },
     {
       "title": "[지구의 날🌎] 여러 동물들이 살고 있는 자연을 탐구해봐요🔎ㅣ유아 인지 학습 게임ㅣ핑크퐁 동물친구들",
@@ -3360,7 +3687,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 60,
+      "durationSource": "https://www.youtube.com/watch?v=X2vgc1DzAVg"
     },
     {
       "title": "꿀벌들이 사라졌대❗🐝",
@@ -3371,7 +3700,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 176,
+      "durationSource": "https://www.youtube.com/watch?v=e2dyIJnnKyM"
     },
     {
       "title": "무당벌레가 물에 빠졌어요!🐞",
@@ -3382,7 +3713,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 264,
+      "durationSource": "https://www.youtube.com/watch?v=DsBMWfyWxRU"
     },
     {
       "title": "비 오는 날의 개미를 구출하자",
@@ -3393,7 +3726,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 261,
+      "durationSource": "https://www.youtube.com/watch?v=rND0_cOlp9Q"
     },
     {
       "title": "사슴벌레의 뿔이 끼였어!",
@@ -3404,7 +3739,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 303,
+      "durationSource": "https://www.youtube.com/watch?v=Z9I_O8Ts364"
     },
     {
       "title": "벌을 도와줘!🐝",
@@ -3415,7 +3752,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 249,
+      "durationSource": "https://www.youtube.com/watch?v=L8j5YBb-Jq4"
     },
     {
       "title": "거미줄에 걸린 나비를 구하자!🦋",
@@ -3426,7 +3765,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 239,
+      "durationSource": "https://www.youtube.com/watch?v=M-WIVhYn05g"
     },
     {"title":"길쭉길쭉 기린","url":"https://www.youtube.com/watch?v=cvgYJBsSyys","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=757","publisher":"핑크퐁 (인기 동요・동화)","durationSeconds":87,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"티라노사우루스 렉스","url":"https://www.youtube.com/watch?v=zxNy2vkWDYM","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=763","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":80,"ages":["24~36개월","3~5세"]},
@@ -3500,62 +3841,97 @@ const VIDEOS = {
     {"title":"동물 음악대","url":"https://www.youtube.com/watch?v=ufYXV0-FjoQ","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=763","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":237,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"강아지 vs 고양이 누가 더 귀엽지?","url":"https://www.youtube.com/watch?v=TnYVVoTO2Bw","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=763","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":217,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"코끼리 vs 코뿔소 누가 더 많이 먹을까?","url":"https://www.youtube.com/watch?v=sI8heUfGcXk","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=763","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":236,"ages":["24~36개월","3~5세"]},
-    {"title":"동물 활동가 · 직업동요","url":"https://www.youtube.com/watch?v=EGrVMNltLKw","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=781","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":211,"ages":["24~36개월","3~5세"]}
+    {"title":"동물 활동가 · 직업동요","url":"https://www.youtube.com/watch?v=EGrVMNltLKw","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=781","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":211,"ages":["24~36개월","3~5세"]},
+    {"title":"하마와 기린","url":"https://www.youtube.com/watch?v=Z9madFZzNlk","language":"ko","durationSeconds":79,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"올챙이와 개구리","url":"https://www.youtube.com/watch?v=Dya9oK7AY0E","language":"ko","durationSeconds":92,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"아기오리 댄스","url":"https://www.youtube.com/watch?v=anUgenrbxwg","language":"ko","durationSeconds":101,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"코끼리 아저씨","url":"https://www.youtube.com/watch?v=YmUmlQdNRZ4","language":"ko","durationSeconds":92,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"자연관찰: 잠자리","url":"https://www.youtube.com/watch?v=vDu_cErzJDY","language":"ko","durationSeconds":229,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818","publisher":"규리앤프렌즈 (튼튼영어)","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818"},
+    {"title":"자연관찰: 나비","url":"https://www.youtube.com/watch?v=oILoZpqsAJc","language":"ko","durationSeconds":175,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818","publisher":"규리앤프렌즈 (튼튼영어)","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818"},
+    {"title":"자연관찰: 벌이 춤을 추는 이유","url":"https://www.youtube.com/watch?v=IZ2N2f7nEIY","language":"ko","durationSeconds":121,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818","publisher":"규리앤프렌즈 (튼튼영어)","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818"},
+    {"title":"자연관찰: 장수풍뎅이","url":"https://www.youtube.com/watch?v=vzVhNGtTPNY","language":"ko","durationSeconds":241,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818","publisher":"규리앤프렌즈 (튼튼영어)","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818"},
+    {"title":"자연관찰: 사슴벌레","url":"https://www.youtube.com/watch?v=rzYJYx9RbBg","language":"ko","durationSeconds":233,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818","publisher":"규리앤프렌즈 (튼튼영어)","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818"},
+    {"title":"자연관찰: 매미","url":"https://www.youtube.com/watch?v=wCRl8ofc5GE","language":"ko","durationSeconds":204,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818","publisher":"규리앤프렌즈 (튼튼영어)","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818"},
+    {"title":"자연관찰: 무당벌레","url":"https://www.youtube.com/watch?v=zcXmncNna_Y","language":"ko","durationSeconds":185,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818","publisher":"규리앤프렌즈 (튼튼영어)","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818"},
+    {"title":"자연관찰: 귀뚜라미","url":"https://www.youtube.com/watch?v=rmtz8cQF_nU","language":"ko","durationSeconds":205,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818","publisher":"규리앤프렌즈 (튼튼영어)","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818"},
+    {"title":"자연관찰: 소금쟁이","url":"https://www.youtube.com/watch?v=Fdj2hDBqYM8","language":"ko","durationSeconds":256,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818","publisher":"규리앤프렌즈 (튼튼영어)","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818"},
+    {"title":"자연관찰: 달팽이","url":"https://www.youtube.com/watch?v=VA-X3yALVQg","language":"ko","durationSeconds":305,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818","publisher":"규리앤프렌즈 (튼튼영어)","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818"},
+    {"title":"자연관찰: 개미","url":"https://www.youtube.com/watch?v=GjpqeydrQsw","language":"ko","durationSeconds":148,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818","publisher":"규리앤프렌즈 (튼튼영어)","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818"},
+    {"title":"자연관찰: 모기","url":"https://www.youtube.com/watch?v=4G_mrmeHAO0","language":"ko","durationSeconds":221,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818","publisher":"규리앤프렌즈 (튼튼영어)","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=818"},
+    {"title":"벌레 먹는 식물","url":"https://www.youtube.com/watch?v=RI3vMjFZq_g","language":"ko","durationSeconds":124,"source":"https://www.youtube.com/@hogi_korean","publisher":"호기·핑크퐁","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@hogi_korean"}
   ],
   "자동차·기차·탈것 알아보기": [
     {
       "title": "요이요이 경찰차 체조",
       "url": "https://www.youtube.com/watch?v=VfCCDfQKYyg",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=VfCCDfQKYyg"
+      "source": "https://www.youtube.com/watch?v=VfCCDfQKYyg",
+      "durationSeconds": 95,
+      "durationSource": "https://www.youtube.com/watch?v=VfCCDfQKYyg"
     },
     {
       "title": "경찰차 · 요이요이 경찰차 출동",
       "url": "https://www.youtube.com/watch?v=pOiX3U0Vp-s",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=pOiX3U0Vp-s"
+      "source": "https://www.youtube.com/watch?v=pOiX3U0Vp-s",
+      "durationSeconds": 88,
+      "durationSource": "https://www.youtube.com/watch?v=pOiX3U0Vp-s"
     },
     {
       "title": "소방차 인기 동요·게임·동화 모음",
       "url": "https://www.youtube.com/watch?v=VtOTs3rBYxU",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=VtOTs3rBYxU"
+      "source": "https://www.youtube.com/watch?v=VtOTs3rBYxU",
+      "durationSeconds": 1108,
+      "durationSource": "https://www.youtube.com/watch?v=VtOTs3rBYxU"
     },
     {
       "title": "슈퍼 구조대 · 그림자 극장",
       "url": "https://www.youtube.com/watch?v=hIkrMfLR_ys",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=hIkrMfLR_ys"
+      "source": "https://www.youtube.com/watch?v=hIkrMfLR_ys",
+      "durationSeconds": 165,
+      "durationSource": "https://www.youtube.com/watch?v=hIkrMfLR_ys"
     },
     {
       "title": "트럭 | 핑크퐁 자동차 동요",
       "url": "https://www.youtube.com/watch?v=SaEYSBF5axM",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=SaEYSBF5axM"
+      "source": "https://www.youtube.com/watch?v=SaEYSBF5axM",
+      "durationSeconds": 101,
+      "durationSource": "https://www.youtube.com/watch?v=SaEYSBF5axM"
     },
     {
       "title": "운전송 | 핑크퐁 자동차 동요",
       "url": "https://www.youtube.com/watch?v=WZfyoqLdZXA",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=WZfyoqLdZXA"
+      "source": "https://www.youtube.com/watch?v=WZfyoqLdZXA",
+      "durationSeconds": 79,
+      "durationSource": "https://www.youtube.com/watch?v=WZfyoqLdZXA"
     },
     {
       "title": "불도저 | 핑크퐁 자동차 동요",
       "url": "https://www.youtube.com/watch?v=RxafXAKeJVg",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=RxafXAKeJVg"
+      "source": "https://www.youtube.com/watch?v=RxafXAKeJVg",
+      "durationSeconds": 96,
+      "durationSource": "https://www.youtube.com/watch?v=RxafXAKeJVg"
     },
     {
       "title": "소방차 | 핑크퐁 자동차 동요",
       "url": "https://www.youtube.com/watch?v=JnxwbY07jmY",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=JnxwbY07jmY"
+      "source": "https://www.youtube.com/watch?v=JnxwbY07jmY",
+      "durationSeconds": 91,
+      "durationSource": "https://www.youtube.com/watch?v=JnxwbY07jmY"
     },
     {
       "title": "기차 | 핑크퐁 자동차 동요",
       "url": "https://www.youtube.com/watch?v=ya_B_G4QKAY",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=ya_B_G4QKAY"
+      "source": "https://www.youtube.com/watch?v=ya_B_G4QKAY",
+      "durationSeconds": 83,
+      "durationSource": "https://www.youtube.com/watch?v=ya_B_G4QKAY"
     },
     {
       "title": "핑크퐁 로켓송",
@@ -3566,7 +3942,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 95,
+      "durationSource": "https://www.youtube.com/watch?v=ANnA7BaA6GY"
     },
     {
       "title": "우린 중장비 삼총사!",
@@ -3577,7 +3955,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 193,
+      "durationSource": "https://www.youtube.com/watch?v=YGmqMN7Ab4o"
     },
     {
       "title": "칙칙폭폭! 기차가 고장났어요!",
@@ -3588,7 +3968,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 509,
+      "durationSource": "https://www.youtube.com/watch?v=n4X4K7E41JE"
     },
     {"title":"간다 간다","url":"https://www.youtube.com/watch?v=2Jiw4ayFwZY","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=768","publisher":"린이키즈","durationSeconds":57,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"경찰차송","url":"https://www.youtube.com/watch?v=qM_9EatnY_0","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=736","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":113,"ages":["12~24개월","24~36개월","3~5세"]},
@@ -3604,38 +3986,55 @@ const VIDEOS = {
     {"title":"기차송","url":"https://www.youtube.com/watch?v=SmnRI-8M13c","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=736","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":134,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"비행기송","url":"https://www.youtube.com/watch?v=vHuvVFu9U_o","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=736","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":127,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"자전거송","url":"https://www.youtube.com/watch?v=H4S8dK5gQiw","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=736","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":78,"ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"구급차송","url":"https://www.youtube.com/watch?v=-m94ycuVT74","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=736","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":93,"ages":["12~24개월","24~36개월","3~5세"]}
+    {"title":"구급차송","url":"https://www.youtube.com/watch?v=-m94ycuVT74","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=736","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":93,"ages":["12~24개월","24~36개월","3~5세"]},
+    {"title":"버스 바퀴가 빙글빙글","url":"https://www.youtube.com/watch?v=bNL1pit9EoI","language":"ko","durationSeconds":87,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"칙칙폭폭 기차여행","url":"https://www.youtube.com/watch?v=6Xugr77L0io","language":"ko","durationSeconds":92,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"떴다 떴다 비행기","url":"https://www.youtube.com/watch?v=t3mDaNkY3gc","language":"ko","durationSeconds":60,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"톰토미 경찰차","url":"https://www.youtube.com/watch?v=0XMbk5owkC4","language":"ko","durationSeconds":118,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"톰토미 소방차","url":"https://www.youtube.com/watch?v=sr0J55b_Exo","language":"ko","durationSeconds":89,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783","publisher":"톰토미","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=783"},
+    {"title":"베이비버스 부릉부릉 버스송","url":"https://www.youtube.com/watch?v=ZJAGbaiQOwo","language":"ko","durationSeconds":196,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835","publisher":"베이비버스","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"},
+    {"title":"칙칙폭폭 색깔 기차","url":"https://www.youtube.com/watch?v=fu1bwFGiqyI","language":"ko","durationSeconds":152,"source":"https://www.youtube.com/@hogi_korean","publisher":"호기·핑크퐁","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@hogi_korean"}
   ],
   "음악·리듬·율동": [
     {
       "title": "펭귄 댄스",
       "url": "https://www.youtube.com/watch?v=L1nHZNMN9gU",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=L1nHZNMN9gU"
+      "source": "https://www.youtube.com/watch?v=L1nHZNMN9gU",
+      "durationSeconds": 126,
+      "durationSource": "https://www.youtube.com/watch?v=L1nHZNMN9gU"
     },
     {
       "title": "랄랄라 동물요가",
       "url": "https://www.youtube.com/watch?v=Bb23vL6nOPE",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=Bb23vL6nOPE"
+      "source": "https://www.youtube.com/watch?v=Bb23vL6nOPE",
+      "durationSeconds": 226,
+      "durationSource": "https://www.youtube.com/watch?v=Bb23vL6nOPE"
     },
     {
       "title": "핑크퐁 율동 체조 교실 11곡 모음",
       "url": "https://www.youtube.com/watch?v=2SS2flwrLag",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=2SS2flwrLag"
+      "source": "https://www.youtube.com/watch?v=2SS2flwrLag",
+      "durationSeconds": 962,
+      "durationSource": "https://www.youtube.com/watch?v=2SS2flwrLag"
     },
     {
       "title": "티라노사우루스 율동 동요",
       "url": "https://www.youtube.com/watch?v=WGddHP9wTgs",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=WGddHP9wTgs"
+      "source": "https://www.youtube.com/watch?v=WGddHP9wTgs",
+      "durationSeconds": 123,
+      "durationSource": "https://www.youtube.com/watch?v=WGddHP9wTgs"
     },
     {
       "title": "요이요이 경찰차 체조",
       "url": "https://www.youtube.com/watch?v=VfCCDfQKYyg",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=VfCCDfQKYyg"
+      "source": "https://www.youtube.com/watch?v=VfCCDfQKYyg",
+      "durationSeconds": 95,
+      "durationSource": "https://www.youtube.com/watch?v=VfCCDfQKYyg"
     },
     {
       "title": "곰 세 마리",
@@ -3662,43 +4061,49 @@ const VIDEOS = {
       "title": "동물의 왕 사자 · 핑크퐁 체조 교실",
       "url": "https://www.youtube.com/watch?v=4TSwX7J3zko",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=4TSwX7J3zko"
+      "source": "https://www.youtube.com/watch?v=4TSwX7J3zko",
+      "durationSeconds": 132,
+      "durationSource": "https://www.youtube.com/watch?v=4TSwX7J3zko"
     },
     {
       "title": "주먹 쥐고 · 율동동요",
       "url": "https://www.youtube.com/watch?v=WIkZRmn2e5s",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=WIkZRmn2e5s"
+      "source": "https://www.youtube.com/watch?v=WIkZRmn2e5s",
+      "durationSeconds": 104,
+      "durationSource": "https://www.youtube.com/watch?v=WIkZRmn2e5s"
     },
     {
       "title": "하쿠나 마타타 율동 | 핑크퐁 체조 교실",
       "url": "https://www.youtube.com/watch?v=wwIkwVQPxLg",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=wwIkwVQPxLg"
+      "source": "https://www.youtube.com/watch?v=wwIkwVQPxLg",
+      "durationSeconds": 185,
+      "durationSource": "https://www.youtube.com/watch?v=wwIkwVQPxLg"
     },
     {
       "title": "태권 파워 체조",
       "url": "https://www.youtube.com/watch?v=y291Inw4U6Q",
       "language": "ko",
-      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736"
+      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736",
+      "durationSeconds": 282,
+      "durationSource": "https://www.youtube.com/watch?v=y291Inw4U6Q"
     },
     {
       "title": "붐칙붐칙 댄싱 로봇",
       "url": "https://www.youtube.com/watch?v=XpOZAybC3EY",
       "language": "ko",
-      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736"
-    },
-    {
-      "title": "방글방글 얼굴체조",
-      "url": "https://www.youtube.com/watch?v=izQXHjVavLo",
-      "language": "ko",
-      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736"
+      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736",
+      "durationSeconds": 187,
+      "durationSource": "https://www.youtube.com/watch?v=XpOZAybC3EY"
     },
     {
       "title": "바리밥밥 바디송",
       "url": "https://www.youtube.com/watch?v=w6bUAkHOzb4",
       "language": "ko",
-      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736"
+      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736",
+      "durationSeconds": 70,
+      "durationSource": "https://www.youtube.com/watch?v=w6bUAkHOzb4"
     },
     {
       "title": "팅팅탱탱 리듬파티",
@@ -3709,7 +4114,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 92,
+      "durationSource": "https://www.youtube.com/watch?v=CjlN839x0uc"
     },
     {
       "title": "Go Go! 튼튼쌤과 아기상어 리믹스 체조",
@@ -3720,7 +4127,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 100,
+      "durationSource": "https://www.youtube.com/watch?v=PrdvjFwhqOQ"
     },
     {
       "title": "튼튼쌤 호이와 둥글게 둥글게~👏",
@@ -3731,7 +4140,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 144,
+      "durationSource": "https://www.youtube.com/watch?v=F0lYrTJ9HyU"
     },
     {
       "title": "더 빠르게! 둥글게 둥글게",
@@ -3742,7 +4153,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 97,
+      "durationSource": "https://www.youtube.com/watch?v=L21Yd-dYM1s"
     },
     {
       "title": "[키즈 발레] 바나나차차 발레 체조",
@@ -3753,7 +4166,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 300,
+      "durationSource": "https://www.youtube.com/watch?v=TDW04ce3SGw"
     },
     {
       "title": "뽀로로 손가락놀이",
@@ -3764,7 +4179,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 258,
+      "durationSource": "https://www.youtube.com/watch?v=Y-w5voqxuYI"
     },
     {"title":"코끼리와 거미줄","url":"https://www.youtube.com/watch?v=gOX9OG6bUzQ","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=768","publisher":"린이키즈","durationSeconds":94,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"그러면 안돼","url":"https://www.youtube.com/watch?v=hczfFQoVfU8","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=736","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":71,"ages":["12~24개월","24~36개월","3~5세"]},
@@ -3789,39 +4206,50 @@ const VIDEOS = {
     {"title":"귀여운 꼬마","url":"https://www.youtube.com/watch?v=3YaXIubrRTk","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=768","publisher":"린이키즈","durationSeconds":83,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"멋쟁이 토마토","url":"https://www.youtube.com/watch?v=qyB4z0OWgo4","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=736","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":194,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"코끼리와 거미줄","url":"https://www.youtube.com/watch?v=MSfgocu4tlA","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=736","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":86,"ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"핑크퐁 니니모 크리스마스 캐럴","url":"https://www.youtube.com/watch?v=E18quNLJLlM","language":"ko","source":"https://www.pinkfong.com/ko/watch","publisher":"핑크퐁","ages":["12~24개월","24~36개월","3~5세"]},
-    {"title":"베베핀 댄스타임","url":"https://www.youtube.com/watch?v=_56zs_anuOw","language":"ko","source":"https://www.pinkfong.com/ko/watch","publisher":"베베핀","ages":["12~24개월","24~36개월","3~5세"]}
+    {"title":"핑크퐁 니니모 크리스마스 캐럴","url":"https://www.youtube.com/watch?v=E18quNLJLlM","language":"ko","source":"https://www.pinkfong.com/ko/watch","publisher":"핑크퐁","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":207,"durationSource":"https://www.youtube.com/watch?v=E18quNLJLlM"},
+    {"title":"베베핀 댄스타임","url":"https://www.youtube.com/watch?v=_56zs_anuOw","language":"ko","source":"https://www.pinkfong.com/ko/watch","publisher":"베베핀","ages":["12~24개월","24~36개월","3~5세"],"durationSeconds":89,"durationSource":"https://www.youtube.com/watch?v=_56zs_anuOw"},
+    {"title":"모양 따라 춤춰요","url":"https://www.youtube.com/watch?v=9AxZ1T4iXsA","language":"ko","durationSeconds":174,"source":"https://www.youtube.com/@hogi_korean","publisher":"호기·핑크퐁","ages":["24~36개월","3~5세"],"durationSource":"https://www.youtube.com/@hogi_korean"}
   ],
   "소근육·대근육 놀이 따라하기": [
     {
       "title": "펭귄 댄스",
       "url": "https://www.youtube.com/watch?v=L1nHZNMN9gU",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=L1nHZNMN9gU"
+      "source": "https://www.youtube.com/watch?v=L1nHZNMN9gU",
+      "durationSeconds": 126,
+      "durationSource": "https://www.youtube.com/watch?v=L1nHZNMN9gU"
     },
     {
       "title": "랄랄라 동물요가",
       "url": "https://www.youtube.com/watch?v=Bb23vL6nOPE",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=Bb23vL6nOPE"
+      "source": "https://www.youtube.com/watch?v=Bb23vL6nOPE",
+      "durationSeconds": 226,
+      "durationSource": "https://www.youtube.com/watch?v=Bb23vL6nOPE"
     },
     {
       "title": "핑크퐁 율동 체조 교실 11곡 모음",
       "url": "https://www.youtube.com/watch?v=2SS2flwrLag",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=2SS2flwrLag"
+      "source": "https://www.youtube.com/watch?v=2SS2flwrLag",
+      "durationSeconds": 962,
+      "durationSource": "https://www.youtube.com/watch?v=2SS2flwrLag"
     },
     {
       "title": "티라노사우루스 율동 동요",
       "url": "https://www.youtube.com/watch?v=WGddHP9wTgs",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=WGddHP9wTgs"
+      "source": "https://www.youtube.com/watch?v=WGddHP9wTgs",
+      "durationSeconds": 123,
+      "durationSource": "https://www.youtube.com/watch?v=WGddHP9wTgs"
     },
     {
       "title": "요이요이 경찰차 체조",
       "url": "https://www.youtube.com/watch?v=VfCCDfQKYyg",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=VfCCDfQKYyg"
+      "source": "https://www.youtube.com/watch?v=VfCCDfQKYyg",
+      "durationSeconds": 95,
+      "durationSource": "https://www.youtube.com/watch?v=VfCCDfQKYyg"
     },
     {
       "title": "꿀꿀 돼지의 꼬리 찾기 · 종이접기",
@@ -3849,13 +4277,17 @@ const VIDEOS = {
       "title": "동물의 왕 사자 · 핑크퐁 체조 교실",
       "url": "https://www.youtube.com/watch?v=4TSwX7J3zko",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=4TSwX7J3zko"
+      "source": "https://www.youtube.com/watch?v=4TSwX7J3zko",
+      "durationSeconds": 132,
+      "durationSource": "https://www.youtube.com/watch?v=4TSwX7J3zko"
     },
     {
       "title": "주먹 쥐고 · 율동동요",
       "url": "https://www.youtube.com/watch?v=WIkZRmn2e5s",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=WIkZRmn2e5s"
+      "source": "https://www.youtube.com/watch?v=WIkZRmn2e5s",
+      "durationSeconds": 104,
+      "durationSource": "https://www.youtube.com/watch?v=WIkZRmn2e5s"
     },
     {
       "title": "따라 그리면서 배워요 | 공룡, 모양, 숫자",
@@ -3868,31 +4300,33 @@ const VIDEOS = {
       "title": "하쿠나 마타타 율동 | 핑크퐁 체조 교실",
       "url": "https://www.youtube.com/watch?v=wwIkwVQPxLg",
       "language": "ko",
-      "source": "https://www.youtube.com/watch?v=wwIkwVQPxLg"
+      "source": "https://www.youtube.com/watch?v=wwIkwVQPxLg",
+      "durationSeconds": 185,
+      "durationSource": "https://www.youtube.com/watch?v=wwIkwVQPxLg"
     },
     {
       "title": "태권 파워 체조",
       "url": "https://www.youtube.com/watch?v=y291Inw4U6Q",
       "language": "ko",
-      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736"
+      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736",
+      "durationSeconds": 282,
+      "durationSource": "https://www.youtube.com/watch?v=y291Inw4U6Q"
     },
     {
       "title": "붐칙붐칙 댄싱 로봇",
       "url": "https://www.youtube.com/watch?v=XpOZAybC3EY",
       "language": "ko",
-      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736"
-    },
-    {
-      "title": "방글방글 얼굴체조",
-      "url": "https://www.youtube.com/watch?v=izQXHjVavLo",
-      "language": "ko",
-      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736"
+      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736",
+      "durationSeconds": 187,
+      "durationSource": "https://www.youtube.com/watch?v=XpOZAybC3EY"
     },
     {
       "title": "바리밥밥 바디송",
       "url": "https://www.youtube.com/watch?v=w6bUAkHOzb4",
       "language": "ko",
-      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736"
+      "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736",
+      "durationSeconds": 70,
+      "durationSource": "https://www.youtube.com/watch?v=w6bUAkHOzb4"
     },
     {
       "title": "Go Go! 튼튼쌤과 아기상어 리믹스 체조",
@@ -3903,7 +4337,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 100,
+      "durationSource": "https://www.youtube.com/watch?v=PrdvjFwhqOQ"
     },
     {
       "title": "[키즈 발레] 바나나차차 발레 체조",
@@ -3914,7 +4350,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 300,
+      "durationSource": "https://www.youtube.com/watch?v=TDW04ce3SGw"
     },
     {
       "title": "뽀로로 손가락놀이",
@@ -3925,7 +4363,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 258,
+      "durationSource": "https://www.youtube.com/watch?v=Y-w5voqxuYI"
     },
     {
       "title": "다섯 손가락",
@@ -3948,7 +4388,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 103,
+      "durationSource": "https://www.youtube.com/watch?v=mvYM-KuUx-k"
     },
     {
       "title": "농장 동물 손가락 놀이🖐🏻ㅣ핑크퐁의 동물 농장ㅣ하나, 둘, 셋🤚🏻농장 동물 어디있나~?ㅣ농장 동물 동요ㅣ핑크퐁! 인기동요",
@@ -3959,7 +4401,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 191,
+      "durationSource": "https://www.youtube.com/watch?v=XQID6cSjQ2M"
     },
     {
       "title": "호기와 손가락 놀이해요!🖐️",
@@ -3970,7 +4414,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 194,
+      "durationSource": "https://www.youtube.com/watch?v=ptbojZAOc0s"
     },
     {
       "title": "손가락 사바나 동물",
@@ -3981,7 +4427,9 @@ const VIDEOS = {
         "12~24개월",
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 116,
+      "durationSource": "https://www.youtube.com/watch?v=gi-3P-2OKVU"
     },
     {"title":"수영이 좋아","url":"https://www.youtube.com/watch?v=t3Mb9XNLPu0","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=757","publisher":"핑크퐁 (인기 동요・동화)","durationSeconds":96,"ages":["12~24개월","24~36개월","3~5세"]},
     {"title":"손가락 놀이 상어 가족","url":"https://www.youtube.com/watch?v=1APAf-tnpYs","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=719","publisher":"Super JoJo-인기동요","durationSeconds":175,"ages":["12~24개월","24~36개월","3~5세"]},
@@ -4019,53 +4467,66 @@ const VIDEOS = {
     {"title":"짝짝쿵과 점핑 체조 모음","url":"https://www.youtube.com/watch?v=gFl7b1DRBhs","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=751","publisher":"핑크퐁","durationSeconds":480,"ages":["3~5세"]},
     {"title":"스포츠 동요 체조 모음","url":"https://www.youtube.com/watch?v=Hp8bJFdTkzE","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=751","publisher":"핑크퐁","durationSeconds":561,"ages":["3~5세"]},
     {"title":"재미있는 손가락 체조 모음","url":"https://www.youtube.com/watch?v=wOd8jCBj-tg","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=751","publisher":"핑크퐁","durationSeconds":528,"ages":["3~5세"]},
-    {"title":"나무를 몸으로 표현해요","url":"https://www.youtube.com/watch?v=-u1kGSgolbc","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/91?act=read&page=1&write_id=5838","publisher":"EBS","ages":["3~5세"]},
-    {"title":"훌라후프로 놀아요","url":"https://www.youtube.com/watch?v=dHWcNIzRrxM","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/91?act=read&page=16&write_id=6406","publisher":"EBS키즈","ages":["3~5세"]},
-    {"title":"손바닥 발바닥 뒤집기","url":"https://www.youtube.com/watch?v=U33ICe14LGU","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736","publisher":"리틀홈런","ages":["3~5세"]},
-    {"title":"컵스택스를 이용한 신체활동","url":"https://www.youtube.com/watch?v=CITKou6dDY4","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736","publisher":"성북구체육회","ages":["3~5세"]}
+    {"title":"훌라후프로 놀아요","url":"https://www.youtube.com/watch?v=dHWcNIzRrxM","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/91?act=read&page=16&write_id=6406","publisher":"EBS키즈","ages":["3~5세"],"durationSeconds":705,"durationSource":"https://www.youtube.com/watch?v=dHWcNIzRrxM"},
+    {"title":"컵스택스를 이용한 신체활동","url":"https://www.youtube.com/watch?v=CITKou6dDY4","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736","publisher":"성북구체육회","ages":["3~5세"],"durationSeconds":590,"durationSource":"https://www.youtube.com/watch?v=CITKou6dDY4"},
+    {"title":"로보카폴리 터치터치 체조","url":"https://www.youtube.com/watch?v=W7VsJ1E0i7M","language":"ko","durationSeconds":221,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836","publisher":"로보카폴리","ages":["12~24개월","24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836"}
   ],
   "생활 속 안전": [
     {
       "title": "키키묘묘와 같이 버스예절을 지켜요 | 차례 차례 줄서요",
       "url": "https://www.youtube.com/watch?v=mRQlysrPpGk",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=835",
+      "durationSeconds": 206,
+      "durationSource": "https://www.youtube.com/watch?v=mRQlysrPpGk"
     },
     {
       "title": "장난전화 송",
       "url": "https://www.youtube.com/watch?v=yPY9_6nolu8",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836",
+      "durationSeconds": 135,
+      "durationSource": "https://www.youtube.com/watch?v=yPY9_6nolu8"
     },
     {
       "title": "불장난 송",
       "url": "https://www.youtube.com/watch?v=3Dz98b7y768",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836",
+      "durationSeconds": 150,
+      "durationSource": "https://www.youtube.com/watch?v=3Dz98b7y768"
     },
     {
       "title": "화재 시 행동요령 송",
       "url": "https://www.youtube.com/watch?v=giOh4nnPGCg",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836",
+      "durationSeconds": 168,
+      "durationSource": "https://www.youtube.com/watch?v=giOh4nnPGCg"
     },
     {
       "title": "지진대피 송",
       "url": "https://www.youtube.com/watch?v=agYdSC86bq4",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836",
+      "durationSeconds": 113,
+      "durationSource": "https://www.youtube.com/watch?v=agYdSC86bq4"
     },
     {
       "title": "고마워요 소방관 송",
       "url": "https://www.youtube.com/watch?v=2ogjz21Fiho",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836",
+      "durationSeconds": 146,
+      "durationSource": "https://www.youtube.com/watch?v=2ogjz21Fiho"
     },
     {
       "title": "화재신고 송",
       "url": "https://www.youtube.com/watch?v=-0OH2K1u9lE",
       "language": "ko",
-      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836"
+      "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836",
+      "durationSeconds": 178,
+      "durationSource": "https://www.youtube.com/watch?v=-0OH2K1u9lE"
     },
     {
       "title": "미끌미끌! 비 오는 날은 더 조심해요! ☔️",
@@ -4075,7 +4536,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 69,
+      "durationSource": "https://www.youtube.com/watch?v=Y_LFYTS6TfM"
     },
     {
       "title": "지하철 탈 때는 뛰면 안 돼요! ❌",
@@ -4085,7 +4548,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 67,
+      "durationSource": "https://www.youtube.com/watch?v=MhlQFn6__qU"
     },
     {
       "title": "에스컬레이터에서는 손잡이를 꼭 잡아요",
@@ -4095,17 +4560,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
-    },
-    {
-      "title": "아기상어 미아 예방송",
-      "url": "https://www.youtube.com/watch?v=I1Nz4p42afU",
-      "language": "ko",
-      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
-      "ages": [
-        "24~36개월",
-        "3~5세"
-      ]
+      ],
+      "durationSeconds": 69,
+      "durationSource": "https://www.youtube.com/watch?v=HJ_tbQ_8EKY"
     },
     {
       "title": "똑똑똑, 누구세요?",
@@ -4115,7 +4572,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 218,
+      "durationSource": "https://www.youtube.com/watch?v=z2IzEkD7zFs"
     },
     {
       "title": "지진이다!! 모두 안전한 곳으로 대피해요!",
@@ -4125,7 +4584,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 215,
+      "durationSource": "https://www.youtube.com/watch?v=deVsTJ2oqvo"
     },
     {
       "title": "잠깐! 물놀이 준비 운동",
@@ -4135,7 +4596,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 85,
+      "durationSource": "https://www.youtube.com/watch?v=hF0bebNvXA0"
     },
     {
       "title": "앗 뜨거워! 조심해요! 🔥",
@@ -4145,7 +4608,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 198,
+      "durationSource": "https://www.youtube.com/watch?v=amC79hcG9zM"
     },
     {
       "title": "#등원친구 위험한 장난 안 돼 안 돼! ❌",
@@ -4155,7 +4620,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 193,
+      "durationSource": "https://www.youtube.com/watch?v=QyhcfcDGRCI"
     },
     {
       "title": "#등원친구 삑 삑! 마트에서 뛰면 안돼요 🙅‍♀️",
@@ -4165,17 +4632,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
-    },
-    {
-      "title": "차에 타면 착! 착! 안전띠",
-      "url": "https://www.youtube.com/watch?v=3Ljb9BN1qTw",
-      "language": "ko",
-      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
-      "ages": [
-        "24~36개월",
-        "3~5세"
-      ]
+      ],
+      "durationSeconds": 183,
+      "durationSource": "https://www.youtube.com/watch?v=-ZuSeDOkRRo"
     },
     {
       "title": "친구들과 놀이터에서 재밌게 노는 방법! 알아볼까요?",
@@ -4185,7 +4644,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 198,
+      "durationSource": "https://www.youtube.com/watch?v=M9qVfxD32ZE"
     },
     {
       "title": "미아 예방송",
@@ -4195,7 +4656,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 91,
+      "durationSource": "https://www.youtube.com/watch?v=hwYBC7WrSm4"
     },
     {
       "title": "아기상어 안전벨트송",
@@ -4205,7 +4668,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 120,
+      "durationSource": "https://www.youtube.com/watch?v=dNo1rbKSxy8"
     },
     {
       "title": "물놀이 안전송",
@@ -4215,7 +4680,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 95,
+      "durationSource": "https://www.youtube.com/watch?v=yATUGvIOyh0"
     },
     {
       "title": "만지면 안 돼! 야외 안전송",
@@ -4225,7 +4692,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 94,
+      "durationSource": "https://www.youtube.com/watch?v=mDwKYFlaDoE"
     },
     {
       "title": "에스컬레이터 탈 때! 실내 안전송",
@@ -4235,17 +4704,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
-    },
-    {
-      "title": "안전왕 핑크퐁 특공대",
-      "url": "https://www.youtube.com/watch?v=urMOQdxHurE",
-      "language": "ko",
-      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
-      "ages": [
-        "24~36개월",
-        "3~5세"
-      ]
+      ],
+      "durationSeconds": 98,
+      "durationSource": "https://www.youtube.com/watch?v=3dNhwQ4Fsh8"
     },
     {
       "title": "교통 안전송",
@@ -4255,7 +4716,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 113,
+      "durationSource": "https://www.youtube.com/watch?v=9ojZ5jPh1bg"
     },
     {
       "title": "생활 안전송",
@@ -4265,7 +4728,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 97,
+      "durationSource": "https://www.youtube.com/watch?v=O9I5KHALhtk"
     },
     {
       "title": "화재 안전송",
@@ -4275,7 +4740,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 90,
+      "durationSource": "https://www.youtube.com/watch?v=uScNhgxas5k"
     },
     {
       "title": "불이 났을 때 어떻게 하지?",
@@ -4285,7 +4752,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 178,
+      "durationSource": "https://www.youtube.com/watch?v=58Bu4MUhJ-s"
     },
     {
       "title": "벌이 나타났을 때는 어떻게 하지?",
@@ -4295,7 +4764,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 128,
+      "durationSource": "https://www.youtube.com/watch?v=NZ1EqfwFK_4"
     },
     {
       "title": "지진이 났을 때는 어떻게 하지?",
@@ -4305,7 +4776,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 169,
+      "durationSource": "https://www.youtube.com/watch?v=xFYLziDTsLE"
     },
     {
       "title": "비 오는 날은 어떻게 하지?",
@@ -4315,7 +4788,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 144,
+      "durationSource": "https://www.youtube.com/watch?v=VX7_0Qc0Fuc"
     },
     {
       "title": "횡단보도송",
@@ -4325,7 +4800,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 89,
+      "durationSource": "https://www.youtube.com/watch?v=IPo0CE4GbVQ"
     },
     {
       "title": "딩동댕유치원 - 놀이터에서 지켜야 할 약속_#001",
@@ -4335,7 +4812,9 @@ const VIDEOS = {
       "ages": [
         "24~36개월",
         "3~5세"
-      ]
+      ],
+      "durationSeconds": 664,
+      "durationSource": "https://www.youtube.com/watch?v=4UJugv416Ds"
     },
     {"title":"위기일발의 아침","url":"https://www.youtube.com/watch?v=bxe7lgPcMbY","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=737","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":268,"ages":["3~5세"]},
     {"title":"미세먼지송","url":"https://www.youtube.com/watch?v=MRpGIOaSThE","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=784","publisher":"주니토니 동요동화 - 키즈캐슬","durationSeconds":128,"ages":["24~36개월","3~5세"]},
@@ -4356,22 +4835,39 @@ const VIDEOS = {
     {"title":"으악! 지진이다!","url":"https://www.youtube.com/watch?v=eoCVuTQ7uG4","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=737","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":520,"ages":["3~5세"]},
     {"title":"미세먼지를 물리쳐 ft.캡틴마스크","url":"https://www.youtube.com/watch?v=IjX4mZj4kZI","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=737","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":276,"ages":["3~5세"]},
     {"title":"에스컬레이터를 조심해","url":"https://www.youtube.com/watch?v=qOJOqoDWj2Y","language":"ko","source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=737","publisher":"깨비키즈 [KEBIKIDS]","durationSeconds":210,"ages":["3~5세"]},
-    {"title":"실내 놀이터에서 안전하게","url":"https://www.youtube.com/watch?v=rd2Tx5-BhBs","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"행정안전부","ages":["3~5세"]},
-    {"title":"손이 꽁꽁 발이 꽁꽁","url":"https://www.youtube.com/watch?v=w1cAh5eHN_A","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"깨비키즈","ages":["3~5세"]},
-    {"title":"여러분의 집은 안전할까요","url":"https://www.youtube.com/watch?v=Y1CmvolbnEo","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"세이프키즈","ages":["3~5세"]},
-    {"title":"콩순이 교통안전 송","url":"https://www.youtube.com/watch?v=e32Q2Evv9TQ","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"콩순이","ages":["3~5세"]},
-    {"title":"차가 멈췄는지 살피고 건너요","url":"https://www.youtube.com/watch?v=WHGrHJQMysQ","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"아동사이버","ages":["3~5세"]},
-    {"title":"스마트폰 사용할 때 약속","url":"https://www.youtube.com/watch?v=q2OkW5PhK1Y","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"키즈키드","ages":["3~5세"]},
-    {"title":"높은 곳은 위험!","url":"https://www.youtube.com/watch?v=9AItZ0MrDq8","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"베이비버스","ages":["3~5세"]},
-    {"title":"놀이터에서의 안전","url":"https://www.youtube.com/watch?v=9qsSMQRQzvo","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"국민서관","ages":["3~5세"]},
-    {"title":"공주님들의 가을 소풍 – 가을철 안전","url":"https://www.youtube.com/watch?v=pNU0w2LG2xE","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"지니키즈","ages":["3~5세"]},
-    {"title":"산책 갔을 때 어떻게 할까요","url":"https://www.youtube.com/watch?v=qiNSs6prJ0I","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"리틀홈런","ages":["3~5세"]},
-    {"title":"노래로 배우는 욕실 안전","url":"https://www.youtube.com/watch?v=o9-2dRy-lps","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"행정안전부","ages":["3~5세"]},
-    {"title":"헤어드라이기를 조심해요","url":"https://www.youtube.com/watch?v=bRhaTvVtEU8","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"깨비키즈","ages":["3~5세"]},
-    {"title":"버스에 갇혔어요","url":"https://www.youtube.com/watch?v=LPvkTUuYjP0","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"지니키즈","ages":["3~5세"]},
-    {"title":"캠핑할 때 조심해요","url":"https://www.youtube.com/watch?v=A9uLnZTH_bI","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"행정안전부","ages":["3~5세"]},
-    {"title":"천천히 걸어요","url":"https://www.youtube.com/watch?v=wbtKWQa62SQ","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"깨비키즈","ages":["3~5세"]},
-    {"title":"벌떼를 조심해요","url":"https://www.youtube.com/watch?v=zcNjyu1wYE8","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"깨비키즈","ages":["3~5세"]},
-    {"title":"먹으면 위험해요","url":"https://www.youtube.com/watch?v=a3rndj5veVY","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"깨비키즈","ages":["3~5세"]}
+    {"title":"실내 놀이터에서 안전하게","url":"https://www.youtube.com/watch?v=rd2Tx5-BhBs","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"행정안전부","ages":["3~5세"],"durationSeconds":209,"durationSource":"https://www.youtube.com/watch?v=rd2Tx5-BhBs"},
+    {"title":"손이 꽁꽁 발이 꽁꽁","url":"https://www.youtube.com/watch?v=w1cAh5eHN_A","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"깨비키즈","ages":["3~5세"],"durationSeconds":204,"durationSource":"https://www.youtube.com/watch?v=w1cAh5eHN_A"},
+    {"title":"여러분의 집은 안전할까요","url":"https://www.youtube.com/watch?v=Y1CmvolbnEo","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"세이프키즈","ages":["3~5세"],"durationSeconds":261,"durationSource":"https://www.youtube.com/watch?v=Y1CmvolbnEo"},
+    {"title":"콩순이 교통안전 송","url":"https://www.youtube.com/watch?v=e32Q2Evv9TQ","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"콩순이","ages":["3~5세"],"durationSeconds":113,"durationSource":"https://www.youtube.com/watch?v=e32Q2Evv9TQ"},
+    {"title":"차가 멈췄는지 살피고 건너요","url":"https://www.youtube.com/watch?v=WHGrHJQMysQ","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"아동사이버","ages":["3~5세"],"durationSeconds":222,"durationSource":"https://www.youtube.com/watch?v=WHGrHJQMysQ"},
+    {"title":"높은 곳은 위험!","url":"https://www.youtube.com/watch?v=9AItZ0MrDq8","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"베이비버스","ages":["3~5세"],"durationSeconds":1518,"durationSource":"https://www.youtube.com/watch?v=9AItZ0MrDq8"},
+    {"title":"놀이터에서의 안전","url":"https://www.youtube.com/watch?v=9qsSMQRQzvo","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"국민서관","ages":["3~5세"],"durationSeconds":173,"durationSource":"https://www.youtube.com/watch?v=9qsSMQRQzvo"},
+    {"title":"공주님들의 가을 소풍 – 가을철 안전","url":"https://www.youtube.com/watch?v=pNU0w2LG2xE","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"지니키즈","ages":["3~5세"],"durationSeconds":792,"durationSource":"https://www.youtube.com/watch?v=pNU0w2LG2xE"},
+    {"title":"노래로 배우는 욕실 안전","url":"https://www.youtube.com/watch?v=o9-2dRy-lps","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"행정안전부","ages":["3~5세"],"durationSeconds":143,"durationSource":"https://www.youtube.com/watch?v=o9-2dRy-lps"},
+    {"title":"헤어드라이기를 조심해요","url":"https://www.youtube.com/watch?v=bRhaTvVtEU8","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"깨비키즈","ages":["3~5세"],"durationSeconds":230,"durationSource":"https://www.youtube.com/watch?v=bRhaTvVtEU8"},
+    {"title":"버스에 갇혔어요","url":"https://www.youtube.com/watch?v=LPvkTUuYjP0","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"지니키즈","ages":["3~5세"],"durationSeconds":155,"durationSource":"https://www.youtube.com/watch?v=LPvkTUuYjP0"},
+    {"title":"천천히 걸어요","url":"https://www.youtube.com/watch?v=wbtKWQa62SQ","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=13&write_id=7049","publisher":"깨비키즈","ages":["3~5세"],"durationSeconds":186,"durationSource":"https://www.youtube.com/watch?v=wbtKWQa62SQ"},
+    {"title":"벌떼를 조심해요","url":"https://www.youtube.com/watch?v=zcNjyu1wYE8","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"깨비키즈","ages":["3~5세"],"durationSeconds":466,"durationSource":"https://www.youtube.com/watch?v=zcNjyu1wYE8"},
+    {"title":"먹으면 위험해요","url":"https://www.youtube.com/watch?v=a3rndj5veVY","language":"ko","source":"https://g-iedu.jge.go.kr/home/board/89?act=read&page=9&write_id=6734","publisher":"깨비키즈","ages":["3~5세"],"durationSeconds":284,"durationSource":"https://www.youtube.com/watch?v=a3rndj5veVY"},
+    {"title":"코코몽: 낯선 사람을 따라가지 않아요","url":"https://www.youtube.com/watch?v=_N1x4xA02Rw","language":"ko","durationSeconds":249,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=770","publisher":"코코몽","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=770"},
+    {"title":"길을 잃었을 때 어떻게 할까요?","url":"https://www.youtube.com/watch?v=CFL72Ioi4Cw","language":"ko","durationSeconds":113,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839","publisher":"누리놀이","ages":["24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839"},
+    {"title":"길을 잃었어요","url":"https://www.youtube.com/watch?v=Fy6yjOwsqXY","language":"ko","durationSeconds":52,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839","publisher":"누리놀이","ages":["24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839"},
+    {"title":"안전하게 길을 건너요","url":"https://www.youtube.com/watch?v=GaKnJMCNrt4","language":"ko","durationSeconds":55,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839","publisher":"누리놀이","ages":["24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839"},
+    {"title":"안전벨트를 매요","url":"https://www.youtube.com/watch?v=NJpH8MHv8Nw","language":"ko","durationSeconds":54,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839","publisher":"누리놀이","ages":["24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839"},
+    {"title":"내 몸은 소중해요","url":"https://www.youtube.com/watch?v=09-roUMV3mQ","language":"ko","durationSeconds":42,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839","publisher":"누리놀이","ages":["24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839"},
+    {"title":"햇볕은 뜨거워요","url":"https://www.youtube.com/watch?v=R7N4kr2vT0g","language":"ko","durationSeconds":54,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839","publisher":"누리놀이","ages":["24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839"},
+    {"title":"손가락을 다쳤어요","url":"https://www.youtube.com/watch?v=v371FIR2jfI","language":"ko","durationSeconds":115,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839","publisher":"누리놀이","ages":["24~36개월","3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=839"},
+    {"title":"폴리: 위험한 곳에 숨으면 안 돼!","url":"https://www.youtube.com/watch?v=DGkdYfw5byk","language":"ko","durationSeconds":305,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837"},
+    {"title":"폴리: 위험한 놀이는 안 돼!","url":"https://www.youtube.com/watch?v=g89ZYKiY1b8","language":"ko","durationSeconds":301,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837"},
+    {"title":"폴리: 처음 본 어른을 따라가면 안 돼!","url":"https://www.youtube.com/watch?v=867VL3oPhGk","language":"ko","durationSeconds":277,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837"},
+    {"title":"폴리: 언덕에서는 더욱 조심해요","url":"https://www.youtube.com/watch?v=khp5-6F--s4","language":"ko","durationSeconds":322,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837"},
+    {"title":"폴리: 길에서 노는 건 위험해","url":"https://www.youtube.com/watch?v=mRDZve3WQOo","language":"ko","durationSeconds":308,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837"},
+    {"title":"폴리: 횡단보도 안전하게 건너기","url":"https://www.youtube.com/watch?v=dOHKBkp_jxY","language":"ko","durationSeconds":412,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837"},
+    {"title":"폴리: 비 오는 날 안전수칙","url":"https://www.youtube.com/watch?v=GAtAhPAto1A","language":"ko","durationSeconds":117,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837"},
+    {"title":"폴리: 반려동물 안전수칙","url":"https://www.youtube.com/watch?v=YlY46UjIx3Q","language":"ko","durationSeconds":152,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837"},
+    {"title":"폴리: 주방 안전","url":"https://www.youtube.com/watch?v=jm1jIE7ggGc","language":"ko","durationSeconds":108,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837"},
+    {"title":"폴리: 가전제품 안전","url":"https://www.youtube.com/watch?v=UEK8xMWI5oU","language":"ko","durationSeconds":138,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=837"},
+    {"title":"폴리: 길을 잃지 않게 조심해!","url":"https://www.youtube.com/watch?v=1VkvBDMonVY","language":"ko","durationSeconds":316,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838"},
+    {"title":"폴리: 집에 가는 길을 모르겠을 땐","url":"https://www.youtube.com/watch?v=TXC8EMlX4C0","language":"ko","durationSeconds":311,"source":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838","publisher":"로보카폴리","ages":["3~5세"],"durationSource":"https://www.dolearn.ai/sub/lecture/lecture_detail?idx=838"}
   ]
 };

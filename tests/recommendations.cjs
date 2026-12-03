@@ -39,7 +39,7 @@ const videoAudit=vm.runInContext(`(() => {
    const id=videoId(video.url);
    const lang=video.language;
    if(!id || !(lang in byLanguage) || (lang==='en')!==(category==='영어 노출, 영어 동요') || !video.title.trim()
-      || video.durationSeconds!==undefined && (!Number.isInteger(video.durationSeconds)||video.durationSeconds<1)
+      || !hasVerifiedDuration(video)
       || video.ages && video.ages.some(age=>!(age in AGES))) invalid.push(video.title);
    else byLanguage[lang].add(id);
   }
@@ -50,3 +50,26 @@ assert.equal(videoAudit.invalid.length,0,JSON.stringify(videoAudit.invalid));
 assert.equal(videoAudit.overlap.length,0,JSON.stringify(videoAudit.overlap));
 assert.ok(videoAudit.ko>=303&&videoAudit.en>=14);
 console.log('Catalog: unique Korean',videoAudit.ko,'unique English',videoAudit.en);
+
+const exactTiming = vm.runInContext(`(() => {
+  const cat = "한국어 단어·말하기";
+  const missing = [
+    {url:"https://www.youtube.com/watch?v=missing0001"},
+    {url:"https://www.youtube.com/watch?v=missing0002", durationSeconds:0},
+    {url:"https://www.youtube.com/watch?v=missing0003", durationSeconds:1.4},
+    {url:"https://www.youtube.com/watch?v=missing0004", durationSeconds:"80"}
+  ];
+  const before = recommend({age:"12~24개월", helps:[cat]}).direct.length;
+  VIDEOS[cat].push(...missing);
+  const r = recommend({age:"12~24개월", helps:[cat]});
+  VIDEOS[cat].splice(-missing.length);
+  return {before, after:r.direct.length, allTimed:r.direct.concat(r.related).every(hasVerifiedDuration),
+    partial: selectionSummary([{durationSeconds:80}],3),
+    full:selectionSummary([80,65,74].map(durationSeconds=>({durationSeconds})),3)};
+})()`,ctx);
+assert.equal(exactTiming.after,exactTiming.before);
+assert.equal(exactTiming.allTimed,true);
+assert.equal(exactTiming.partial,"1/3편 선택 · 현재 1분 20초");
+assert.equal(exactTiming.full,"3/3편 선택 · 총 3분 39초");
+assert.ok(!html.includes("길이 미확인"));
+console.log("Verified durations required for catalog, recommendations, selection and total.");
