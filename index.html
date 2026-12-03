@@ -3,125 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F2F1EE">
+<meta name="theme-color" content="#f7f5ed">
+<meta name="apple-mobile-web-app-title" content="꼬마한편">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>우리 아이 맞춤 영상</title>
+<title>꼬마한편 | 우리 아이에게 맞는 영상</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root {
-    --bg: #F2F1EE;       /* 따뜻한 회색 바탕 */
-    --card: #FFFFFF;
-    --ink: #1C1B1A;      /* 글자 */
-    --sub: #8A8782;      /* 보조 글자 */
-    --line: #E6E3DE;
-    --accent: #FF6B3D;   /* 주황 포인트 */
-    --accent-soft: #FFF0EA;
+    color-scheme: light;
+    --bg: #f7f5ed; --card: #fffdf7; --ink: #18382e; --sub: #4b6256;
+    --line: #dedfd4; --accent: #235340; --accent-soft: #dfebd8;
+    --peach: #eab692; --lime: #dfe9ae;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-         font-family: Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-         -webkit-font-smoothing: antialiased; }
-  button { font: inherit; color: inherit; cursor: pointer; }
-  #app { max-width: 480px; margin: 0 auto; padding: 0 20px 120px; }
-
-  /* 상단 그림 */
-  .hero { margin: 0 -20px; height: 210px; position: relative; overflow: hidden; }
-  .hero svg { width: 100%; height: 100%; display: block; }
-  .hero + .head { margin-top: -8px; }
-
-  /* 제목 */
-  .head { padding: 20px 0 8px; }
-  .eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
-  h1 { font-size: 28px; line-height: 1.25; font-weight: 800; letter-spacing: -0.8px; margin: 0; }
-  .desc { font-size: 15px; line-height: 1.5; color: var(--sub); margin: 8px 0 0; }
-
-  /* 상단 진행 표시 */
-  .top { display: flex; align-items: center; gap: 12px; padding: 14px 0 4px; height: 52px; }
-  .back { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--card); font-size: 18px; flex: none; }
-  .progress { flex: 1; display: flex; gap: 6px; }
-  .progress i { flex: 1; height: 4px; border-radius: 4px; background: var(--line); }
-  .progress i.done { background: var(--ink); }
-
-  /* 묶음 */
-  .group { font-size: 13px; font-weight: 600; color: var(--sub); margin: 24px 4px 8px; }
-  .list { background: var(--card); border-radius: 20px; overflow: hidden; }
-
-  /* 선택 항목 */
-  .opt { display: flex; align-items: center; gap: 12px; width: 100%; padding: 17px 18px; border: 0;
-         background: none; text-align: left; font-size: 16px; line-height: 1.35; }
-  .opt + .opt { border-top: 1px solid var(--line); }
-  .opt span { flex: 1; }
-  .opt small { display: block; color: var(--sub); font-size: 13px; margin-top: 2px; }
-  .opt::after { content: ""; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); flex: none; }
-  .opt.on::after { border-color: var(--accent); background: var(--accent)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
-  .opt.on { font-weight: 600; }
-
-  .etc { width: 100%; margin-top: 12px; padding: 17px 18px; border: 0; border-radius: 20px;
-         background: var(--card); font: inherit; font-size: 16px; color: var(--ink); outline: none; }
-  .etc::placeholder { color: #B5B1AB; }
-  .etc:focus { box-shadow: 0 0 0 2px var(--ink) inset; }
-
-  /* 하단 버튼 */
-  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
-         background: linear-gradient(to top, var(--bg) 70%, rgba(242,241,238,0)); }
-  .btn { display: block; width: 100%; max-width: 440px; margin: 0 auto; padding: 18px; border: 0; border-radius: 999px;
-         background: var(--ink); color: #fff; font-size: 17px; font-weight: 700; }
-  .btn:active { transform: scale(0.98); }
-
-  /* 추천 목록 */
-  .redo { position: absolute; top: 14px; right: 16px; border: 0; padding: 8px 14px; border-radius: 999px;
-          background: rgba(255,255,255,0.85); font-size: 14px; font-weight: 600; }
-  .card { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px; border: 0;
-          background: none; text-align: left; }
-  .card + .card { border-top: 1px solid var(--line); }
-  .card img { width: 112px; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; flex: none; background: var(--line); }
-  .card span { flex: 1; font-size: 15px; font-weight: 600; line-height: 1.4; }
-  .card small { display: block; font-size: 12px; font-weight: 400; color: var(--sub); margin-top: 5px; }
-  .card::after { content: "›"; color: #C3BFB9; font-size: 22px; }
-  .empty { padding: 18px; color: var(--sub); font-size: 14px; }
-
-  /* 재생 화면 (어두운 화면) */
-  body.dark { background: #16131F; color: #fff; }
-  body.dark .back { background: rgba(255,255,255,0.12); color: #fff; }
-  .player { margin: 16px -20px 0; aspect-ratio: 16/9; background: #000; }
-  .player iframe { width: 100%; height: 100%; border: 0; display: block; }
-  .now { padding: 20px 0; }
-  .now .eyebrow { color: #FFB199; }
-  .now h1 { font-size: 22px; }
-  .notice { margin-top: 12px; color: #FFB199; font-size: 15px; }
-  .player-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .player-actions[hidden] { display: none; }
-  .player-actions button { min-height: 44px; border: 1px solid #776976; background: #302735;
-    border-radius: 10px; padding: 8px 12px; color: #fff; }
-
-  /* 한 번에 볼 편수 */
-  .limit { display: flex; gap: 8px; }
-  .limit button { flex: 1; padding: 12px; border: 0; border-radius: 999px; background: var(--card); font-size: 15px; font-weight: 600; }
-  .limit button.on { background: var(--ink); color: #fff; }
-
-  /* 오늘은 여기까지 */
-  .end { text-align: center; padding: 72px 8px 0; }
-  .end svg { width: 96px; height: 96px; }
-  .end h1 { margin-top: 20px; }
-  .end .desc { color: rgba(255,255,255,0.7); }
-  body.dark .btn { background: #fff; color: var(--ink); }
-
-  /* 부모 확인 */
-  .lock { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
-  .lock form { width: 100%; max-width: 360px; background: var(--card); color: var(--ink); border-radius: 24px; padding: 24px; }
-  .lock h2 { margin: 0 0 4px; font-size: 20px; }
-  .lock p { margin: 0 0 16px; color: var(--sub); font-size: 14px; }
-  .lock .q { font-size: 28px; font-weight: 800; margin-bottom: 12px; }
-  .lock input { width: 100%; padding: 14px 16px; border: 2px solid var(--line); border-radius: 14px; font: inherit; font-size: 20px; outline: none; }
-  .lock input:focus { border-color: var(--ink); }
-  .lock .row { display: flex; gap: 8px; margin-top: 16px; }
-  .lock .row button { flex: 1; padding: 14px; border: 0; border-radius: 999px; font-size: 16px; font-weight: 700; background: var(--bg); }
-  .lock .row button[type=submit] { background: var(--ink); color: #fff; }
-  .lock .wrong { color: var(--accent); }
+    font-family: Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; touch-action: manipulation; }
+  button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid #926241; outline-offset: 3px; }
+  #app { width: min(100%, 560px); margin: 0 auto; min-height: 100vh;
+    padding: env(safe-area-inset-top) clamp(16px, 5vw, 28px) calc(100px + env(safe-area-inset-bottom)); }
+  .mast { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .brand { display: flex; align-items:center; gap:10px; font-size:19px; font-weight:800; letter-spacing:-.055em; white-space:nowrap; }
+  .brand svg { width:34px; height:34px; flex:none; }
+  .mast-tag { color:var(--sub); font-size:12px; font-weight:650; white-space:nowrap; }
+  .intro { position:relative; isolation:isolate; overflow:hidden; border-radius:25px; background:#e1ebd8; min-height:154px;
+    display:flex; align-items:center; padding:22px 20px; margin:0 0 22px; }
+  .intro-copy { position:relative; z-index:1; max-width:68%; }
+  .intro-title { font-size:clamp(21px,6vw,32px); line-height:1.15; font-weight:830; letter-spacing:-.065em; margin:0; }
+  .intro-note { color:#425849; font-size:12px; line-height:1.45; margin:9px 0 0; word-break:keep-all; }
+  .intro-art { position:absolute; width:clamp(114px,36%,174px); height:auto; right:8px; bottom:5px; }
+  .step-head { display:flex; align-items:center; gap:9px; min-height:44px; margin-bottom:4px; }
+  .step-back { background:var(--card); }
+  .step-kicker { display:flex; justify-content:space-between; align-items:center; gap:6px; color:var(--sub);
+    font-size:12px; font-weight:700; margin-bottom:7px; }
+  .step-meter { width:100%; min-width:0; }
+  .progress { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; height:4px; }
+  .progress i { border-radius:8px; background:#dce0d3; }
+  .progress i.done { background:#356650; }
+  .head { padding:16px 0 14px; }
+  .eyebrow { color:var(--accent); font-size:12px; font-weight:750; margin:0 0 8px; }
+  h1 { margin:0; font-size:clamp(26px,6.7vw,36px); line-height:1.22; font-weight:820; letter-spacing:-.066em; word-break:keep-all; }
+  .desc { margin:7px 0 0; color:var(--sub); font-size:14px; line-height:1.53; word-break:keep-all; }
+  .group { margin:21px 0 8px; font-size:14px; font-weight:750; line-height:1.4; letter-spacing:-.02em; }
+  .group[hidden] { display:none; }
+  .list { display:grid; gap:8px; min-width:0; }
+  .opt { width:100%; min-height:54px; border:1px solid var(--line); border-radius:14px; background:var(--card);
+    display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 13px;
+    text-align:left; font-size:15px; font-weight:660; line-height:1.35; word-break:keep-all; }
+  .opt.on { border-color:#57816a; background:var(--accent-soft); }
+  .opt small { display:block; margin-top:3px; color:var(--sub); font-size:12px; font-weight:550; }
+  .choice-mark { position:relative; flex:none; width:19px; height:19px; border:1.5px solid #88998a; border-radius:50%; }
+  .multi .choice-mark { border-radius:5px; }
+  .opt.on .choice-mark { background:var(--accent); border-color:var(--accent); }
+  .opt.on .choice-mark::after { content:""; position:absolute; top:3px; left:5px; width:5px; height:8px; border:solid white; border-width:0 2px 2px 0; transform:rotate(43deg); }
+  .age-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .age-grid .opt { min-height:70px; }
+  .etc-box { margin:12px 0 0; }
+  .etc-box summary { cursor:pointer; min-height:44px; padding:11px 0; font-size:13px; font-weight:660; color:var(--sub); }
+  .local-note { margin:18px 0 0; padding-top:14px; border-top:1px solid var(--line); color:var(--sub); font-size:12px; line-height:1.45; }
+  .etc { display:block; width:100%; border:1px solid var(--line); border-radius:12px; background:var(--card); padding:12px; font-size:16px; }
+  .bar { position:fixed; z-index:3; bottom:0; inset-inline:0; background:var(--bg);
+    border-top:1px solid var(--line); padding:11px clamp(16px,5vw,28px) calc(10px + env(safe-area-inset-bottom)); }
+  .btn { display:block; width:100%; max-width:504px; min-height:52px; margin:auto; padding:11px 15px;
+    border:0; border-radius:15px; background:var(--accent); color:#fff; font-size:16px; font-weight:760; }
+  .btn:active, .opt:active, .card:active { opacity:.84; }
+  .redo { min-height:44px; padding:8px 11px; background:transparent; border:1px solid var(--line); border-radius:12px; font-size:13px; font-weight:700; }
+  .shelf-head { padding:2px 0 16px; }
+  .shelf-meta { display:inline-block; background:var(--accent-soft); border-radius:6px; font-size:12px; font-weight:720; padding:5px 8px; margin:0 0 8px; }
+  .watch-settings { display:flex; justify-content:space-between; align-items:center; gap:7px; background:#eeeee5;
+    border:1px solid var(--line); border-radius:15px; padding:7px 9px 7px 13px; }
+  .watch-settings strong { font-size:13px; font-weight:730; word-break:keep-all; }
+  .limit { display:flex; flex:none; gap:2px; }
+  .limit button { min-height:44px; min-width:44px; padding:5px; border:0; border-radius:9px; background:none; font-size:13px; font-weight:750; }
+  .limit button.on { background:var(--accent); color:white; }
+  .section-title { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+  .section-title h2 { margin:0; font-size:17px; letter-spacing:-.04em; }
+  .section-title small { color:var(--sub); font-size:12px; font-weight:650; }
+  .card { width:100%; display:grid; grid-template-columns: minmax(86px, 34%) minmax(0,1fr) 15px; align-items:center; gap:11px;
+    border:1px solid var(--line); border-radius:15px; background:var(--card); padding:8px; text-align:left; }
+  .thumb { display:block; position:relative; min-width:0; aspect-ratio:16/9; border-radius:9px; overflow:hidden; background:#dfe5d8; }
+  .thumb-fallback { position:absolute; inset:0; display:grid; place-items:center; color:#456756; font-size:22px; }
+  .thumb img { display:block; position:relative; width:100%; height:100%; object-fit:cover; }
+  .thumb img[hidden] { display:none; }
+  .card-title { min-width:0; }
+  .card strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:14px; line-height:1.37; letter-spacing:-.025em; }
+  .card small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; font-weight:630; color:var(--sub); margin-top:5px; }
+  .card-arrow { font-size:17px; font-weight:700; color:#577361; }
+  .card.featured { display:block; padding:9px; border-radius:19px; }
+  .featured .thumb { aspect-ratio:16/9; border-radius:12px; }
+  .featured .card-title { display:block; padding:10px 4px 5px; }
+  .featured strong { font-size:17px; }
+  .featured .card-arrow { display:none; }
+  .empty { padding:14px; color:var(--sub); line-height:1.5; font-size:14px; background:var(--card); border-radius:12px; }
+  body.dark { --bg:#12261f; --ink:#fbf8ed; --sub:#c7d5c8; --line:#3a5146; --card:#213a2f; --accent:#dbe9bd;
+    background:var(--bg); color:var(--ink); }
+  .top { min-height:64px; display:flex; align-items:center; gap:12px; }
+  .back { display:inline-grid; place-items:center; flex:none; width:44px; height:44px; border:1px solid var(--line);
+    border-radius:12px; background:var(--card); font-size:20px; line-height:1; }
+  .player { overflow:hidden; border-radius:15px; aspect-ratio:16/9; background:#07100b; }
+  .player iframe { display:block; width:100%; height:100%; border:0; }
+  .now { padding:18px 0; }
+  .now h1 { font-size:24px; }
+  .notice { color:var(--sub); line-height:1.45; margin:11px 0; font-size:14px; }
+  .player-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .player-actions[hidden], .player-actions button[hidden] { display:none; }
+  .player-actions button { min-height:44px; border:1px solid var(--line); border-radius:10px; padding:8px 12px; background:var(--card); }
+  .end { text-align:center; padding:clamp(64px,18vh,140px) 8px 0; }
+  .end svg { display:block; width:75px; height:75px; margin:0 auto 19px; }
+  .end .desc { margin-top:11px; }
+  body.dark .btn { background:#dbe9bd; color:#18382e; }
+  .lock { position:fixed; inset:0; z-index:10; display:grid; place-items:center; padding:20px; background:#0b1d18aa; }
+  .lock form { width:min(100%,360px); background:#fffdf7; color:#18382e; border-radius:18px; padding:20px; box-shadow:0 12px 45px #0b1d1840; }
+  .lock h2 { margin:0 0 5px; font-size:20px; }
+  .lock p { margin:0 0 13px; color:#4b6256; font-size:14px; }
+  .lock .q { margin:0 0 10px; font-size:26px; font-weight:800; }
+  .lock input { display:block; width:100%; border:1px solid #88998a; border-radius:10px; padding:10px 11px; font-size:18px; }
+  .lock .row { display:flex; gap:8px; margin-top:12px; }
+  .lock .row button { flex:1; min-height:44px; border:0; border-radius:11px; background:#eaeade; font-weight:720; }
+  .lock .row button[type=submit] { background:#235340; color:white; }
+  .lock .wrong { color:#9b402d; }
+  @media(max-width:350px) {
+    .intro { padding:16px; min-height:138px; }
+    .intro-art { width:108px; right:3px; }
+    .age-grid { gap:6px; }
+    .age-grid .opt { padding:9px; gap:4px; font-size:14px; }
+    .age-grid .choice-mark { width:16px; height:16px; }
+    .opt.on .choice-mark::after { top:2px; left:4px; }
+  }
 </style>
 </head>
 <body>
@@ -188,32 +201,39 @@ const PROBLEMS = {
 
 // ---------- 문진 4단계 ----------
 const STEPS = [
-  { key: "age", multi: false, title: "아이가 지금<br>몇 살인가요?",
+  { key: "age", multi: false, title: "아이가 몇 살인가요?",
     desc: "나이대에 따라 고민 항목을 보여드려요.",
     groups: () => ({ "": Object.keys(AGES) }) },
-  { key: "gender", multi: false, title: "아이 성별을<br>알려주세요",
+  { key: "gender", multi: false, title: "아이 성별을 알려주세요",
     desc: "추천에는 쓰지 않아요. 건너뛰어도 괜찮아요.",
     groups: () => ({ "": GENDERS }) },
-  { key: "problems", multi: true, title: "요즘 어떤 점이<br>가장 힘드세요?",
+  { key: "problems", multi: true, title: "요즘 어떤 점이 힘드세요?",
     desc: "해당하는 걸 모두 골라주세요.",
     groups: () => ({ "": Object.keys(PROBLEMS[profile.age] || {}) }) },
-  { key: "helps", multi: true, title: "아이에게 어떤 도움이<br>됐으면 하나요?",
+  { key: "helps", multi: true, title: "어떤 도움이 됐으면 하나요?",
     desc: "여러 개 골라도 돼요.",
     groups: () => HELPS },
 ];
 
-// 상단 그림: 하늘, 해, 구름, 언덕 (직접 그린 SVG)
-const HERO = `<div class="hero"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMax slice">
-  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#BFE0FA"/><stop offset="1" stop-color="#F2F1EE"/></linearGradient></defs>
-  <rect width="400" height="210" fill="url(#sky)"/>
-  <circle cx="318" cy="64" r="30" fill="#FFCB57"/>
-  <g fill="#fff"><ellipse cx="96" cy="70" rx="36" ry="15"/><ellipse cx="118" cy="60" rx="22" ry="16"/>
-    <ellipse cx="250" cy="104" rx="26" ry="10"/><ellipse cx="264" cy="97" rx="15" ry="11"/></g>
-  <path d="M0 170 C70 130 140 140 210 160 S330 150 400 130 V210 H0Z" fill="#A9DBA8"/>
-  <path d="M0 190 C90 160 170 175 250 185 S360 175 400 168 V210 H0Z" fill="#7CC48B"/>
-  <path d="M0 210 V200 C120 188 280 196 400 192 V210Z" fill="#F2F1EE"/>
-</svg></div>`;
+// 앱 공통 아이덴티티와 첫 화면용 원본 모티프
+const BRAND = "꼬마한편";
+const MARK = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#235340"/><path d="M10 13h20v16H10z" fill="#dfe9ae"/><path d="M17 17l7 4-7 4z" fill="#235340"/><path d="M10 10h7" stroke="#eab692" stroke-width="2" stroke-linecap="round"/></svg>`;
+const INTRO = `<section class="intro" aria-label="꼬마한편 소개">
+  <div class="intro-copy"><p class="intro-title">우리 아이에게<br>맞는 영상, 한 편부터.</p>
+  <p class="intro-note">지금 필요한 주제를 고르면<br>함께 볼 영상을 찾아드려요.</p></div>
+  <svg class="intro-art" viewBox="0 0 164 138" aria-hidden="true">
+    <path d="M43 19H64M53.5 8.5v21" stroke="#4d715a" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="132" cy="22" r="7" fill="#d89973"/>
+    <rect x="31" y="53" width="96" height="62" rx="13" fill="#eab692" transform="rotate(13 79 84)"/>
+    <rect x="36" y="45" width="106" height="68" rx="13" fill="#f6f0d7" stroke="#577662" stroke-width="1.5" transform="rotate(-10 89 79)"/>
+    <rect x="51" y="54" width="103" height="66" rx="13" fill="#235340" transform="rotate(5 102 87)"/>
+    <path d="M91 72 115 87 91 102Z" fill="#dfe9ae" stroke="#dfe9ae" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M64 69h10M133 108h10" stroke="#f5e9c4" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="24" cy="113" r="4" fill="#4d715a"/>
+  </svg></section>`;
+function mast(right = '<span class="mast-tag">부모님이 고르는 영상</span>') {
+  return `<header class="mast"><div class="brand">${MARK}<span>${BRAND}</span></div>${right}</header>`;
+}
 
 // ---------- 저장된 답 불러오기 ----------
 let profile;
@@ -232,7 +252,8 @@ function markSkipped(id) {
 }
 
 // 한 번에 볼 편수 (부모가 1·2·3편 중 고름)
-let limit = Number(localStorage.getItem("limit")) || 1;
+let limit = 1;
+try { const n = Number(localStorage.getItem("limit")); if ([1, 2, 3].includes(n)) limit = n; } catch (e) {}
 
 function start() {
   profile = { age: "", gender: "", problems: [], helps: [], etc: {} };
@@ -245,20 +266,26 @@ function showStep(i) {
   document.body.className = "";
   const s = STEPS[i];
   const groups = s.groups();
-  let html = i === 0 ? HERO : `<div class="top"><button class="back" id="prev" aria-label="이전">←</button>
-      <div class="progress">${STEPS.map((_, n) => `<i class="${n <= i ? "done" : ""}"></i>`).join("")}</div></div>`;
-  html += `<div class="head"><div class="eyebrow">${i + 1} / 4</div><h1>${s.title}</h1><p class="desc">${s.desc}</p></div>`;
-  for (const g in groups) {
-    html += g ? `<div class="group">${g}</div>` : `<div class="group"></div>`;
-    html += `<div class="list">`;
-    for (const opt of groups[g]) {
+  const labels = ["나이대", "성별", "고민", "바라는 점"];
+  let html = mast() + (i === 0 ? INTRO : "");
+  html += `<div class="step-head">${i ? '<button class="back step-back" id="prev" aria-label="이전">←</button>' : ""}
+    <div class="step-meter"><div class="step-kicker"><span>${labels[i]}</span><span>${i + 1} / 4</span></div>
+      <div class="progress" role="progressbar" aria-label="문진 진행" aria-valuemin="0" aria-valuemax="4" aria-valuenow="${i + 1}">${STEPS.map((_, n) => `<i class="${n <= i ? "done" : ""}"></i>`).join("")}</div>
+    </div></div>
+    <div class="head"><h1>${s.title}</h1><p class="desc">${s.desc}</p></div>`;
+  for (const [g, options] of Object.entries(groups)) {
+    if (g) html += `<h2 class="group">${esc(g)}</h2>`;
+    html += `<div class="list ${s.key === "age" ? "age-grid" : ""} ${s.multi ? "multi" : ""}">`;
+    for (const opt of options) {
       const on = s.multi ? profile[s.key].includes(opt) : profile[s.key] === opt;
       const sub = s.key === "age" ? `<small>${AGES[opt]}</small>` : "";
-      html += `<button class="opt ${on ? "on" : ""}" data-v="${esc(opt)}"><span>${opt}${sub}</span></button>`;
+      html += `<button class="opt ${on ? "on" : ""}" aria-pressed="${on}" data-v="${esc(opt)}"><span>${esc(opt)}${sub}</span><i class="choice-mark" aria-hidden="true"></i></button>`;
     }
     html += `</div>`;
   }
-  html += `<input class="etc" id="etc" placeholder="기타 — 직접 적어주세요" value="${esc(profile.etc[s.key] || "")}">
+  html += `<details class="etc-box" ${profile.etc[s.key] ? "open" : ""}>
+    <summary>다른 답 직접 쓰기</summary><input class="etc" id="etc" aria-label="기타 직접 입력" placeholder="예: 양치" value="${esc(profile.etc[s.key] || "")}">
+    </details>${i === 0 ? '<p class="local-note">로그인 없이 시작해요. 문진 답은 이 기기에만 저장돼요.</p>' : ""}
     <div class="bar"><button class="btn" id="next">${i < 3 ? "다음" : "추천 영상 보기"}</button></div>`;
   app.innerHTML = html;
 
@@ -269,11 +296,14 @@ function showStep(i) {
       const list = profile[s.key];
       list.includes(v) ? list.splice(list.indexOf(v), 1) : list.push(v);
     } else {
-      if (s.key === "age" && profile.age !== v) profile.problems = []; // 나이가 바뀌면 어려운 점 초기화
+      if (s.key === "age" && profile.age !== v) profile.problems = [];
       profile[s.key] = v;
     }
-    keepEtc();
-    showStep(i);
+    for (const option of app.querySelectorAll(".opt")) {
+      const on = s.multi ? profile[s.key].includes(option.dataset.v) : profile[s.key] === option.dataset.v;
+      option.classList.toggle("on", on);
+      option.setAttribute("aria-pressed", on);
+    }
   });
   if (i > 0) document.getElementById("prev").onclick = () => { keepEtc(); showStep(i - 1); window.scrollTo(0, 0); };
   document.getElementById("next").onclick = () => {
@@ -331,30 +361,40 @@ function showList() {
   const result = recommend(profile);
   const all = [...result.direct, ...result.related];
   const count = all.length;
-  let html = `<div style="position:relative">${HERO}<button class="redo" id="redo">다시 고르기</button></div>
-    <div class="head"><div class="eyebrow">${esc(profile.age || "우리 아이")} · 추천 ${count}편</div>
-      <h1>오늘 보여주기 좋은<br>영상을 골랐어요</h1>
-      <p class="desc">선택한 주제의 영상을 먼저 보여드려요. 연관 영상은 전체의 40% 이하로 함께 보여드려요.</p></div>
-    <div class="group">한 번에 볼 영상 · 다 보면 '오늘은 여기까지' 화면이 나와요</div>
-    <div class="limit">${[1, 2, 3].map(n => `<button class="${n === limit ? "on" : ""}" data-n="${n}">${n}편</button>`).join("")}</div>`;
+  let html = `${mast('<button class="redo" id="redo">다시 고르기</button>')}
+    <div class="head shelf-head"><span class="shelf-meta">${esc(profile.age || "우리 아이")} · 추천 ${count}편</span>
+      <h1>오늘 같이 볼 영상</h1>
+      <p class="desc">선택한 주제에 맞는 영상부터 보여드려요.</p></div>
+    <div class="watch-settings"><strong id="watch-title">한 번에 볼 편수</strong>
+      <div class="limit" role="group" aria-labelledby="watch-title">${[1, 2, 3].map(n => `<button aria-pressed="${n === limit}" class="${n === limit ? "on" : ""}" data-n="${n}">${n}편</button>`).join("")}</div></div>`;
   if (!result.categories.size) html += '<p class="empty">어려운 점이나 바라는 점을 골라주세요. 직접 입력은 분류 이름과 일치하는 부분으로 찾아요.</p>';
   else if (count < 10) html += '<p class="empty">이 선택에 맞는 영상이 아직 부족해요. 등록된 영상부터 보여드려요.</p>';
   for (const [label, list] of [["선택한 주제", result.direct], ["함께 볼 연관 영상", result.related]]) {
     if (!list.length) continue;
-    html += `<div class="group">${label} · ${list.length}편</div><div class="list">`;
+    html += `<div class="group section-title"><h2>${label}</h2><small>${list.length}편</small></div><div class="list">`;
     for (const v of list) {
+      const idx = all.indexOf(v);
       v.reason = (v.matches.length ? v.matches : v.categories).join(" · ");
-      html += `<button class="card" data-i="${all.indexOf(v)}">
-        <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy">
-        <span>${esc(v.title)}<small>${esc(v.reason)}</small></span></button>`;
+      html += `<button class="card ${idx === 0 ? "featured" : ""}" data-i="${idx}">
+        <span class="thumb"><span class="thumb-fallback" aria-hidden="true">▷</span><img src="https://i.ytimg.com/vi/${v.id}/${idx === 0 ? "hqdefault" : "mqdefault"}.jpg" alt="" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async"></span>
+        <span class="card-title"><strong>${esc(v.title)}</strong><small>${esc(v.reason)}</small></span><span class="card-arrow" aria-hidden="true">›</span>
+      </button>`;
     }
     html += "</div>";
   }
   app.innerHTML = html;
+  for (const img of app.querySelectorAll(".thumb img")) {
+    const fallback = () => {
+      if (img.src.endsWith("/hqdefault.jpg")) img.src = img.src.replace("/hqdefault.jpg", "/mqdefault.jpg");
+      else img.hidden = true;
+    };
+    img.addEventListener("error", fallback);
+    if (img.complete && !img.naturalWidth) fallback();
+  }
   app.querySelectorAll(".limit button").forEach(b => b.onclick = () => {
     limit = Number(b.dataset.n);
     try { localStorage.setItem("limit", limit); } catch (e) {}
-    app.querySelectorAll(".limit button").forEach(x => x.classList.toggle("on", x === b));
+    app.querySelectorAll(".limit button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
   });
   // 고른 영상부터 시작하고, 실패했을 때는 부모가 다시 시도하거나 다음 영상을 선택합니다.
   app.querySelectorAll(".card").forEach(b => b.onclick = () => {
@@ -414,7 +454,7 @@ function showPlayer(v) {
   const { id, title, reason: cat } = v;
   document.body.className = "dark";
   if (location.protocol === "file:") {
-    app.innerHTML = `<div class="top"><button class="back" id="back" aria-label="목록으로">←</button></div>
+    app.innerHTML = `<div class="top"><button class="back" id="back" aria-label="목록으로">←</button><span class="mast-tag">영상 고르기로</span></div>
       <div class="now"><h1>앱 실행 파일로 열어주세요</h1>
       <p>지금은 파일을 직접 열어서 유튜브 오류 153이 발생하는 환경이에요.</p>
       <p>이 폴더의 <strong>실행.cmd</strong>를 더블클릭하고, 새로 열린 브라우저에서 영상을 골라주세요.</p>
@@ -425,7 +465,7 @@ function showPlayer(v) {
   }
   const playerUrl = new URL("https://www.youtube-nocookie.com/embed/" + id);
   playerUrl.search = new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0", enablejsapi: "1", origin: location.origin });
-  app.innerHTML = `<div class="top"><button class="back" id="back" aria-label="목록으로">←</button></div>
+  app.innerHTML = `<div class="top"><button class="back" id="back" aria-label="목록으로">←</button><span class="mast-tag">영상 고르기로</span></div>
     <div class="player"><iframe id="yt" title="${esc(title)}" referrerpolicy="strict-origin-when-cross-origin" src="${esc(playerUrl.href)}"
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <div class="now"><div class="eyebrow">${esc(cat)}</div><h1>${esc(title)}</h1>
@@ -494,7 +534,7 @@ function showEnd() {
   document.body.className = "dark";
   const n = session ? session.watched : 0;
   app.innerHTML = `<div class="end">
-      <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="34" fill="#FFCB57"/><circle cx="62" cy="38" r="30" fill="#16131F"/></svg>
+      <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="34" fill="#dfe9ae"/><circle cx="62" cy="38" r="30" fill="#12261f"/></svg>
       <div class="eyebrow">${n ? `${n}편을 다 봤어요` : "볼 수 있는 영상을 다 봤어요"}</div>
       <h1>오늘은 여기까지</h1>
       <p class="desc">화면은 잠시 쉬고,<br>방금 본 이야기를 함께 나눠 보세요.</p></div>
@@ -508,14 +548,20 @@ function parentCheck(onPass) {
   const a = 10 + Math.floor(Math.random() * 40), b = 10 + Math.floor(Math.random() * 40);
   const box = document.createElement("div");
   box.className = "lock";
-  box.innerHTML = `<form><h2>부모님 확인</h2><p id="lock-msg">아래 문제의 답을 입력해 주세요.</p>
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-labelledby", "lock-title");
+  box.innerHTML = `<form><h2 id="lock-title">부모님 확인</h2><p id="lock-msg">아래 문제의 답을 입력해 주세요.</p>
     <div class="q">${a} + ${b} = ?</div>
     <input id="lock-answer" type="text" inputmode="numeric" autocomplete="off" aria-label="답">
     <div class="row"><button type="button" id="lock-cancel">취소</button><button type="submit">확인</button></div></form>`;
+  const opener = document.activeElement;
+  const close = () => { box.remove(); if (opener?.isConnected) opener.focus(); };
+  box.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   document.body.appendChild(box);
   const input = box.querySelector("input");
   input.focus();
-  box.querySelector("#lock-cancel").onclick = () => box.remove();
+  box.querySelector("#lock-cancel").onclick = close;
   box.querySelector("form").onsubmit = e => {
     e.preventDefault();
     if (Number(input.value) === a + b) { box.remove(); onPass(); }
