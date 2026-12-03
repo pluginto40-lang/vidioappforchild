@@ -93,6 +93,10 @@
   .now .eyebrow { color: #FFB199; }
   .now h1 { font-size: 22px; }
   .notice { margin-top: 12px; color: #FFB199; font-size: 15px; }
+  .player-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .player-actions[hidden] { display: none; }
+  .player-actions button { min-height: 44px; border: 1px solid #776976; background: #302735;
+    border-radius: 10px; padding: 8px 12px; color: #fff; }
 
   /* 한 번에 볼 편수 */
   .limit { display: flex; gap: 8px; }
@@ -291,13 +295,15 @@ function recommend(answers) {
       if (category.includes(text.trim())) categories.add(category);
   }
   const english = "영어 노출, 영어 동요";
+  const allowEnglish = (answers.helps || []).includes(english);
+  if (!allowEnglish) categories.delete(english);
   const byId = new Map();
   for (const [category, list] of Object.entries(VIDEOS)) {
     for (const video of list) {
       const id = videoId(video.url);
       const language = video.language || (category === english ? "en" : "ko");
       if (!id || skipped.includes(id) || (video.ages && answers.age && !video.ages.includes(answers.age))) continue;
-      if (language === "en" && !categories.has(english)) continue;
+      if (language === "en" && !allowEnglish) continue;
       if (language === "ko" && categories.size === 1 && categories.has(english)) continue;
       if (!byId.has(id)) byId.set(id, { ...video, id, categories: [] });
       byId.get(id).categories.push(category);
@@ -350,7 +356,7 @@ function showList() {
     try { localStorage.setItem("limit", limit); } catch (e) {}
     app.querySelectorAll(".limit button").forEach(x => x.classList.toggle("on", x === b));
   });
-  // 고른 영상부터 시작해, 재생이 안 되면 목록의 다음 영상으로 넘어갑니다.
+  // 고른 영상부터 시작하고, 실패했을 때는 부모가 다시 시도하거나 다음 영상을 선택합니다.
   app.querySelectorAll(".card").forEach(b => b.onclick = () => {
     const i = Number(b.dataset.i);
     session = { queue: [...all.slice(i), ...all.slice(0, i)], watched: 0 };
@@ -382,16 +388,26 @@ function playNext() {
   else showEnd();
 }
 
-// 유튜브 공식 IFrame Player API를 한 번만 불러옵니다.
-function whenYouTubeReady(fn) {
-  if (window.YT && YT.Player) return fn();
-  (window.ytWaiting ||= []).push(fn);
-  if (document.getElementById("yt-api")) return;
-  window.onYouTubeIframeAPIReady = () => window.ytWaiting.forEach(f => f());
-  const s = document.createElement("script");
-  s.id = "yt-api";
-  s.src = "https://www.youtube.com/iframe_api";
-  document.body.appendChild(s);
+// 여러 화면에서 공유하되, 실패한 스크립트는 다시 시도할 수 있게 합니다.
+let youtubeReady;
+function loadYouTube() {
+  if (window.YT?.Player) return Promise.resolve();
+  if (youtubeReady) return youtubeReady;
+  youtubeReady = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    let timeout;
+    const fail = () => {
+      clearTimeout(timeout);
+      script.remove();
+      reject(new Error("YouTube player unavailable"));
+    };
+    timeout = setTimeout(fail, 10000);
+    script.onerror = fail;
+    window.onYouTubeIframeAPIReady = () => { clearTimeout(timeout); resolve(); };
+    document.body.appendChild(script);
+  }).catch(error => { youtubeReady = null; throw error; });
+  return youtubeReady;
 }
 
 function showPlayer(v) {
@@ -412,29 +428,65 @@ function showPlayer(v) {
   app.innerHTML = `<div class="top"><button class="back" id="back" aria-label="목록으로">←</button></div>
     <div class="player"><iframe id="yt" title="${esc(title)}" referrerpolicy="strict-origin-when-cross-origin" src="${esc(playerUrl.href)}"
       allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-    <div class="now"><div class="eyebrow">${esc(cat)}</div><h1>${esc(title)}</h1><p class="notice" id="notice"></p></div>`;
+    <div class="now"><div class="eyebrow">${esc(cat)}</div><h1>${esc(title)}</h1>
+      <p class="notice" id="notice" role="status">플레이어를 여는 중이에요. 자동으로 시작되지 않으면 영상의 ▶ 버튼을 눌러주세요.</p>
+      <div class="player-actions" id="player-actions" hidden>
+        <button id="retry-video">다시 시도</button><button id="next-video">다른 영상 보기</button>
+      </div></div>`;
   document.getElementById("back").onclick = showList;
   window.scrollTo(0, 0);
 
   const frame = document.getElementById("yt");
-  whenYouTubeReady(() => {
-    if (!frame.isConnected) return; // 그사이 다른 화면으로 이동함
+  const notice = document.getElementById("notice");
+  const actions = document.getElementById("player-actions");
+  const retry = document.getElementById("retry-video");
+  const owner = session;
+  const isCurrent = () => frame.isConnected && owner === session;
+  let failed = false;
+  const showError = (message, retryable = true) => {
+    if (!isCurrent() || failed) return;
+    failed = true;
+    clearTimeout(readyTimeout);
+    notice.textContent = message;
+    actions.hidden = false;
+    retry.hidden = !retryable;
+  };
+  const networkError = () => showError("유튜브 재생 화면을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도하거나 다른 영상을 골라주세요.");
+  const readyTimeout = setTimeout(networkError, 12000);
+  retry.onclick = () => { if (isCurrent()) showPlayer(v); };
+  document.getElementById("next-video").onclick = () => { if (isCurrent()) playNext(); };
+  loadYouTube().then(() => {
+    if (!isCurrent() || failed) return;
     new YT.Player(frame, { events: {
-      // 영상이 끝나면 유튜브 다음 추천 대신 정한 편수만큼 이어 보고 끝 화면으로
-      onStateChange: e => {
-        if (e.data !== YT.PlayerState.ENDED || !frame.isConnected) return;
-        session.watched++;
-        playNext();
+      onReady: () => {
+        if (!isCurrent() || failed) return;
+        clearTimeout(readyTimeout);
+        notice.textContent = "자동으로 시작되지 않으면 영상의 ▶ 버튼을 눌러주세요.";
       },
-      // 재생 불가(100)·임베드 금지(101, 150)면 기억해 두고 다음 영상으로
+      onStateChange: e => {
+        if (!isCurrent() || failed) return;
+        if (e.data === YT.PlayerState.PLAYING) {
+          clearTimeout(readyTimeout);
+          notice.textContent = "";
+        }
+        if (e.data === YT.PlayerState.ENDED) {
+          owner.watched++;
+          playNext();
+        }
+      },
       onError: e => {
-        if (![100, 101, 150].includes(e.data) || !frame.isConnected) return;
-        markSkipped(id);
-        document.getElementById("notice").textContent = "이 영상은 지금 재생할 수 없어요. 다음 영상으로 넘어갈게요.";
-        setTimeout(() => { if (frame.isConnected) playNext(); }, 2000);
+        if (!isCurrent() || failed) return;
+        if ([100, 101, 150].includes(e.data)) {
+          markSkipped(id);
+          showError("이 영상은 삭제됐거나 유튜브에서 앱 안 재생을 허용하지 않아요. 다른 영상을 골라주세요.", false);
+        } else if (e.data === 153) {
+          showError("유튜브가 이 페이지의 주소를 확인하지 못했어요(153). 휴대폰 브라우저에서 앱의 HTTPS 주소를 열고 다시 시도해 주세요.");
+        } else {
+          networkError();
+        }
       },
     } });
-  });
+  }).catch(networkError);
 }
 
 // ---------- 4. 오늘은 여기까지 ----------
@@ -479,7 +531,9 @@ if (profile && Array.isArray(profile.helps) && Array.isArray(profile.problems)) 
 </script>
 <!-- 앱 설치·오프라인 안내용 (sw.js) -->
 <script>
-if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js");
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
 </script>
 </body>
 </html>

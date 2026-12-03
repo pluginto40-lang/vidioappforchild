@@ -55,6 +55,94 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=SEup-OklVTo",
       "language": "ko",
       "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=758"
+    },
+    {
+      "title": "다섯 가지 감각",
+      "url": "https://www.youtube.com/watch?v=Vr7YVDiDTjQ",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "사",
+      "url": "https://www.youtube.com/watch?v=Qnwrhbke4EA",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=Qnwrhbke4EA",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "자",
+      "url": "https://www.youtube.com/watch?v=c3XMVcoNX2U",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=c3XMVcoNX2U",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "차",
+      "url": "https://www.youtube.com/watch?v=YPl3ICQISKQ",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=YPl3ICQISKQ",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "가",
+      "url": "https://www.youtube.com/watch?v=5gL8MBcJbyU",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=5gL8MBcJbyU",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "매일매일 가나다",
+      "url": "https://www.youtube.com/watch?v=FV4A85PX_90",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=FV4A85PX_90",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "파",
+      "url": "https://www.youtube.com/watch?v=Wx-KAAe5zKc",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=Wx-KAAe5zKc",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "타",
+      "url": "https://www.youtube.com/watch?v=qJfiEQrg35A",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=qJfiEQrg35A",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "영어 노출, 영어 동요": [
@@ -203,6 +291,160 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=W5CevChG5uc",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=W5CevChG5uc"
+    },
+    {
+      "title": "유니콘의 색깔이 사라졌어요!",
+      "url": "https://www.youtube.com/watch?v=0kdFfbPXdh0",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYOP1YWxrlvoYq-URyQiNgry",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "숫자 모양송",
+      "url": "https://www.youtube.com/watch?v=b2hNcf3QAyk",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=b2hNcf3QAyk",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "열 마리 상어 🦈",
+      "url": "https://www.youtube.com/watch?v=rcOH9ASlbBU",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=rcOH9ASlbBU",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "내 색깔을 돌려줘!",
+      "url": "https://www.youtube.com/watch?v=WxYUV7is1oo",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYMpFZYYjL7vX45Y2_DVGwAD",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "알록달록 상어가족",
+      "url": "https://www.youtube.com/watch?v=dW5wqLIBtqc",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=dW5wqLIBtqc",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "🌈 내 색깔 어디 갔지?",
+      "url": "https://www.youtube.com/watch?v=ZSr3Jmp7byU",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=ZSr3Jmp7byU",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "아기상어 123",
+      "url": "https://www.youtube.com/watch?v=YUAUnjsEqXw",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=YUAUnjsEqXw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "무지개 색깔 동요 l 타요 컬러송 l 색깔송 l 빨강 용감한 소방차 파랑 경찰차 l 자동차 컬러 퀴즈쇼",
+      "url": "https://www.youtube.com/watch?v=Z1gSNgmHJfo",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=Z1gSNgmHJfo",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "타요 인기동요 진찰송 l 색깔송 l 무지개 버스 타요 l 색깔배우기 l 소방차 색칠하기 l 포크레인 색칠하기",
+      "url": "https://www.youtube.com/watch?v=lvDqIQmKt4Q",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=lvDqIQmKt4Q",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "무지개 색깔 동요 l 타요 컬러송 l 색깔송 l 자동차들의 무지개색 페인트 파티 l 빨주노초파남보 자동차들",
+      "url": "https://www.youtube.com/watch?v=hL0kJjb36gU",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=hL0kJjb36gU",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "무지개 색깔 동요 l 타요 컬러송 l 최고의 정비사 하나 출동! l 자동차와 아기 오리들 l 색깔송 l 빨간자동차 노란 자동차",
+      "url": "https://www.youtube.com/watch?v=y_RblIZJOgI",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=y_RblIZJOgI",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "다섯 손가락",
+      "url": "https://www.youtube.com/watch?v=Rhf7sNcG-a4",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=Rhf7sNcG-a4",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "핑크퐁! 숫자 쓰기",
+      "url": "https://www.youtube.com/watch?v=amOjQsKqw6k",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=amOjQsKqw6k",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "잘잘잘",
+      "url": "https://www.youtube.com/watch?v=B2afJNPV0rE",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=B2afJNPV0rE",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "식사 습관 (앉아서 먹기, 골고루 먹기)": [
@@ -283,6 +525,83 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=6okMhJSC9dc",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=6okMhJSC9dc&pp=ygUU7Iud7IKsIOyKteq0gCDrj5nsmpQ%3D"
+    },
+    {
+      "title": "#냠냠친구 꼭꼭 먹을 만큼만🥣",
+      "url": "https://www.youtube.com/watch?v=dyGGKd8vzJg",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "혼자서도 잘 먹어요~!",
+      "url": "https://www.youtube.com/watch?v=eRrOt77g6mo",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=eRrOt77g6mo",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "혼자 밥을 잘먹어요|베이비버스 인기 생활습관동화|어린이 생활동화",
+      "url": "https://www.youtube.com/watch?v=FOnG4sVtkAw",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=FOnG4sVtkAw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "식사 예절을 🍝 배워요",
+      "url": "https://www.youtube.com/watch?v=bExAyxg3s8Y",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=bExAyxg3s8Y",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "고야이와 함께 하는 식사예절",
+      "url": "https://www.youtube.com/watch?v=8UpLGJ1mc-c",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=8UpLGJ1mc-c",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "밥은 혼자서도 잘 먹어요|어린이 올바른 생활습관 동화|키키 묘묘 보고 따라해봐요|베이비버스 생활동화",
+      "url": "https://www.youtube.com/watch?v=wH9D1d570A4",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=wH9D1d570A4",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "꼭꼭! 먹을 땐 말하지 않아요 🍚 #핑크퐁 #식사예절",
+      "url": "https://www.youtube.com/watch?v=FwXq-mmd0gs",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=FwXq-mmd0gs",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "양치·손 씻기·목욕": [
@@ -423,6 +742,50 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=aymWnDlJhro",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=aymWnDlJhro&pp=ygUN66qp7JqVIOuPmeyalA%3D%3D"
+    },
+    {
+      "title": "치카송 🪥| 아기상어 생활습관송",
+      "url": "https://www.youtube.com/watch?v=R1aUWxPyIEw",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=R1aUWxPyIEw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "치카치카 아기상어 양치송",
+      "url": "https://www.youtube.com/watch?v=maDqOZVD-Rs",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=maDqOZVD-Rs",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "뽀로로 목욕 동요",
+      "url": "https://www.youtube.com/watch?v=alf5tFQ-Ac0",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=alf5tFQ-Ac0",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "NEW🎈보글보글 목욕송",
+      "url": "https://www.youtube.com/watch?v=0XwcoZeYT0A",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=0XwcoZeYT0A",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "양치 습관": [
@@ -491,6 +854,72 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=CGIHBh35beg",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=CGIHBh35beg&pp=ygUN7JaR7LmYIOuPmeyalA%3D%3D"
+    },
+    {
+      "title": "치카송 🪥| 아기상어 생활습관송",
+      "url": "https://www.youtube.com/watch?v=R1aUWxPyIEw",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=R1aUWxPyIEw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "치카치카 체조",
+      "url": "https://www.youtube.com/watch?v=CzhcrY6QsLs",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=CzhcrY6QsLs",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "치카치카 아기상어 양치송",
+      "url": "https://www.youtube.com/watch?v=maDqOZVD-Rs",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=maDqOZVD-Rs",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "치카치카 체조ㅣ튼튼쌤과 올바른 이닦기 치카송 체조해요!ㅣ양치송ㅣ튼튼쌤 율동체조ㅣ핑크퐁 아기상어와 함께 체조ㅣ핑크퐁! 인기동요",
+      "url": "https://www.youtube.com/watch?v=JqNhLXhvuGw",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=JqNhLXhvuGw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "[✨NEW] 충치세균 vs 아기상어 의사🦷",
+      "url": "https://www.youtube.com/watch?v=1_F1fBmqbc0",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=1_F1fBmqbc0",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "밥먹고 치카해요~",
+      "url": "https://www.youtube.com/watch?v=5WcA8liYt9s",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=5WcA8liYt9s",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "손 씻기 습관": [
@@ -529,6 +958,28 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=JvfyAtvZRvk",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=JvfyAtvZRvk&pp=ygUQ7IaQ7JS76riwIOuPmeyalA%3D%3D"
+    },
+    {
+      "title": "손씻기동요",
+      "url": "https://www.youtube.com/watch?v=kwhCaFGwGhs",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=kwhCaFGwGhs",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "손씻기동요",
+      "url": "https://www.youtube.com/watch?v=SdewtTGHylw",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=SdewtTGHylw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "목욕 습관": [
@@ -567,6 +1018,72 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=aymWnDlJhro",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=aymWnDlJhro&pp=ygUN66qp7JqVIOuPmeyalA%3D%3D"
+    },
+    {
+      "title": "뽀로로 목욕놀이",
+      "url": "https://www.youtube.com/watch?v=ApA3QrTqD0o",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLawdY97HdndSvKzUpvIXhgcHGH-2X-ikJ",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "뽀로로 목욕 동요",
+      "url": "https://www.youtube.com/watch?v=alf5tFQ-Ac0",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=alf5tFQ-Ac0",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "NEW🎈보글보글 목욕송",
+      "url": "https://www.youtube.com/watch?v=0XwcoZeYT0A",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=0XwcoZeYT0A",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "목욕송",
+      "url": "https://www.youtube.com/watch?v=4eDCyUvspNI",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=4eDCyUvspNI",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "뽀로로 🌀보글보글🌀",
+      "url": "https://www.youtube.com/watch?v=nHOi7Uh41nQ",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=nHOi7Uh41nQ",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "만두의 목욕 시간🐶🫧",
+      "url": "https://www.youtube.com/watch?v=k3vP9ca2W3s",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=k3vP9ca2W3s",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "잠자리 습관": [
@@ -605,6 +1122,61 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=cy4wc31KFrs",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=cy4wc31KFrs"
+    },
+    {
+      "title": "왜 잠을 자야할까?💤| 핑크퐁 유치원 동요ㅣ꿈나라에 가면 몸 속에선 신기한 일이 벌어진대!ㅣ수면 습관 동요ㅣ인체 동요ㅣ핑크퐁! 인기동요",
+      "url": "https://www.youtube.com/watch?v=Z-20w7NyT0s",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=Z-20w7NyT0s",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "잘 자요",
+      "url": "https://www.youtube.com/watch?v=AX-TwFpAuz4",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=AX-TwFpAuz4",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "아빠의 자장가 I 아이에게 2 I 아빠도 아빠가 처음이라서 I 가정의 달 특집",
+      "url": "https://www.youtube.com/watch?v=CAvXWWzemlU",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=CAvXWWzemlU",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "잠이 안 와",
+      "url": "https://www.youtube.com/watch?v=U_gA-nbwZus",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=U_gA-nbwZus",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "잘 준비송🌜| 자기 전에 뭘 하지? 꿈나라 갈 준비",
+      "url": "https://www.youtube.com/watch?v=nkPPbGbFdMI",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=nkPPbGbFdMI",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "배변 훈련": [
@@ -667,6 +1239,116 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=JrH0OdvheoY",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=JrH0OdvheoY&pp=ygUU67Cw67OAIO2biOugqCDrj5nsmpQ%3D"
+    },
+    {
+      "title": "뽀로로 응가송 모음집",
+      "url": "https://www.youtube.com/watch?v=kR4I8PWjVZQ",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLawdY97HdndSjJ-H4CpaRWGHzAhAimOHv",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "핑크퐁과 응가 끙끙💩",
+      "url": "https://www.youtube.com/watch?v=-5hC2s6hd6U",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=-5hC2s6hd6U",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "응차 응차 응가할 시간이야!",
+      "url": "https://www.youtube.com/watch?v=3baR3FK2Poc",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=3baR3FK2Poc",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "참지 말고 응가해요",
+      "url": "https://www.youtube.com/watch?v=0ONQxkSO-Gc",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=0ONQxkSO-Gc",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "변기송",
+      "url": "https://www.youtube.com/watch?v=kCi7C9iRaWc",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=kCi7C9iRaWc",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "응가 할 준비됐니?💩| 응가송",
+      "url": "https://www.youtube.com/watch?v=Jn4PGVtkTdI",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=Jn4PGVtkTdI",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "🚽우리 아이 배변 교육💩",
+      "url": "https://www.youtube.com/watch?v=Sbi37geXzXI",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=Sbi37geXzXI",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "응가가 안 나와요🥴",
+      "url": "https://www.youtube.com/watch?v=WhD1jUq3kf8",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=WhD1jUq3kf8",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "화장실이 급해요!",
+      "url": "https://www.youtube.com/watch?v=ewnkPOlUJTI",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=ewnkPOlUJTI",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "아기키키 응가해요",
+      "url": "https://www.youtube.com/watch?v=bMr5AMtDDK0",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=bMr5AMtDDK0",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "장난감 정리하기": [
@@ -705,6 +1387,50 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=NOF42kxzExQ",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=NOF42kxzExQ&pp=ygUX7J6l64Kc6rCQIOygleumrCDrj5nsmpTSBwkJRwwBhyohjO8%3D"
+    },
+    {
+      "title": "모두 제자리",
+      "url": "https://www.youtube.com/watch?v=bLGvR1fMA7s",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=bLGvR1fMA7s",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "차곡차곡 제자리에 정리해요💚",
+      "url": "https://www.youtube.com/watch?v=1_gQDQOXEWg",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=1_gQDQOXEWg",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "잘 준비송🌜| 자기 전에 뭘 하지? 꿈나라 갈 준비",
+      "url": "https://www.youtube.com/watch?v=nkPPbGbFdMI",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=nkPPbGbFdMI",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "정리할 시간이야!",
+      "url": "https://www.youtube.com/watch?v=2J7n0inf7ng",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=2J7n0inf7ng",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "옷 입기·벗기": [
@@ -749,6 +1475,28 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=MPLCJg1slQ8",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=MPLCJg1slQ8&pp=ygUR7Ji3IOyeheq4sCDrj5nsmpQ%3D"
+    },
+    {
+      "title": "혼자서도 옷을 잘입어요|생활습관 동화|베이비버스 생활동화|올바른 습관양성",
+      "url": "https://www.youtube.com/watch?v=Fz7q9RTKNQc",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=Fz7q9RTKNQc",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "잘 준비송🌜| 자기 전에 뭘 하지? 꿈나라 갈 준비",
+      "url": "https://www.youtube.com/watch?v=nkPPbGbFdMI",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=nkPPbGbFdMI",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "칭얼거림·떼쓰기 줄이기": [
@@ -793,6 +1541,61 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=uKskHCOK0Hs",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=uKskHCOK0Hs"
+    },
+    {
+      "title": "로이의 기분은 어떨까?",
+      "url": "https://www.youtube.com/watch?v=a8vanfKNB5s",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQflc6U7-BTF3QkTJvk3Ey42",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "뽀로로와 감정 조절 배우기",
+      "url": "https://www.youtube.com/watch?v=lAA5T56ThGs",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=lAA5T56ThGs",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "셋까지 세어 봐",
+      "url": "https://www.youtube.com/watch?v=BXFAthA-c-w",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=BXFAthA-c-w",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "화가 날 땐 셋까지 세어봐🔥| 괜찮아, 이젠 괜찮아!",
+      "url": "https://www.youtube.com/watch?v=IOnkmMlTxVA",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=IOnkmMlTxVA",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "타요 떼쓰지 말아요! l 타요와 생활습관 배우기 l 바른 생활습관 기르기 l 꼬마버스 타요",
+      "url": "https://www.youtube.com/watch?v=LBzFprZF3dc",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=LBzFprZF3dc",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "감정 표현하기 (화나요, 슬퍼요 말하기)": [
@@ -855,6 +1658,186 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=l3mSo_hRMXE",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=l3mSo_hRMXE"
+    },
+    {
+      "title": "믹키의 감정은 무엇일까?",
+      "url": "https://www.youtube.com/watch?v=vxclAEssWR0",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQeSvFoYrn4gia2J71-6BuAz",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "나는 내가 좋아",
+      "url": "https://www.youtube.com/watch?v=0f3FaMmKhF0",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQeSvFoYrn4gia2J71-6BuAz",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "동생은 너무 귀찮아",
+      "url": "https://www.youtube.com/watch?v=pkQ4rZRtB38",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQeSvFoYrn4gia2J71-6BuAz",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "클리니의 기분이 어때?",
+      "url": "https://www.youtube.com/watch?v=NnC19Kdbwnw",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQeSvFoYrn4gia2J71-6BuAz",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "헬리의 기분이 어때?",
+      "url": "https://www.youtube.com/watch?v=O5Xe_dsHOCw",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQeSvFoYrn4gia2J71-6BuAz",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "트랙키의 기분은 어떨까?",
+      "url": "https://www.youtube.com/watch?v=1r9jHpMz8Lw",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQflc6U7-BTF3QkTJvk3Ey42",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "로디의 기분은 어떨까?",
+      "url": "https://www.youtube.com/watch?v=o6kir7skPpM",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQflc6U7-BTF3QkTJvk3Ey42",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "로이의 기분은 어떨까?",
+      "url": "https://www.youtube.com/watch?v=a8vanfKNB5s",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQflc6U7-BTF3QkTJvk3Ey42",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "스쿨비의 기분은 어떨까?",
+      "url": "https://www.youtube.com/watch?v=n-vLiMBZn00",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQflc6U7-BTF3QkTJvk3Ey42",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "폴리의 기분은 어떨까?",
+      "url": "https://www.youtube.com/watch?v=jqfsmf3GUps",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQflc6U7-BTF3QkTJvk3Ey42",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "뽀로로와 감정 조절 배우기",
+      "url": "https://www.youtube.com/watch?v=lAA5T56ThGs",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=lAA5T56ThGs",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "셋까지 세어 봐",
+      "url": "https://www.youtube.com/watch?v=BXFAthA-c-w",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=BXFAthA-c-w",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "꿍따리 꿍꿍 감정 체조",
+      "url": "https://www.youtube.com/watch?v=Lye6aOyh7Xs",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=Lye6aOyh7Xs",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "지금 느끼는 감정은 뭘까?",
+      "url": "https://www.youtube.com/watch?v=KQW4hoM95v4",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=KQW4hoM95v4",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "나 진짜 진짜 화났어! 😡",
+      "url": "https://www.youtube.com/watch?v=xgtuAFjYqRc",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=xgtuAFjYqRc",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "화가 날 땐 셋까지 세어봐🔥| 괜찮아, 이젠 괜찮아!",
+      "url": "https://www.youtube.com/watch?v=IOnkmMlTxVA",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=IOnkmMlTxVA",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "으아 짜증나! 화가 나!😡",
+      "url": "https://www.youtube.com/watch?v=ngbJ3EkTV6c",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=ngbJ3EkTV6c",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "흥! 너무 화가 나요!😡",
+      "url": "https://www.youtube.com/watch?v=0ms21-kzs9c",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=0ms21-kzs9c",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "기다리기, 차례 지키기": [
@@ -893,6 +1876,61 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=wjVAuVVsZ8o",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=wjVAuVVsZ8o"
+    },
+    {
+      "title": "친구들과 놀이터에서 재밌게 노는 방법! 알아볼까요?",
+      "url": "https://www.youtube.com/watch?v=M9qVfxD32ZE",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "핑크퐁과 질서 지켜요ㅣ생활습관송ㅣ공원, 도서관, 공공장소에서! 어떤 것을 지켜야 할까?ㅣ조용히 하기, 쓰레기 버리지 않기!ㅣ어린이 생활습관동요ㅣ누리과정ㅣ핑크퐁! 인기동요",
+      "url": "https://www.youtube.com/watch?v=LUE4_CLeWp0",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=LUE4_CLeWp0",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "꼭꼭 약속해",
+      "url": "https://www.youtube.com/watch?v=TJ2h7pLAeRE",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=TJ2h7pLAeRE",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "서로 양보해요",
+      "url": "https://www.youtube.com/watch?v=iLSLb15VWEA",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=iLSLb15VWEA",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "사이좋게 차례차례",
+      "url": "https://www.youtube.com/watch?v=K9wnm8r_QXw",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=K9wnm8r_QXw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "나누기, 친구와 사이좋게 지내기": [
@@ -979,6 +2017,106 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=wjVAuVVsZ8o",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=wjVAuVVsZ8o"
+    },
+    {
+      "title": "믹키의 감정은 무엇일까?",
+      "url": "https://www.youtube.com/watch?v=vxclAEssWR0",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQeSvFoYrn4gia2J71-6BuAz",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "클리니의 기분이 어때?",
+      "url": "https://www.youtube.com/watch?v=NnC19Kdbwnw",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQeSvFoYrn4gia2J71-6BuAz",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "새 친구를 사귀어보아요! l 타요와 생활습관 배우기 l 사회성 기르기 l 꼬마버스 타요",
+      "url": "https://www.youtube.com/watch?v=gkF8PMwWAJY",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=gkF8PMwWAJY",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "🧸동생에게 장난감을 빌려줄 수 있어요!",
+      "url": "https://www.youtube.com/watch?v=uAGLg1GHl7I",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=uAGLg1GHl7I",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "서로 양보해요",
+      "url": "https://www.youtube.com/watch?v=iLSLb15VWEA",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=iLSLb15VWEA",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "함께 나눠요!",
+      "url": "https://www.youtube.com/watch?v=CSU9Mcyqj-s",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=CSU9Mcyqj-s",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "서로 양보해요⚠️",
+      "url": "https://www.youtube.com/watch?v=jFtqvd647ps",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=jFtqvd647ps",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "타요 우리 모두 양보해요! l 타요와 생활습관 배우기 l 사회성 기르기 l 꼬마버스 타요",
+      "url": "https://www.youtube.com/watch?v=w2QmzMOV9GM",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=w2QmzMOV9GM",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "베베핀의 새 친구 민지가 이사 왔어요!👧🏻💕",
+      "url": "https://www.youtube.com/watch?v=bAH5o_qYPcY",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=bAH5o_qYPcY",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "안녕 안녕 반가워!",
+      "url": "https://www.youtube.com/watch?v=k0jAxpi7Bt0",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=k0jAxpi7Bt0",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "부모와 잠시 떨어지기": [
@@ -1073,6 +2211,39 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=GLXyFZTl5j8",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=GLXyFZTl5j8"
+    },
+    {
+      "title": "아기상어, 동생과 함께 유치원 가기 💛",
+      "url": "https://www.youtube.com/watch?v=b_Y1STu-Q8o",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=b_Y1STu-Q8o",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "학교 갈 준비해요!",
+      "url": "https://www.youtube.com/watch?v=6nhSpCVnQmM",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=6nhSpCVnQmM",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "새 친구를 사귀어보아요! l 타요와 생활습관 배우기 l 사회성 기르기 l 꼬마버스 타요",
+      "url": "https://www.youtube.com/watch?v=gkF8PMwWAJY",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=gkF8PMwWAJY",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "동물·자연·탈것 등 세상 알기": [
@@ -1195,6 +2366,61 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=ya_B_G4QKAY",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=ya_B_G4QKAY"
+    },
+    {
+      "title": "알쏭달쏭 궁금해! 동물 몸의 비밀🔍",
+      "url": "https://www.youtube.com/watch?v=GdrphqG9rHk",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "냠냠! 판다🐼는 하루에 대나무를 얼마나 먹을까❓| 동물 먹이의 비밀",
+      "url": "https://www.youtube.com/watch?v=vfS357X0WF4",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "[지구의 날🌎] 여러 동물들이 살고 있는 자연을 탐구해봐요🔎ㅣ유아 인지 학습 게임ㅣ핑크퐁 동물친구들",
+      "url": "https://www.youtube.com/watch?v=X2vgc1DzAVg",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "우린 중장비 삼총사!",
+      "url": "https://www.youtube.com/watch?v=YGmqMN7Ab4o",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYOP1YWxrlvoYq-URyQiNgry",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "열 마리 상어 🦈",
+      "url": "https://www.youtube.com/watch?v=rcOH9ASlbBU",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=rcOH9ASlbBU",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "동물·자연 알아보기": [
@@ -1263,6 +2489,270 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=4TSwX7J3zko",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=4TSwX7J3zko"
+    },
+    {
+      "title": "알쏭달쏭 궁금해! 동물 몸의 비밀🔍",
+      "url": "https://www.youtube.com/watch?v=GdrphqG9rHk",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "코알라는 하루에 몇 시간 잘까❓",
+      "url": "https://www.youtube.com/watch?v=VmafpuKcW2o",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "북극곰 털은 원래 OO색이다⁉️",
+      "url": "https://www.youtube.com/watch?v=XRh3N6LclTA",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "냠냠! 판다🐼는 하루에 대나무를 얼마나 먹을까❓| 동물 먹이의 비밀",
+      "url": "https://www.youtube.com/watch?v=vfS357X0WF4",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "빙글빙글 행성",
+      "url": "https://www.youtube.com/watch?v=bTf6JXKWj38",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "뱅글뱅글 태양계",
+      "url": "https://www.youtube.com/watch?v=chOkY9ieuFk",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "날아라 혜성",
+      "url": "https://www.youtube.com/watch?v=-FJkXYiCy6g",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "알록달록 별",
+      "url": "https://www.youtube.com/watch?v=6qVNo9rdCcE",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "이글이글 태양",
+      "url": "https://www.youtube.com/watch?v=z-yQdfzmNC4",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "훌라 훌라 토성",
+      "url": "https://www.youtube.com/watch?v=IxP1mL5C5Cc",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "천하무적 목성",
+      "url": "https://www.youtube.com/watch?v=Jpl5uZ9cxEE",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "알쏭달쏭 화성",
+      "url": "https://www.youtube.com/watch?v=0mVpFA8qROQ",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "초록 지구🌎| 핑크퐁과 노래로 우주를 배워요",
+      "url": "https://www.youtube.com/watch?v=OIfI3_3Nk08",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "반짝반짝 금성",
+      "url": "https://www.youtube.com/watch?v=2cvvEo_E8Sg",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "꼬꼬마 수성",
+      "url": "https://www.youtube.com/watch?v=qQZo2ZjNMdI",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "추석 맞이 달 송",
+      "url": "https://www.youtube.com/watch?v=v8SegKRCvk0",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "놀러오세요 지구 마을",
+      "url": "https://www.youtube.com/watch?v=6BPC4TQoO6Y",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "[지구의 날🌎] 여러 동물들이 살고 있는 자연을 탐구해봐요🔎ㅣ유아 인지 학습 게임ㅣ핑크퐁 동물친구들",
+      "url": "https://www.youtube.com/watch?v=X2vgc1DzAVg",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "꿀벌들이 사라졌대❗🐝",
+      "url": "https://www.youtube.com/watch?v=e2dyIJnnKyM",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "무당벌레가 물에 빠졌어요!🐞",
+      "url": "https://www.youtube.com/watch?v=DsBMWfyWxRU",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQfRFn3k_Juj4FVDUZ3PQLYH",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "비 오는 날의 개미를 구출하자",
+      "url": "https://www.youtube.com/watch?v=rND0_cOlp9Q",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQfRFn3k_Juj4FVDUZ3PQLYH",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "사슴벌레의 뿔이 끼였어!",
+      "url": "https://www.youtube.com/watch?v=Z9I_O8Ts364",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQfRFn3k_Juj4FVDUZ3PQLYH",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "벌을 도와줘!🐝",
+      "url": "https://www.youtube.com/watch?v=L8j5YBb-Jq4",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQfRFn3k_Juj4FVDUZ3PQLYH",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "거미줄에 걸린 나비를 구하자!🦋",
+      "url": "https://www.youtube.com/watch?v=M-WIVhYn05g",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQfRFn3k_Juj4FVDUZ3PQLYH",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "자동차·기차·탈것 알아보기": [
@@ -1319,6 +2809,39 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=ya_B_G4QKAY",
       "language": "ko",
       "source": "https://www.youtube.com/watch?v=ya_B_G4QKAY"
+    },
+    {
+      "title": "핑크퐁 로켓송",
+      "url": "https://www.youtube.com/watch?v=ANnA7BaA6GY",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "우린 중장비 삼총사!",
+      "url": "https://www.youtube.com/watch?v=YGmqMN7Ab4o",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYOP1YWxrlvoYq-URyQiNgry",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "칙칙폭폭! 기차가 고장났어요!",
+      "url": "https://www.youtube.com/watch?v=n4X4K7E41JE",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYOP1YWxrlvoYq-URyQiNgry",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "음악·리듬·율동": [
@@ -1411,6 +2934,72 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=w6bUAkHOzb4",
       "language": "ko",
       "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736"
+    },
+    {
+      "title": "팅팅탱탱 리듬파티",
+      "url": "https://www.youtube.com/watch?v=CjlN839x0uc",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPeXHiv7gjfu_I8SQk0Pzhw",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "Go Go! 튼튼쌤과 아기상어 리믹스 체조",
+      "url": "https://www.youtube.com/watch?v=PrdvjFwhqOQ",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYOP1YWxrlvoYq-URyQiNgry",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "튼튼쌤 호이와 둥글게 둥글게~👏",
+      "url": "https://www.youtube.com/watch?v=F0lYrTJ9HyU",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYOP1YWxrlvoYq-URyQiNgry",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "더 빠르게! 둥글게 둥글게",
+      "url": "https://www.youtube.com/watch?v=L21Yd-dYM1s",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYOP1YWxrlvoYq-URyQiNgry",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "[키즈 발레] 바나나차차 발레 체조",
+      "url": "https://www.youtube.com/watch?v=TDW04ce3SGw",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLawdY97HdndR6ebu9vcT6urAGdCOAlBVS",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "뽀로로 손가락놀이",
+      "url": "https://www.youtube.com/watch?v=Y-w5voqxuYI",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLawdY97HdndSvKzUpvIXhgcHGH-2X-ikJ",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "소근육·대근육 놀이 따라하기": [
@@ -1509,6 +3098,94 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=w6bUAkHOzb4",
       "language": "ko",
       "source": "https://g-iedu.jge.go.kr/home/board/91?act=read&page=21&write_id=6736"
+    },
+    {
+      "title": "Go Go! 튼튼쌤과 아기상어 리믹스 체조",
+      "url": "https://www.youtube.com/watch?v=PrdvjFwhqOQ",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYOP1YWxrlvoYq-URyQiNgry",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "[키즈 발레] 바나나차차 발레 체조",
+      "url": "https://www.youtube.com/watch?v=TDW04ce3SGw",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLawdY97HdndR6ebu9vcT6urAGdCOAlBVS",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "뽀로로 손가락놀이",
+      "url": "https://www.youtube.com/watch?v=Y-w5voqxuYI",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLawdY97HdndSvKzUpvIXhgcHGH-2X-ikJ",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "다섯 손가락",
+      "url": "https://www.youtube.com/watch?v=Rhf7sNcG-a4",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=Rhf7sNcG-a4",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "손가락 놀이 상어 가족",
+      "url": "https://www.youtube.com/watch?v=mvYM-KuUx-k",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=mvYM-KuUx-k",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "농장 동물 손가락 놀이🖐🏻ㅣ핑크퐁의 동물 농장ㅣ하나, 둘, 셋🤚🏻농장 동물 어디있나~?ㅣ농장 동물 동요ㅣ핑크퐁! 인기동요",
+      "url": "https://www.youtube.com/watch?v=XQID6cSjQ2M",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=XQID6cSjQ2M",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "호기와 손가락 놀이해요!🖐️",
+      "url": "https://www.youtube.com/watch?v=ptbojZAOc0s",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=ptbojZAOc0s",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "손가락 사바나 동물",
+      "url": "https://www.youtube.com/watch?v=gi-3P-2OKVU",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=gi-3P-2OKVU",
+      "ages": [
+        "12~24개월",
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ],
   "생활 속 안전": [
@@ -1553,6 +3230,276 @@ const VIDEOS = {
       "url": "https://www.youtube.com/watch?v=-0OH2K1u9lE",
       "language": "ko",
       "source": "https://www.dolearn.ai/sub/lecture/lecture_detail?idx=836"
+    },
+    {
+      "title": "미끌미끌! 비 오는 날은 더 조심해요! ☔️",
+      "url": "https://www.youtube.com/watch?v=Y_LFYTS6TfM",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "지하철 탈 때는 뛰면 안 돼요! ❌",
+      "url": "https://www.youtube.com/watch?v=MhlQFn6__qU",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "에스컬레이터에서는 손잡이를 꼭 잡아요",
+      "url": "https://www.youtube.com/watch?v=HJ_tbQ_8EKY",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "아기상어 미아 예방송",
+      "url": "https://www.youtube.com/watch?v=I1Nz4p42afU",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "똑똑똑, 누구세요?",
+      "url": "https://www.youtube.com/watch?v=z2IzEkD7zFs",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "지진이다!! 모두 안전한 곳으로 대피해요!",
+      "url": "https://www.youtube.com/watch?v=deVsTJ2oqvo",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "잠깐! 물놀이 준비 운동",
+      "url": "https://www.youtube.com/watch?v=hF0bebNvXA0",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "앗 뜨거워! 조심해요! 🔥",
+      "url": "https://www.youtube.com/watch?v=amC79hcG9zM",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "#등원친구 위험한 장난 안 돼 안 돼! ❌",
+      "url": "https://www.youtube.com/watch?v=QyhcfcDGRCI",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "#등원친구 삑 삑! 마트에서 뛰면 안돼요 🙅‍♀️",
+      "url": "https://www.youtube.com/watch?v=-ZuSeDOkRRo",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "차에 타면 착! 착! 안전띠",
+      "url": "https://www.youtube.com/watch?v=3Ljb9BN1qTw",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "친구들과 놀이터에서 재밌게 노는 방법! 알아볼까요?",
+      "url": "https://www.youtube.com/watch?v=M9qVfxD32ZE",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "미아 예방송",
+      "url": "https://www.youtube.com/watch?v=hwYBC7WrSm4",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "아기상어 안전벨트송",
+      "url": "https://www.youtube.com/watch?v=dNo1rbKSxy8",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "물놀이 안전송",
+      "url": "https://www.youtube.com/watch?v=yATUGvIOyh0",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "만지면 안 돼! 야외 안전송",
+      "url": "https://www.youtube.com/watch?v=mDwKYFlaDoE",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "에스컬레이터 탈 때! 실내 안전송",
+      "url": "https://www.youtube.com/watch?v=3dNhwQ4Fsh8",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "안전왕 핑크퐁 특공대",
+      "url": "https://www.youtube.com/watch?v=urMOQdxHurE",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "교통 안전송",
+      "url": "https://www.youtube.com/watch?v=9ojZ5jPh1bg",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "생활 안전송",
+      "url": "https://www.youtube.com/watch?v=O9I5KHALhtk",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "화재 안전송",
+      "url": "https://www.youtube.com/watch?v=uScNhgxas5k",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLhzBuObIigYPnlC-vV9j_qpoSo9s06sCX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "불이 났을 때 어떻게 하지?",
+      "url": "https://www.youtube.com/watch?v=58Bu4MUhJ-s",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQfwUOXZPIQ3-W-4imVpnSaX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "벌이 나타났을 때는 어떻게 하지?",
+      "url": "https://www.youtube.com/watch?v=NZ1EqfwFK_4",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQfwUOXZPIQ3-W-4imVpnSaX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "지진이 났을 때는 어떻게 하지?",
+      "url": "https://www.youtube.com/watch?v=xFYLziDTsLE",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQfwUOXZPIQ3-W-4imVpnSaX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "비 오는 날은 어떻게 하지?",
+      "url": "https://www.youtube.com/watch?v=VX7_0Qc0Fuc",
+      "language": "ko",
+      "source": "https://www.youtube.com/playlist?list=PLiQujxowuLQfwUOXZPIQ3-W-4imVpnSaX",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "횡단보도송",
+      "url": "https://www.youtube.com/watch?v=IPo0CE4GbVQ",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=IPo0CE4GbVQ",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
+    },
+    {
+      "title": "딩동댕유치원 - 놀이터에서 지켜야 할 약속_#001",
+      "url": "https://www.youtube.com/watch?v=4UJugv416Ds",
+      "language": "ko",
+      "source": "https://www.youtube.com/watch?v=4UJugv416Ds",
+      "ages": [
+        "24~36개월",
+        "3~5세"
+      ]
     }
   ]
 };
