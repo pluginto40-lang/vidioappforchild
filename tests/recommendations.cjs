@@ -32,3 +32,21 @@ assert.equal(checks.violations.length,0,JSON.stringify(checks.violations));
 assert.equal(checks.unselected,false);
 assert.equal(checks.selected,true);
 console.log('Recommendations: 96 topic/age cases, 32 problem/age cases and mixed selections passed.');
+const videoAudit=vm.runInContext(`(() => {
+ const invalid=[], byLanguage={ko:new Set(),en:new Set()};
+ for(const [category, videos] of Object.entries(VIDEOS)){
+  for(const video of videos){
+   const id=videoId(video.url);
+   const lang=video.language;
+   if(!id || !(lang in byLanguage) || (lang==='en')!==(category==='영어 노출, 영어 동요') || !video.title.trim()
+      || video.durationSeconds!==undefined && (!Number.isInteger(video.durationSeconds)||video.durationSeconds<1)
+      || video.ages && video.ages.some(age=>!(age in AGES))) invalid.push(video.title);
+   else byLanguage[lang].add(id);
+  }
+ }
+ return {invalid,ko:byLanguage.ko.size,en:byLanguage.en.size, overlap:[...byLanguage.ko].filter(x=>byLanguage.en.has(x))};
+})()`,ctx);
+assert.equal(videoAudit.invalid.length,0,JSON.stringify(videoAudit.invalid));
+assert.equal(videoAudit.overlap.length,0,JSON.stringify(videoAudit.overlap));
+assert.ok(videoAudit.ko>=303&&videoAudit.en>=14);
+console.log('Catalog: unique Korean',videoAudit.ko,'unique English',videoAudit.en);
