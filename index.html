@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f5ed">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-title" content="꼬마한편">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>꼬마한편 | 우리 아이에게 맞는 영상</title>
@@ -14,9 +14,9 @@
 <style>
   :root {
     color-scheme: light;
-    --bg: #f7f5ed; --card: #fffdf7; --ink: #18382e; --sub: #4b6256;
-    --line: #dedfd4; --accent: #235340; --accent-soft: #dfebd8;
-    --peach: #eab692; --lime: #dfe9ae;
+    --bg: #ffffff; --card: #ffffff; --ink: #172642; --sub: #53617b;
+    --line: #dce5f5; --accent: #2454c6; --accent-soft: #eaf2ff;
+    --pink-soft: #fce9f2; --pink-ink: #873c62;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; background: var(--bg); color: var(--ink);
@@ -24,18 +24,18 @@
     -webkit-font-smoothing: antialiased; }
   button, input { font: inherit; color: inherit; }
   button { cursor: pointer; touch-action: manipulation; }
-  button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid #926241; outline-offset: 3px; }
+  button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid #2454c6; outline-offset: 3px; }
   #app { width: min(100%, 560px); margin: 0 auto; min-height: 100vh;
     padding: env(safe-area-inset-top) clamp(16px, 5vw, 28px) calc(100px + env(safe-area-inset-bottom)); }
   .mast { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .brand { display: flex; align-items:center; gap:10px; font-size:19px; font-weight:800; letter-spacing:-.055em; white-space:nowrap; }
   .brand svg { width:34px; height:34px; flex:none; }
   .mast-tag { color:var(--sub); font-size:12px; font-weight:650; white-space:nowrap; }
-  .intro { position:relative; isolation:isolate; overflow:hidden; border-radius:25px; background:#e1ebd8; min-height:154px;
+  .intro { position:relative; isolation:isolate; overflow:hidden; border:1px solid #d9e7ff; border-radius:22px; background:#eef5ff; min-height:154px;
     display:flex; align-items:center; padding:22px 20px; margin:0 0 22px; }
   .intro-copy { position:relative; z-index:1; max-width:68%; }
-  .intro-title { font-size:clamp(21px,6vw,32px); line-height:1.15; font-weight:830; letter-spacing:-.065em; margin:0; }
-  .intro-note { color:#425849; font-size:12px; line-height:1.45; margin:9px 0 0; word-break:keep-all; }
+  .intro-title { color:#173e92; font-size:clamp(21px,6vw,32px); line-height:1.15; font-weight:830; letter-spacing:-.065em; margin:0; }
+  .intro-note { color:#485b80; font-size:12px; line-height:1.45; margin:9px 0 0; word-break:keep-all; }
   .intro-art { position:absolute; width:clamp(114px,36%,174px); height:auto; right:8px; bottom:5px; }
   .step-head { display:flex; align-items:center; gap:9px; min-height:44px; margin-bottom:4px; }
   .step-back { background:var(--card); }
@@ -43,8 +43,8 @@
     font-size:12px; font-weight:700; margin-bottom:7px; }
   .step-meter { width:100%; min-width:0; }
   .progress { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; height:4px; }
-  .progress i { border-radius:8px; background:#dce0d3; }
-  .progress i.done { background:#356650; }
+  .progress i { border-radius:8px; background:#dfe9fa; }
+  .progress i.done { background:#2454c6; }
   .head { padding:16px 0 14px; }
   .eyebrow { color:var(--accent); font-size:12px; font-weight:750; margin:0 0 8px; }
   h1 { margin:0; font-size:clamp(26px,6.7vw,36px); line-height:1.22; font-weight:820; letter-spacing:-.066em; word-break:keep-all; }
@@ -55,9 +55,9 @@
   .opt { width:100%; min-height:54px; border:1px solid var(--line); border-radius:14px; background:var(--card);
     display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 13px;
     text-align:left; font-size:15px; font-weight:660; line-height:1.35; word-break:keep-all; }
-  .opt.on { border-color:#57816a; background:var(--accent-soft); }
+  .opt.on { border-color:#5b7fd5; background:var(--accent-soft); }
   .opt small { display:block; margin-top:3px; color:var(--sub); font-size:12px; font-weight:550; }
-  .choice-mark { position:relative; flex:none; width:19px; height:19px; border:1.5px solid #88998a; border-radius:50%; }
+  .choice-mark { position:relative; flex:none; width:19px; height:19px; border:1.5px solid #8193ba; border-radius:50%; }
   .multi .choice-mark { border-radius:5px; }
   .opt.on .choice-mark { background:var(--accent); border-color:var(--accent); }
   .opt.on .choice-mark::after { content:""; position:absolute; top:3px; left:5px; width:5px; height:8px; border:solid white; border-width:0 2px 2px 0; transform:rotate(43deg); }
@@ -74,8 +74,8 @@
   .btn:active, .opt:active, .card:active { opacity:.84; }
   .redo { min-height:44px; padding:8px 11px; background:transparent; border:1px solid var(--line); border-radius:12px; font-size:13px; font-weight:700; }
   .shelf-head { padding:2px 0 16px; }
-  .shelf-meta { display:inline-block; background:var(--accent-soft); border-radius:6px; font-size:12px; font-weight:720; padding:5px 8px; margin:0 0 8px; }
-  .watch-settings { display:flex; justify-content:space-between; align-items:center; gap:7px; background:#eeeee5;
+  .shelf-meta { display:inline-block; background:var(--pink-soft); color:var(--pink-ink); border-radius:6px; font-size:12px; font-weight:720; padding:5px 8px; margin:0 0 8px; }
+  .watch-settings { display:flex; justify-content:space-between; align-items:center; gap:7px; background:#f2f6ff;
     border:1px solid var(--line); border-radius:15px; padding:7px 9px 7px 13px; }
   .watch-settings strong { font-size:13px; font-weight:730; word-break:keep-all; }
   .limit { display:flex; flex:none; gap:2px; }
@@ -86,26 +86,26 @@
   .section-title small { color:var(--sub); font-size:12px; font-weight:650; }
   .card { width:100%; display:grid; grid-template-columns: minmax(86px, 34%) minmax(0,1fr) 15px; align-items:center; gap:11px;
     border:1px solid var(--line); border-radius:15px; background:var(--card); padding:8px; text-align:left; }
-  .thumb { display:block; position:relative; min-width:0; aspect-ratio:16/9; border-radius:9px; overflow:hidden; background:#dfe5d8; }
-  .thumb-fallback { position:absolute; inset:0; display:grid; place-items:center; color:#456756; font-size:22px; }
+  .thumb { display:block; position:relative; min-width:0; aspect-ratio:16/9; border-radius:9px; overflow:hidden; background:#eaf2ff; }
+  .thumb-fallback { position:absolute; inset:0; display:grid; place-items:center; color:#526fa9; font-size:22px; }
   .thumb img { display:block; position:relative; width:100%; height:100%; object-fit:cover; }
   .thumb img[hidden] { display:none; }
   .card-title { min-width:0; }
   .card strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:14px; line-height:1.37; letter-spacing:-.025em; }
   .card small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; font-weight:630; color:var(--sub); margin-top:5px; }
-  .card-arrow { font-size:17px; font-weight:700; color:#577361; }
+  .card-arrow { font-size:17px; font-weight:700; color:#4b68a7; }
   .card.featured { display:block; padding:9px; border-radius:19px; }
   .featured .thumb { aspect-ratio:16/9; border-radius:12px; }
   .featured .card-title { display:block; padding:10px 4px 5px; }
   .featured strong { font-size:17px; }
   .featured .card-arrow { display:none; }
   .empty { padding:14px; color:var(--sub); line-height:1.5; font-size:14px; background:var(--card); border-radius:12px; }
-  body.dark { --bg:#12261f; --ink:#fbf8ed; --sub:#c7d5c8; --line:#3a5146; --card:#213a2f; --accent:#dbe9bd;
+  body.dark { --bg:#101e3d; --ink:#f9fbff; --sub:#d3ddf4; --line:#40547d; --card:#203454; --accent:#e2ecff;
     background:var(--bg); color:var(--ink); }
   .top { min-height:64px; display:flex; align-items:center; gap:12px; }
   .back { display:inline-grid; place-items:center; flex:none; width:44px; height:44px; border:1px solid var(--line);
     border-radius:12px; background:var(--card); font-size:20px; line-height:1; }
-  .player { overflow:hidden; border-radius:15px; aspect-ratio:16/9; background:#07100b; }
+  .player { overflow:hidden; border-radius:15px; aspect-ratio:16/9; background:#080e1d; }
   .player iframe { display:block; width:100%; height:100%; border:0; }
   .now { padding:18px 0; }
   .now h1 { font-size:24px; }
@@ -116,17 +116,17 @@
   .end { text-align:center; padding:clamp(64px,18vh,140px) 8px 0; }
   .end svg { display:block; width:75px; height:75px; margin:0 auto 19px; }
   .end .desc { margin-top:11px; }
-  body.dark .btn { background:#dbe9bd; color:#18382e; }
-  .lock { position:fixed; inset:0; z-index:10; display:grid; place-items:center; padding:20px; background:#0b1d18aa; }
-  .lock form { width:min(100%,360px); background:#fffdf7; color:#18382e; border-radius:18px; padding:20px; box-shadow:0 12px 45px #0b1d1840; }
+  body.dark .btn { background:#e2ecff; color:#172642; }
+  .lock { position:fixed; inset:0; z-index:10; display:grid; place-items:center; padding:20px; background:#101e3da8; }
+  .lock form { width:min(100%,360px); background:#ffffff; color:#172642; border-radius:18px; padding:20px; box-shadow:0 12px 45px #23376140; }
   .lock h2 { margin:0 0 5px; font-size:20px; }
-  .lock p { margin:0 0 13px; color:#4b6256; font-size:14px; }
+  .lock p { margin:0 0 13px; color:#53617b; font-size:14px; }
   .lock .q { margin:0 0 10px; font-size:26px; font-weight:800; }
-  .lock input { display:block; width:100%; border:1px solid #88998a; border-radius:10px; padding:10px 11px; font-size:18px; }
+  .lock input { display:block; width:100%; border:1px solid #8193ba; border-radius:10px; padding:10px 11px; font-size:18px; }
   .lock .row { display:flex; gap:8px; margin-top:12px; }
-  .lock .row button { flex:1; min-height:44px; border:0; border-radius:11px; background:#eaeade; font-weight:720; }
-  .lock .row button[type=submit] { background:#235340; color:white; }
-  .lock .wrong { color:#9b402d; }
+  .lock .row button { flex:1; min-height:44px; border:0; border-radius:11px; background:#eef4ff; font-weight:720; }
+  .lock .row button[type=submit] { background:#2454c6; color:white; }
+  .lock .wrong { color:#9a315d; }
   @media(max-width:350px) {
     .intro { padding:16px; min-height:138px; }
     .intro-art { width:108px; right:3px; }
@@ -217,19 +217,19 @@ const STEPS = [
 
 // 앱 공통 아이덴티티와 첫 화면용 원본 모티프
 const BRAND = "꼬마한편";
-const MARK = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#235340"/><path d="M10 13h20v16H10z" fill="#dfe9ae"/><path d="M17 17l7 4-7 4z" fill="#235340"/><path d="M10 10h7" stroke="#eab692" stroke-width="2" stroke-linecap="round"/></svg>`;
+const MARK = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#2454c6"/><path d="M10 13h20v16H10z" fill="#ffffff"/><path d="M17 17l7 4-7 4z" fill="#2454c6"/><path d="M10 10h7" stroke="#f1a6c6" stroke-width="2" stroke-linecap="round"/></svg>`;
 const INTRO = `<section class="intro" aria-label="꼬마한편 소개">
   <div class="intro-copy"><p class="intro-title">우리 아이에게<br>맞는 영상, 한 편부터.</p>
   <p class="intro-note">지금 필요한 주제를 고르면<br>함께 볼 영상을 찾아드려요.</p></div>
   <svg class="intro-art" viewBox="0 0 164 138" aria-hidden="true">
-    <path d="M43 19H64M53.5 8.5v21" stroke="#4d715a" stroke-width="2.5" stroke-linecap="round"/>
-    <circle cx="132" cy="22" r="7" fill="#d89973"/>
-    <rect x="31" y="53" width="96" height="62" rx="13" fill="#eab692" transform="rotate(13 79 84)"/>
-    <rect x="36" y="45" width="106" height="68" rx="13" fill="#f6f0d7" stroke="#577662" stroke-width="1.5" transform="rotate(-10 89 79)"/>
-    <rect x="51" y="54" width="103" height="66" rx="13" fill="#235340" transform="rotate(5 102 87)"/>
-    <path d="M91 72 115 87 91 102Z" fill="#dfe9ae" stroke="#dfe9ae" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M64 69h10M133 108h10" stroke="#f5e9c4" stroke-width="2" stroke-linecap="round"/>
-    <circle cx="24" cy="113" r="4" fill="#4d715a"/>
+    <path d="M43 19H64M53.5 8.5v21" stroke="#5275c6" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="132" cy="22" r="7" fill="#ed8eb7"/>
+    <rect x="31" y="53" width="96" height="62" rx="13" fill="#f1a6c6" transform="rotate(13 79 84)"/>
+    <rect x="36" y="45" width="106" height="68" rx="13" fill="#ffffff" stroke="#7b9be0" stroke-width="1.5" transform="rotate(-10 89 79)"/>
+    <rect x="51" y="54" width="103" height="66" rx="13" fill="#2454c6" transform="rotate(5 102 87)"/>
+    <path d="M91 72 115 87 91 102Z" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M64 69h10M133 108h10" stroke="#ffdeed" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="24" cy="113" r="4" fill="#5275c6"/>
   </svg></section>`;
 function mast(right = '<span class="mast-tag">부모님이 고르는 영상</span>') {
   return `<header class="mast"><div class="brand">${MARK}<span>${BRAND}</span></div>${right}</header>`;
@@ -534,7 +534,7 @@ function showEnd() {
   document.body.className = "dark";
   const n = session ? session.watched : 0;
   app.innerHTML = `<div class="end">
-      <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="34" fill="#dfe9ae"/><circle cx="62" cy="38" r="30" fill="#12261f"/></svg>
+      <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="34" fill="#f4b3d0"/><circle cx="62" cy="38" r="30" fill="#101e3d"/></svg>
       <div class="eyebrow">${n ? `${n}편을 다 봤어요` : "볼 수 있는 영상을 다 봤어요"}</div>
       <h1>오늘은 여기까지</h1>
       <p class="desc">화면은 잠시 쉬고,<br>방금 본 이야기를 함께 나눠 보세요.</p></div>
