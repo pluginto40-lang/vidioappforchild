@@ -1,9 +1,9 @@
 // 앱 파일만 저장해 두고, 인터넷이 끊기면 안내 화면을 보여줘요.
 // 앱 파일을 바꿔 올렸는데 핸드폰에 예전 화면이 남으면 아래 이름의 숫자를 하나 올려 주세요.
 const PREFIX = "child-video-app-";
-const CACHE = PREFIX + "v4";
+const CACHE = PREFIX + "v5";
 const FILES = ["./", "index.html", "videos.js", "offline.html", "manifest.webmanifest",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
+  "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/age-selection.svg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

@@ -16,7 +16,7 @@ class AppHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         # 앱에 필요한 파일만 제공하며 폴더 목록과 Git 자료는 공개하지 않습니다.
         path = self.path.split("?", 1)[0]
-        if path not in APP_FILES and not (path.startswith("/icons/") and path.count("/") == 2 and path.endswith(".png")):
+        if path not in APP_FILES and not (path.startswith("/icons/") and path.count("/") == 2 and path.endswith((".png", ".svg"))):
             self.send_error(404)
             return
         super().do_GET()
