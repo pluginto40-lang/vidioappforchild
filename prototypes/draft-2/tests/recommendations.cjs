@@ -35,6 +35,7 @@ assert.match(app.innerHTML,/우리 아이 맞춤 영상/);
 assert.match(app.innerHTML,/맞춤 · 양치·옷 입기를 싫어함/);
 assert.ok(run('results().list[0].matches.some(c=>["양치 습관","옷 입기·벗기"].includes(c))'));
 assert.ok(run('["양치 습관","옷 입기·벗기"].every(c=>results().list.slice(0,2).some(v=>v.matches.includes(c)))'));
+assert.ok(run('results().list.slice(0,2).some(v=>v.matches.includes("옷 입기·벗기")&&v.title.includes("옷 입"))'));
 for(const id of run('results().list.slice(0,4).map(v=>v.id)'))click('add',undefined,id);
 assert.equal(run('queue.length'),3);
 assert.equal(run('total()'),run('queue.reduce((t,v)=>t+v.durationSeconds,0)'));

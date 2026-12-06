@@ -55,7 +55,10 @@ function results(){
  // 한 고민이 두 분류에 연결되어도 한쪽 영상만 먼저 몰아서 보여주지 않아요.
  for(const category of links.keys()){
    if(ranked.some(v=>v.matches.includes(category)))continue;
-   const video=direct.find(v=>!seen.has(v.id)&&v.matches.includes(category));
+   const candidates=direct.filter(v=>!seen.has(v.id)&&v.matches.includes(category));
+   // Broad routines can have this tag; prefer an explicitly titled example when present.
+   const hint=category==='옷 입기·벗기'?/옷\s*(?:을\s*)?(?:입|벗)|옷입기/:null;
+   const video=(hint&&candidates.find(v=>hint.test(v.title)))||candidates[0];
    if(video){seen.add(video.id);ranked.push(video);}
  }
  ranked.push(...direct.filter(v=>!seen.has(v.id)));
