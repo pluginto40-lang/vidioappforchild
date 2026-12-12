@@ -76,5 +76,6 @@ h1:focus{outline:none}
 .splash img{animation:arrive 1s ease both}
 @keyframes arrive{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
 .foot{margin-top:20px;color:var(--sub);font-size:13px}
+.fb{display:block;text-align:center;padding:14px;border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}
 @media(max-width:375px){#app{padding-inline:14px}.basket{margin-inline:-14px;padding-inline:14px}.media{margin-inline:-14px}.basket-row{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
