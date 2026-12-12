@@ -20,7 +20,7 @@ if(!SHOW_WEB)for(const r of REVIEWED)if(r.status==='near'||r.status==='related')
 // 의견 남기기 주소. 비어 있으면 버튼이 보이지 않습니다.
 const FEEDBACK_URL='';
 const feedback=()=>FEEDBACK_URL?'<p class="foot"><a class="fb" href="'+esc(FEEDBACK_URL)+'" target="_blank" rel="noopener">테스트 의견 남기기</a></p>':'';
-for(const r of REVIEWED)for(const v of r.videos)if(!map.has(v.id))map.set(v.id,{title:v.title,id:v.id,durationSeconds:0,language:'ko',web:true,categories:new Set(),groups:[]});
+for(const r of REVIEWED)for(const v of r.videos)if(!map.has(v.id))map.set(v.id,{title:v.title,id:v.id,durationSeconds:null,language:'ko',web:true,categories:new Set(),groups:[]});
 let reviewed=[];
 const revItems=kind=>REVIEWED.map((r,i)=>({...r,i})).filter(r=>r.kind===kind&&r.age===prefs.age);
 const BADGE={catalog:'추천 영상',near:'웹 검색 후보 · 문항에 가까운 제목 · 내용 미확인',related:'웹 검색 후보 · 간접 관련 · 내용 미확인',guide:'영상 대신 집에서 해 보기'};
@@ -29,7 +29,7 @@ const emptyPrefs={seen:false,age:''};
 let prefs={...emptyPrefs};try{const value=JSON.parse(localStorage.getItem(key)||'{}');prefs={seen:value.seen===true,age:ages.includes(value.age)?value.age:''};}catch{}
 let page='splash',limit=6,queue=[],expanded=false,note='',session=[],at=0,completed=0,finishReason='',generation=0,apiPromise=null,player=null,playTimer=0,bootTimer=0;
 const esc=(s='')=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-const fmt=s=>!s?'길이 미확인':Math.floor(s/60)+'분 '+String(Math.round(s%60)).padStart(2,'0')+'초';
+const fmt=s=>s==null?'길이 미확인':Math.floor(s/60)+'분 '+String(Math.round(s%60)).padStart(2,'0')+'초';
 const total=()=>queue.reduce((n,v)=>n+v.durationSeconds,0);
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(prefs));}catch{}};
 const mark=()=>{prefs.seen=true;save();};
