@@ -172,5 +172,5 @@ app.addEventListener('click',e=>{
  if(a==='skip-video')advance();
  if(a==='end')finish('early');
 });
-render();bootTimer=setTimeout(()=>show(prefs.seen?'home':'intro'),window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:1600);
+render();bootTimer=setTimeout(()=>show(prefs.seen?'home':'intro'),2500);
 
