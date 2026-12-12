@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.kkomahanpyeon.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.kkomahanpyeon.app'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '0.1'
+    }
+    // 드래프트 3 폴더를 그대로 앱 안에 담아요. 웹을 고치면 다음 빌드에 같이 들어가요.
+    sourceSets { main { assets.srcDirs = ['../../draft-3'] } }
+    signingConfigs {
+        upload {
+            def ks = System.getenv('UPLOAD_KEYSTORE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('UPLOAD_STORE_PASSWORD')
+                keyAlias System.getenv('UPLOAD_KEY_ALIAS')
+                keyPassword System.getenv('UPLOAD_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release { if (System.getenv('UPLOAD_KEYSTORE')) signingConfig signingConfigs.upload }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }

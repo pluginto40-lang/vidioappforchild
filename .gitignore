@@ -9,4 +9,7 @@
 android/.gradle/
 android/build/
 android/app/build/
-android/local.properties
+android/local.propertiesandroid-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
