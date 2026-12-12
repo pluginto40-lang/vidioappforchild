@@ -18,7 +18,7 @@ const all=[...map.values()];
 const SHOW_WEB=false;
 if(!SHOW_WEB)for(const r of REVIEWED)if(r.status==='near'||r.status==='related'){r.status='guide';r.videos=[];r.ageNote='';}
 // 의견 남기기 주소. 비어 있으면 버튼이 보이지 않습니다.
-const FEEDBACK_URL='';
+const FEEDBACK_URL='mailto:pluginto40@gmail.com?subject='+encodeURIComponent('꼬마한편 테스트 의견');
 const feedback=()=>FEEDBACK_URL?'<p class="foot"><a class="fb" href="'+esc(FEEDBACK_URL)+'" target="_blank" rel="noopener">테스트 의견 남기기</a></p>':'';
 for(const r of REVIEWED)for(const v of r.videos)if(!map.has(v.id))map.set(v.id,{title:v.title,id:v.id,durationSeconds:null,language:'ko',web:true,categories:new Set(),groups:[]});
 let reviewed=[];
