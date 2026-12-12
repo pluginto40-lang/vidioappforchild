@@ -14,11 +14,16 @@ for(const [category,rows] of source)for(const v of rows){
  item.categories.add(category);item.groups.push({category,ages:v.ages});
 }
 const all=[...map.values()];
-// 드래프트 3: 검수 결과의 웹 후보는 길이를 모르므로 추천 목록(all)에는 넣지 않고 담기·재생용으로만 둡니다.
+// 웹 검색 후보는 내용을 확인하기 전까지 숨깁니다. 확인한 뒤 true로 바꾸면 다시 보입니다.
+const SHOW_WEB=false;
+if(!SHOW_WEB)for(const r of REVIEWED)if(r.status==='near'||r.status==='related'){r.status='guide';r.videos=[];r.ageNote='';}
+// 의견 남기기 주소. 비어 있으면 버튼이 보이지 않습니다.
+const FEEDBACK_URL='';
+const feedback=()=>FEEDBACK_URL?'<p class="foot"><a class="fb" href="'+esc(FEEDBACK_URL)+'" target="_blank" rel="noopener">테스트 의견 남기기</a></p>':'';
 for(const r of REVIEWED)for(const v of r.videos)if(!map.has(v.id))map.set(v.id,{title:v.title,id:v.id,durationSeconds:0,language:'ko',web:true,categories:new Set(),groups:[]});
 let reviewed=[];
 const revItems=kind=>REVIEWED.map((r,i)=>({...r,i})).filter(r=>r.kind===kind&&r.age===prefs.age);
-const BADGE={catalog:'앱 영상 목록에서 찾은 후보 · 제목 기준 · 내용 미확인',near:'웹 검색 후보 · 문항에 가까운 제목 · 내용 미확인',related:'웹 검색 후보 · 간접 관련 · 내용 미확인',guide:'맞는 영상을 못 찾아 영상 대신 부모님 안내'};
+const BADGE={catalog:'추천 영상',near:'웹 검색 후보 · 문항에 가까운 제목 · 내용 미확인',related:'웹 검색 후보 · 간접 관련 · 내용 미확인',guide:'영상 대신 집에서 해 보기'};
 const ytLink=id=>'<a class="yt" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">유튜브에서 보기</a>';
 const emptyPrefs={seen:false,age:''};
 let prefs={...emptyPrefs};try{const value=JSON.parse(localStorage.getItem(key)||'{}');prefs={seen:value.seen===true,age:ages.includes(value.age)?value.age:''};}catch{}
@@ -81,21 +86,21 @@ const surveyPick=(action,items,selected)=>items.map(([id,label])=>btn(action,esc
 const helpOptions=Object.values(HELPS).flat();
 const parentAnswers=()=>unique([...problems,...helps]);
 const anyAnswer=()=>parentAnswers().length+reviewed.length;
-const revSection=(kind,title)=>{const items=revItems(kind);if(!items.length)return '';const groups=unique(items.map(r=>r.group));return '<section class="survey-group"><h2>'+title+'</h2><p class="muted">12월 11일 검수한 세부 항목이에요. 영상은 제목만 보고 고른 후보예요.</p>'+groups.map(g=>(kind==='help'?'<h3>'+esc(g)+'</h3>':'')+'<div class="choices">'+items.filter(r=>r.group===g).map(r=>btn('rev',esc(r.q),'choice','data-i="'+r.i+'" aria-pressed="'+reviewed.includes(r.i)+'"')).join('')+'</div>').join('')+'</section>';};
+const revSection=(kind,title)=>{const items=revItems(kind);if(!items.length)return '';const groups=unique(items.map(r=>r.group));return '<section class="survey-group"><h2>'+title+'</h2><p class="muted">더 구체적인 상황이에요. 맞는 영상이 없으면 집에서 해 볼 방법을 알려드려요.</p>'+groups.map(g=>(kind==='help'?'<h3>'+esc(g)+'</h3>':'')+'<div class="choices">'+items.filter(r=>r.group===g).map(r=>btn('rev',esc(r.q),'choice','data-i="'+r.i+'" aria-pressed="'+reviewed.includes(r.i)+'"')).join('')+'</div>').join('')+'</section>';};
 function revResults(){if(!reviewed.length)return '';const ids=new Set(queue.map(v=>v.id));return '<section aria-label="검수 항목 결과">'+reviewed.map(i=>REVIEWED[i]).map(r=>'<article class="panel rev"><h2>'+esc(r.q)+'</h2><span class="tag">'+esc(BADGE[r.status])+'</span>'+(r.ageNote?'<p class="muted">'+esc(r.ageNote)+'</p>':'')+r.videos.map(v=>{const m=map.get(v.id);return '<div class="card"><span class="tile" aria-hidden="true">▷</span><div><strong>'+esc(v.title)+'</strong><span class="muted">'+(m?fmt(m.durationSeconds):'길이 미확인')+' · '+(v.src==='web'?'웹 검색':'앱 영상 목록')+'</span>'+ytLink(v.id)+'</div>'+btn('add',ids.has(v.id)?'빼기':'담기','','data-id="'+v.id+'" aria-pressed="'+ids.has(v.id)+'"')+'</div>';}).join('')+'<div class="tip"><strong>부모님이 이렇게 해 보세요</strong><p>'+esc(r.tip)+'</p></div></article>').join('')+'</section>';}
 const banner=()=>'<p role="status" class="'+(note?'note':'')+'" id="note">'+esc(note)+'</p>';
 function render(){
 
  if(page==='splash'){app.innerHTML='<div class="center splash"><img src="./icon.png" alt=""><h1>꼬마한편</h1></div>';return;}
  if(page==='intro'){app.innerHTML='<div class="center"><img src="./icon.png" alt=""><span class="tag">꼬마한편 · 처음 오셨군요</span><h1>우리 아이에게 맞는 영상,<br>한 편부터.</h1><p class="desc">영상을 틀어줘야 하는 순간, 아이 나이와 요즘 고민에 맞는 영상을 찾아드려요.</p>'+btn('home','시작하기','primary wide')+btn('home','건너뛰기','ghost wide')+'</div>';return;}
- if(page==='home'){app.innerHTML=headerBar(btn('settings','보호자 설정','ghost'))+'<section class="hero"><span class="tag">꼬마한편 · 드래프트 3</span><h1>우리 아이에게 지금<br>어떤 영상이 맞을까요?</h1><p>요즘 부모님이 느끼는 고민과 아이에게 바라는 변화에 맞춰 영상을 추천해요.</p></section><section class="panel"><span class="tag">1 / 3</span>'+row(opt('age',ages,prefs.age),'아이 나이대')+'<p class="muted">나이대에 맞는 고민을 보여드려요.</p></section><div class="stack">'+btn('to-problems','다음: 요즘 고민','primary wide',prefs.age?'':'disabled')+'</div><p class="foot"><a href="./privacy.html">개인정보 안내</a> · 가입 없이 쓰는 테스트 버전</p>';return;}
+ if(page==='home'){app.innerHTML=headerBar(btn('settings','보호자 설정','ghost'))+'<section class="hero"><span class="tag">꼬마한편 · 테스트 버전</span><h1>우리 아이에게 지금<br>어떤 영상이 맞을까요?</h1><p>요즘 부모님이 느끼는 고민과 아이에게 바라는 변화에 맞춰 영상을 추천해요.</p></section><section class="panel"><span class="tag">1 / 3</span>'+row(opt('age',ages,prefs.age),'아이 나이대')+'<p class="muted">나이대에 맞는 고민을 보여드려요.</p></section><div class="stack">'+btn('to-problems','다음: 요즘 고민','primary wide',prefs.age?'':'disabled')+'</div>'+feedback()+'<p class="foot"><a href="./privacy.html">개인정보 안내</a> · 가입 없이 쓰는 테스트 버전</p>';return;}
  if(page==='problems'){
   const items=Object.keys(PROBLEMS[prefs.age]||{});
-  app.innerHTML=headerBar('',btn('back-home','이전','ghost'))+'<span class="tag">2 / 3 · '+esc(prefs.age)+'</span><h1>요즘 어떤 점이<br>가장 힘드세요?</h1><p class="desc">해당하는 항목을 모두 골라주세요.</p><div class="choices">'+surveyPick('problem',items.map((p,i)=>[i,p]),problems)+'</div>'+revSection('problem','세부 고민 (오늘 검수)')+'<div class="stack">'+btn('to-helps',problems.length||reviewed.length?'다음: 바라는 도움':'이 질문 건너뛰기','primary wide')+'</div>';return;
+  app.innerHTML=headerBar('',btn('back-home','이전','ghost'))+'<span class="tag">2 / 3 · '+esc(prefs.age)+'</span><h1>요즘 어떤 점이<br>가장 힘드세요?</h1><p class="desc">해당하는 항목을 모두 골라주세요.</p><div class="choices">'+surveyPick('problem',items.map((p,i)=>[i,p]),problems)+'</div>'+revSection('problem','조금 더 자세한 고민')+'<div class="stack">'+btn('to-helps',problems.length||reviewed.length?'다음: 바라는 도움':'이 질문 건너뛰기','primary wide')+'</div>';return;
  }
  if(page==='helps'){
   const groups=Object.entries(HELPS).map(([label,items])=>'<section class="survey-group"><h2>'+esc(label)+'</h2><div class="choices">'+surveyPick('help',items.map(h=>[helpOptions.indexOf(h),h]),helps)+'</div></section>').join('');
-  app.innerHTML=headerBar('',btn('to-problems','이전','ghost'))+'<span class="tag">3 / 3 · '+esc(prefs.age)+'</span><h1>아이에게 어떤 도움이<br>됐으면 하나요?</h1><p class="desc">여러 개 고를 수 있어요. 영어 영상은 ‘영어 노출, 영어 동요’를 고르면 추천해요.</p>'+groups+revSection('help','세부 바라는 변화 (오늘 검수)')+'<div class="stack">'+btn('recommend','맞춤 영상 보기','primary wide',anyAnswer()?'':'disabled')+'</div>'+(anyAnswer()?'':'<p class="muted">요즘 고민이나 바라는 도움 중 하나 이상 골라주세요.</p>');return;
+  app.innerHTML=headerBar('',btn('to-problems','이전','ghost'))+'<span class="tag">3 / 3 · '+esc(prefs.age)+'</span><h1>아이에게 어떤 도움이<br>됐으면 하나요?</h1><p class="desc">여러 개 고를 수 있어요. 영어 영상은 ‘영어 노출, 영어 동요’를 고르면 추천해요.</p>'+groups+revSection('help','조금 더 자세히 바라는 변화')+'<div class="stack">'+btn('recommend','맞춤 영상 보기','primary wide',anyAnswer()?'':'disabled')+'</div>'+(anyAnswer()?'':'<p class="muted">요즘 고민이나 바라는 도움 중 하나 이상 골라주세요.</p>');return;
  }
  if(page==='settings'){app.innerHTML=headerBar('',btn('back-home','홈','ghost'))+'<h1>보호자 설정</h1><p class="desc">처음 소개를 봤는지와 나이대만 이 브라우저에 저장돼요. 고른 고민은 저장하지 않아요.</p><section class="panel">'+btn('replay-intro','첫 소개 다시 보기')+btn('reset','이 기기의 설정 초기화')+'</section>'+banner()+'<p class="foot"><a href="./privacy.html">개인정보 안내</a> · <a href="./support.html">문의</a></p>';return;}
  if(page==='results'){
@@ -106,7 +111,7 @@ function render(){
   return;
  }
  if(page==='play'){const v=session[at];app.innerHTML=headerBar('',btn('end','시청 끝내기','ghost'))+'<span class="tag">'+(at+1)+' / '+session.length+'편</span><h1>'+esc(v.title)+'</h1><div class="media"><div id="youtubeMount"></div></div><div id="playActions" class="stack" aria-live="polite"></div>'+(session[at+1]?'<p class="muted">다음: '+esc(session[at+1].title)+'</p>':'<p class="muted">목록의 마지막 영상이에요.</p>');return;}
- if(page==='end'){app.innerHTML='<div class="center"><img src="./icon.png" alt=""><h1>오늘은 여기까지</h1><p class="desc">'+(finishReason==='early'?'시청을 중간에 끝냈어요. ':completed===session.length?'고른 영상을 모두 봤어요. ':'선택한 목록을 마쳤어요. ')+'끝까지 본 영상 '+completed+'편</p>'+btn('back-home','홈으로','primary wide')+'</div>';}
+ if(page==='end'){app.innerHTML='<div class="center"><img src="./icon.png" alt=""><h1>오늘은 여기까지</h1><p class="desc">'+(finishReason==='early'?'시청을 중간에 끝냈어요. ':completed===session.length?'고른 영상을 모두 봤어요. ':'선택한 목록을 마쳤어요. ')+'끝까지 본 영상 '+completed+'편</p>'+btn('back-home','홈으로','primary wide')+feedback()+'</div>';}
 }
 function clean(){++generation;clearTimeout(playTimer);if(player){try{player.destroy();}catch{}player=null;}}
 function api(){if(window.YT?.Player)return Promise.resolve();if(apiPromise)return apiPromise;
